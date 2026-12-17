@@ -428,8 +428,9 @@
     function draw() {
       const data = [...rows].sort((a, b) => {
         const x = a[sort.key], y = b[sort.key];
+        if (x == null || y == null) return (x == null) - (y == null);  // blanks last either way
         if (typeof x === 'number' && typeof y === 'number') return (x - y) * sort.dir;
-        return String(x).localeCompare(String(y)) * sort.dir;
+        return String(x).localeCompare(String(y), undefined, { numeric: true }) * sort.dir;
       });
       host.innerHTML = `<div class="tw"><table>
         <thead><tr>${cols.map(c => `<th class="${c.num ? 'num' : ''} sortable" data-k="${c.key}">

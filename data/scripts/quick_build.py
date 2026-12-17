@@ -83,6 +83,7 @@ class CVEQuickBuilder:
             ("cvss.html", "CVSS Analysis - CVE.ICU"),
             ("cwe.html", "CWE Analysis - CVE.ICU"),
             ("calendar.html", "Calendar View - CVE.ICU"),
+            ("abc.html", "Calendar View - CVE.ICU"),
             ("growth.html", "Growth Trends - CVE.ICU"),
             ("about.html", "About CVE.ICU - Vulnerability Intelligence Platform"),
             ("scoring.html", "Scoring Hub - CVE.ICU"),

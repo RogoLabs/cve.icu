@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% set nav = 'abc' %}
+{% block title %}CVEs by day &mdash; CVE.ICU{% endblock %}
+{% block description %}Daily CVE publication counts, every day on record.{% endblock %}
+
+{% block content %}
+<div class="ph">
+  <h1>CVEs by day</h1>
+</div>
+<p class="lede">One square per day. Publication is bursty &mdash; large batches from a single
+publisher can land on one day, so daily counts swing far more than yearly ones.</p>
+
+<h2>Heatmap <span class="side" id="heat-year"></span></h2>
+<div class="panel"><div class="panel-b"><div id="heat"></div></div></div>
+
+<h2>Published today <span class="side" id="day-note"></span></h2>
+<div class="panel"><div id="day-table"></div></div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+CVE.page(async (S) => {
+  const { chart, el, fmt, table } = CVE;
+  const year = String({{ current_year }});
+  const [cal, latest] = await Promise.all([
+    CVE.json('calendar_analysis.json'), CVE.json('latest_day_cves.json')
+  ]);
+  const days = (cal.daily_data || []).filter(d => d.date.startsWith(year))
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  el('#heat-year').textContent = year;
+  chart.heat('#heat', days, { name: 'cve-icu-daily-heatmap' });
+
+  el('#day-note').textContent = `${latest.date} · ${fmt.n(latest.cves.length)} CVEs`;
+  table('#day-table', latest.cves, [
+    { key: 'published', label: 'Date', fmt: v => v.slice(0, 10) },
+    { key: 'id', label: 'CVE' },
+    { key: 'cvss', label: 'CVSS', num: 1, fmt: v => v == null ? '&mdash;' : v.toFixed(1) }
+  ], { sort: { key: 'published', dir: -1 }, name: 'cve-icu-latest-day-cves' });
+});
+</script>
+{% endblock %}

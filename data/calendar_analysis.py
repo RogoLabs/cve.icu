@@ -73,13 +73,31 @@ class CalendarAnalyzer:
                     elif "cvssMetricV2" in metrics and metrics["cvssMetricV2"]:
                         cvss_score = metrics["cvssMetricV2"][0].get("cvssData", {}).get("baseScore")
 
+                    # The per-CVE list shows the newest version, like the rest of the site.
+                    # Many new CVEs carry only v4.0, which cvss_score above ignores.
+                    display_score = next(
+                        (
+                            metrics[k][0].get("cvssData", {}).get("baseScore")
+                            for k in ("cvssMetricV40", "cvssMetricV31", "cvssMetricV30", "cvssMetricV2")
+                            if metrics.get(k)
+                        ),
+                        None,
+                    )
+
                     # Skip rejected CVEs
                     status = entry.get("cve", {}).get("vulnStatus", "")
                     if "Rejected" in status:
                         continue
 
                     if cve_id and published:
-                        cve_records.append({"cve_id": cve_id, "published": published, "cvss_score": cvss_score})
+                        cve_records.append(
+                            {
+                                "cve_id": cve_id,
+                                "published": published,
+                                "cvss_score": cvss_score,
+                                "display_score": display_score,
+                            }
+                        )
 
                 except (KeyError, TypeError, ValueError):
                     continue  # Skip malformed entries
@@ -244,6 +262,16 @@ class CalendarAnalyzer:
         output_file = self.data_dir / "calendar_analysis.json"
         with open(output_file, "w") as f:
             json.dump(analysis_result, f, indent=2)
+
+        # Every CVE from the newest day on record, for the per-day table
+        latest_day = statistics["date_range"]["end"]
+        latest_cves = [
+            {"id": r["cve_id"], "published": r["published"], "cvss": r["display_score"]}
+            for r in cve_records
+            if r["published"].startswith(latest_day)
+        ]
+        with open(self.data_dir / "latest_day_cves.json", "w") as f:
+            json.dump({"date": latest_day, "cves": latest_cves}, f)
 
         if not self.quiet:
             logger.info(f"  ✅ Generated calendar analysis with {len(calendar_data):,} days of data")
