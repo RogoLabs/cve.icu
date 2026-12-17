@@ -129,6 +129,28 @@ class TestVerifyManifestNotRegressed:
                 make_manifest(),
             )
 
+    def test_accepts_future_year_disappearing(self, tmp_path):
+        """CVE-2027-1066 aging out of the modified feed blocked the 2026-12-17 build."""
+        d = make_downloader(tmp_path, FakeHttpClient())
+        baseline = make_manifest(cve_count=448786, year_counts={"2025": 45753, "2026": 114053, "2027": 1})
+        manifest = make_manifest(cve_count=449208, year_counts={"2025": 45773, "2026": 114454})
+        d.verify_manifest_not_regressed(manifest, baseline, current_year=2026)
+
+    def test_rejects_current_year_regression(self, tmp_path):
+        """The future-year exemption ends once that year becomes the current one."""
+        d = make_downloader(tmp_path, FakeHttpClient())
+        baseline = make_manifest(cve_count=448786, year_counts={"2026": 114053, "2027": 1})
+        manifest = make_manifest(cve_count=449208, year_counts={"2026": 114454})
+        with pytest.raises(ValueError, match="year 2027"):
+            d.verify_manifest_not_regressed(manifest, baseline, current_year=2027)
+
+    def test_future_year_loss_still_counts_toward_total(self, tmp_path):
+        d = make_downloader(tmp_path, FakeHttpClient())
+        baseline = make_manifest(cve_count=1001, year_counts={"2026": 1000, "2027": 1})
+        manifest = make_manifest(cve_count=1000, year_counts={"2026": 1000})
+        with pytest.raises(ValueError, match="total"):
+            d.verify_manifest_not_regressed(manifest, baseline, current_year=2026)
+
     def test_no_baseline_is_accepted(self, tmp_path):
         """First run has nothing to compare against."""
         d = make_downloader(tmp_path, FakeHttpClient())

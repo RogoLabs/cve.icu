@@ -436,6 +436,7 @@ class CVEDataDownloader:
         self,
         manifest: dict[str, Any],
         baseline: dict[str, Any] | None,
+        current_year: int | None = None,
     ) -> None:
         """Reject a snapshot smaller than the last one we accepted.
 
@@ -444,8 +445,22 @@ class CVEDataDownloader:
         of records; every regression observed in this feed's history has been a
         producer-side fault of hundreds to thousands.
 
+        Years after the current one are exempt from the per-year check. NVD
+        has no year feed for them yet, so the producer only sees those records
+        in the "modified" feed, which covers about eight days. They drop out
+        of the snapshot when they age out of that window, as CVE-2027-1066 did
+        on 2026-12-17. The baseline only moves on a successful deploy, so
+        rejecting that drop would block every later build too. The total check
+        still applies to them.
+
+        Args:
+            manifest: producer manifest for the snapshot under consideration.
+            baseline: last accepted manifest, or None on a first run.
+            current_year: overrides the current UTC year, for tests.
+
         Raises:
-            ValueError: on any decrease in the total or in any per-year count.
+            ValueError: on any decrease in the total, or in the count for any
+                year up to and including the current one.
         """
         if baseline is None:
             logger.info("📄 No baseline to compare against; accepting manifest")
@@ -458,10 +473,20 @@ class CVEDataDownloader:
         if new_total < prev_total:
             problems.append(f"total {prev_total:,} -> {new_total:,} ({new_total - prev_total:,})")
 
+        if current_year is None:
+            current_year = datetime.now(UTC).year
+
         new_years = manifest.get("year_counts") or {}
         for year, prev_count in sorted((baseline.get("year_counts") or {}).items()):
             new_count = new_years.get(year, 0)
-            if new_count < prev_count:
+            if new_count >= prev_count:
+                continue
+            if int(year) > current_year:
+                logger.warning(
+                    f"⚠️  Year {year} went {prev_count:,} -> {new_count:,}; "
+                    "ignoring because NVD has no settled feed for a future year"
+                )
+            else:
                 problems.append(f"year {year} {prev_count:,} -> {new_count:,} ({new_count - prev_count:,})")
 
         if problems:
