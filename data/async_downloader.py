@@ -306,9 +306,11 @@ class AsyncCVEDownloader:
 
     def _calculate_hash(self, file_path: Path) -> str:
         """Calculate SHA256 hash of file."""
+        # Chunked: the feed is about 2 GB, too much to hold just to hash it.
         hash_sha256 = hashlib.sha256()
-        content = file_path.read_bytes()
-        hash_sha256.update(content)
+        with open(file_path, "rb") as fh:
+            for chunk in iter(lambda: fh.read(8 << 20), b""):
+                hash_sha256.update(chunk)
         return hash_sha256.hexdigest()
 
     def parse_epss(self) -> dict[str, dict[str, float]] | None:

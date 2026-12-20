@@ -78,7 +78,10 @@ class CWEAnalyzer:
     @staticmethod
     def _entries(per_cwe: Counter[str]) -> list[dict[str, Any]]:
         entries = []
-        for cwe_id, count in per_cwe.most_common():
+        # Ties broken by CWE number: Counter keeps insertion order, which follows
+        # set iteration and so changes between runs with Python's hash seed.
+        ranked = sorted(per_cwe.items(), key=lambda kv: (-kv[1], int(kv[0]) if kv[0].isdigit() else 1 << 30, kv[0]))
+        for cwe_id, count in ranked:
             name = cwe_name(cwe_id)
             entries.append(
                 {
