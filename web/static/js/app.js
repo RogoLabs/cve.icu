@@ -426,8 +426,11 @@
     });
 
     function draw() {
+      // A column can name another row field to sort on (sortBy), e.g. a
+      // month number behind a "Jan".."Dec" label.
+      const sk = cols.find(c => c.key === sort.key)?.sortBy || sort.key;
       const data = [...rows].sort((a, b) => {
-        const x = a[sort.key], y = b[sort.key];
+        const x = a[sk], y = b[sk];
         if (typeof x === 'number' && typeof y === 'number') return (x - y) * sort.dir;
         return String(x).localeCompare(String(y)) * sort.dir;
       });
@@ -440,7 +443,7 @@
           let disp = c.fmt ? c.fmt(v, r)
             : typeof v === 'number' ? (c.raw ? String(v) : fmt.n(v))
             : esc(v ?? '—');
-          if (c.bar) disp += `<span class="g" style="display:inline-block;width:54px;margin-left:9px;vertical-align:middle"><i style="width:${((+v || 0) / maxes[c.key] * 100).toFixed(1)}%"></i></span>`;
+          if (c.bar) disp += `<span class="g"><i style="width:${((+v || 0) / maxes[c.key] * 100).toFixed(1)}%"></i></span>`;
           return `<td class="${c.num ? 'num' : ''}">${disp}</td>`;
         }).join('')}</tr>`).join('')}</tbody></table></div>`;
 
@@ -451,6 +454,7 @@
           draw();
         };
       });
+      fit();
       if (opt.export !== false && opt.name) {
         attachExports(host, {
           rows: data.map(r => Object.fromEntries(cols.map(c => [c.label, r[c.key]]))),
@@ -458,7 +462,29 @@
         });
       }
     }
+    // Wide tables (many bar columns, narrow screens) step down until they fit:
+    // tighter padding and short bars, then no bars, then a smaller font.
+    // Past that they scroll.
+    function fit() {
+      const tw = host.querySelector('.tw');
+      if (!tw) return;
+      const steps = ['tight', 'nobar', 'tiny'];
+      tw.classList.remove(...steps);
+      for (const s of steps) {
+        if (tw.scrollWidth <= tw.clientWidth) break;
+        tw.classList.add(s);
+      }
+    }
+
     draw();
+    if (typeof ResizeObserver !== 'undefined') {
+      let lastW = host.clientWidth;
+      new ResizeObserver(() => {
+        if (host.clientWidth === lastW) return;
+        lastW = host.clientWidth;
+        fit();
+      }).observe(host);
+    }
   }
 
   /* ------------------------------------------------------------- URL state */
