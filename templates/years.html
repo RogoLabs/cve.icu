@@ -129,14 +129,14 @@ CVE.page(async (S) => {
 
     const mNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     const monthRows = mNames.map((m, i) => {
-      const row = { month: m };
+      const row = { month: m, monthNum: i + 1 };
       picked.forEach(y => {
         row[y.year] = ((y.date_data || {}).monthly_distribution || {})[String(i + 1)] || 0;
       });
       return row;
     });
     table('#cmp-month', monthRows,
-      [{ key: 'month', label: 'Month' },
+      [{ key: 'month', label: 'Month', sortBy: 'monthNum' },
        ...picked.map(y => ({ key: String(y.year), label: String(y.year), num: true, bar: true }))],
       { sort: { key: 'month', dir: 1 }, name: 'cve-icu-selected-years-by-month' });
   }

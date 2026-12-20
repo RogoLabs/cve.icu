@@ -426,8 +426,11 @@
     });
 
     function draw() {
+      // A column can name another row field to sort on (sortBy), e.g. a
+      // month number behind a "Jan".."Dec" label.
+      const sk = cols.find(c => c.key === sort.key)?.sortBy || sort.key;
       const data = [...rows].sort((a, b) => {
-        const x = a[sort.key], y = b[sort.key];
+        const x = a[sk], y = b[sk];
         if (typeof x === 'number' && typeof y === 'number') return (x - y) * sort.dir;
         return String(x).localeCompare(String(y)) * sort.dir;
       });
