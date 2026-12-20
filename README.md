@@ -1,243 +1,137 @@
-# CVE.ICU 🛡️
+# CVE.ICU
 
-> **Comprehensive CVE Analysis & Visualization Platform**
+> **How many CVEs, and from where.** Counts, trends and breakdowns for every published CVE since 1999.
 
-CVE.ICU is an automated platform that provides comprehensive analysis and visualization of Common Vulnerabilities and Exposures (CVE) data. Built with Python and deployed via GitHub Actions, it delivers fresh insights into the cybersecurity landscape through interactive web visualizations.
+CVE.ICU is a static site rebuilt from fresh data every hour. A Python pipeline downloads the NVD feed, the CVE Program's cvelistV5 repository, FIRST EPSS scores and the CISA KEV catalog, analyses them, and renders a set of plain HTML pages with inline SVG charts. There is no server and no third-party JavaScript.
 
-**🌐 Live Site:** [https://cve.icu](https://cve.icu)
+**Live site:** [https://cve.icu](https://cve.icu)
 
 [![Build and Deploy](https://github.com/RogoLabs/cve.icu/actions/workflows/deploy.yml/badge.svg)](https://github.com/RogoLabs/cve.icu/actions/workflows/deploy.yml)
 [![Tests](https://github.com/RogoLabs/cve.icu/actions/workflows/ci.yml/badge.svg)](https://github.com/RogoLabs/cve.icu/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-## ✨ Features
+## What is on the site
 
-### 📊 Comprehensive CVE Analysis
-- **Multi-Year Data** - Analyzes CVE data from 1999 to present (~303,000+ CVEs)
-- **CVSS Scoring** - Severity analysis across CVSS v2, v3.0, v3.1, and v4.0
-- **CWE Classification** - Common Weakness Enumeration categorization
-- **CPE Analysis** - Vendor and product vulnerability insights
-- **CNA Tracking** - CVE Numbering Authority statistics and activity
+| Page | What it shows |
+|------|---------------|
+| `index.html` | This year so far: total, pace, daily average, growth against the same span last year |
+| `years.html` | Every year since 1999, by month, severity, weakness and publisher |
+| `growth.html` | Year-over-year change, with the partial year compared fairly |
+| `calendar.html` | One square per day, with the busiest days |
+| `cna-hub.html`, `cna.html` | Who publishes CVEs (CVE Numbering Authorities) |
+| `cvss.html` | Severity score distributions, CVSS v2 to v4.0 |
+| `cwe.html` | Weakness types |
+| `cpe.html` | Affected vendors and products |
+| `scoring.html`, `epss.html`, `kev.html` | Exploit prediction, known exploitation, and the CVSS x EPSS risk matrix |
+| `data-quality.html` | Where the two upstream sources disagree, and by how much |
+| `about.html` | Sources and methodology |
 
-### 🎯 Scoring Intelligence Hub
-- **CVSS Analysis** - Severity-based scoring distribution and trends
-- **EPSS Integration** - Exploit Prediction Scoring System (probability of exploitation)
-- **KEV Dashboard** - CISA Known Exploited Vulnerabilities catalog
-- **Risk Matrix** - Interactive CVSS × EPSS visualization for risk prioritization
+Every chart can be exported as PNG, CSV or JSON.
 
-### �� Interactive Visualizations
-- **Yearly Trends** - CVE publication patterns over time
-- **Calendar Heatmaps** - Daily and monthly vulnerability disclosure patterns
-- **Growth Metrics** - Year-over-year vulnerability growth analysis
-- **Vendor Rankings** - Top affected vendors and products
+## How the numbers are kept honest
 
-### 🚀 Automated Infrastructure
-- **GitHub Actions CI/CD** - Automated builds every 6 hours
-- **Fresh Data** - Always up-to-date with latest NVD releases
-- **GitHub Pages Deployment** - Automatic web deployment
-- **39 Automated Tests** - Comprehensive test coverage
+The site counts one population everywhere: CVE- identifiers, not rejected, published from 1999 to today. The NVD feed is parsed once per build and every analysis reads that same record set, so no page can count a different set of CVEs from the yearly totals. See [docs/COUNTING.md](docs/COUNTING.md).
 
-## 🏗️ Architecture
+Before anything is published, the build refuses to continue (in CI) when:
 
-```
-┌─────────────────────────────────────────────────────────────────────┐
-│                          Data Sources                                │
-├─────────────────────────────────────────────────────────────────────┤
-│     NVD API    │   CVE V5 Repo   │   EPSS API   │   CISA KEV        │
-└────────┬───────┴────────┬────────┴───────┬──────┴────────┬──────────┘
-         │                │                │               │
-         ▼                ▼                ▼               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                     Download & Cache Layer                           │
-│                   (download_cve_data.py)                            │
-└─────────────────────────────────────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                       Analysis Layer                                 │
-├─────────────────────────────────────────────────────────────────────┤
-│  yearly    │   cna    │   cvss   │   cwe    │   cpe    │  scoring   │
-│  analysis  │ analysis │ analysis │ analysis │ analysis │  analysis  │
-└─────────────────────────────────────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                        Build Layer                                   │
-│                       (build.py)                                     │
-│    Template Rendering  │  JSON Generation  │  Data Validation       │
-└─────────────────────────────────────────────────────────────────────┘
-                               │
-                               ▼
-┌─────────────────────────────────────────────────────────────────────┐
-│                       Output (web/)                                  │
-│          HTML Pages  │  JSON Data  │  Static Assets                 │
-└─────────────────────────────────────────────────────────────────────┘
-```
+- the upstream producer reports a degraded run, or its snapshot shrinks against the last one accepted;
+- the NVD snapshot is more than 24 hours old, or the cvelistV5 checkout is more than 48 hours old;
+- the CISA KEV catalog was released more than 14 days ago, or the EPSS scores more than 3 days ago (judged by the dates inside the files, not file times);
+- any completed year comes back with zero CVEs;
+- the site-wide total, or any completed year, drops more than 10 CVEs below what is live.
 
-## 🚀 Quick Start
+The current year is always partial, so growth for it is measured through the last complete UTC day against the same span of the previous year.
 
-### Prerequisites
-- Python 3.11+
-- Git
+## Quick start
 
-### Installation
+Requires Python 3.12 or later and Git.
 
 ```bash
-# Clone the repository
 git clone https://github.com/RogoLabs/cve.icu.git
 cd cve.icu
-
-# Install dependencies
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-
-# Run the build
-python build.py
+python build.py --refresh-data
 ```
 
-### Build Options
+The first build downloads about 1.8 GB of NVD data and clones cvelistV5. Then serve the output:
 
 ```bash
-# Standard build (verbose output)
-python build.py
-
-# Quiet mode for CI/CD
-python build.py --quiet
-
-# Validate data consistency after build
-python build.py --validate
-
-# Environment variable for quiet mode
-CVE_BUILD_QUIET=1 python build.py
+make serve
 ```
 
-### Serve Locally
+### Build commands
+
+| Command | Does |
+|---------|------|
+| `python build.py` | Build the site from the cached data |
+| `python build.py --refresh-data` | Download fresh data first |
+| `python build.py --validate` | Check counting consistency after the build |
+| `python build.py --strict` | Make the data guards fatal locally, as they are in CI |
+| `python build.py refresh` | Download data without building |
+| `python build.py validate` | Validate an existing build |
+| `python build.py info` | Show paths and settings |
+| `make quick` | Re-render templates only, using the data already in `web/data` |
+
+## Development
 
 ```bash
-cd web
-python -m http.server 8000
-# Open http://localhost:8000
+make test        # pytest
+make lint        # ruff check and ruff format --check
+make typecheck   # mypy
 ```
 
-## 📁 Project Structure
+Downloaded data lives in `data/cache/` and is never committed: a checkout gives files fresh modification times, which made old snapshots look current.
+
+`web/data` is committed as a snapshot so the invariant tests in `tests/test_number_invariants.py` have real data to check. Deploys build fresh data and never commit it back.
+
+## Project layout
 
 ```
-cve.icu/
-├── build.py                 # Main build orchestrator
-├── requirements.txt         # Python dependencies
-├── data/
-│   ├── cache/               # Downloaded data (gitignored)
-│   │   ├── nvd.jsonl        # NVD vulnerability data
-│   │   ├── cvelistV5/       # CVE V5 Git repository
-│   │   └── *.json           # EPSS, KEV, CNA data
-│   ├── *_analysis.py        # Analysis modules
-│   ├── download_cve_data.py # Data downloader
-│   ├── cve_v5_processor.py  # CVE V5 processor
-│   └── scripts/             # Utility scripts
-├── docs/
-│   ├── ARCHITECTURE.md      # System architecture
-│   ├── SCHEMAS.md           # JSON output schemas
-│   └── COUNTING.md          # CVE counting methodology
-├── templates/               # Jinja2 HTML templates
-├── tests/                   # pytest test suite
-└── web/                     # Generated output
-    ├── *.html               # HTML pages
-    ├── data/                # JSON data files
-    └── static/              # CSS, JS, images
+build.py                   Build orchestrator and data guards
+data/
+  download_cve_data.py     Downloads and verifies the NVD snapshot
+  cve_years.py             Parses the feed once; per-year data and the shared record set
+  record_source.py         The record population every analysis reads
+  *_analysis.py            Calendar, CNA, CPE, CVSS, CWE, growth and scoring analyses
+  cve_v5_processor.py      Publisher attribution from cvelistV5
+  scripts/                 Standalone rebuild scripts for single analyses
+templates/                 Jinja2 page templates
+web/static/                CSS, the shared JavaScript runtime, images
+tests/                     pytest suite
+docs/                      Architecture, schemas and counting methodology
 ```
 
-## 📊 Data Sources
+## Data sources
 
-| Source | Description | Update Frequency |
-|--------|-------------|------------------|
-| [NVD](https://nvd.nist.gov/) | National Vulnerability Database | Daily |
-| [CVE List V5](https://github.com/CVEProject/cvelistV5) | Official CVE records | Real-time |
-| [EPSS](https://www.first.org/epss/) | Exploit Prediction Scoring | Daily |
-| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Known Exploited Vulnerabilities | As needed |
+| Source | Used for | Refreshed |
+|--------|----------|-----------|
+| [NVD](https://nvd.nist.gov/), mirrored by [nvd-scrapper](https://github.com/jgamblin/nvd-scrapper) | Counts, dates, CVSS, CWE, CPE | Hourly |
+| [CVE List V5](https://github.com/CVEProject/cvelistV5) | Publisher (CNA) attribution | Every few minutes |
+| [FIRST EPSS](https://www.first.org/epss/) | Exploit prediction scores | Daily |
+| [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) | Known exploited vulnerabilities | As published |
 
-## 🧪 Testing
+## Deployment
 
-```bash
-# Run all tests
-pytest tests/ -v
+GitHub Actions builds and deploys to GitHub Pages:
 
-# Run with coverage
-pytest tests/ --cov=data --cov-report=html
+- when nvd-scrapper publishes a new snapshot (a `repository_dispatch` of type `nvd-published`);
+- hourly at :25 UTC as a backup;
+- on every push to `main`.
 
-# Validate data consistency
-python build.py --validate
-```
+## Contributing
 
-## 📈 Output Files
+1. Create a branch.
+2. Run `make test lint typecheck`.
+3. Open a pull request.
 
-### Analysis JSON Files
-| File | Description |
-|------|-------------|
-| `cve_YYYY.json` | Per-year CVE data |
-| `cve_all.json` | Aggregated CVE summary |
-| `yearly_summary.json` | Year-over-year statistics |
-| `cna_analysis.json` | CNA assignment statistics |
-| `cvss_analysis.json` | CVSS score distributions |
-| `cwe_analysis.json` | CWE classification data |
-| `cpe_analysis.json` | Vendor/product analysis |
-| `calendar_analysis.json` | Publication timing patterns |
-| `growth_analysis.json` | CVE growth trends |
-| `scoring_analysis.json` | EPSS and KEV data |
+## License
 
-### HTML Pages
-| Page | Description |
-|------|-------------|
-| `index.html` | Dashboard overview |
-| `years.html` | Year-by-year analysis |
-| `cna.html` | CNA statistics |
-| `cvss.html` | CVSS scoring analysis |
-| `cwe.html` | CWE classification |
-| `cpe.html` | Vendor/product analysis |
-| `calendar.html` | Publication calendar |
-| `growth.html` | Growth trends |
-| `scoring.html` | EPSS/KEV/Risk Matrix |
+Apache License 2.0. See [LICENSE](LICENSE).
 
-## 🔄 CI/CD
-
-The project uses GitHub Actions for automation:
-
-- **On New NVD Data**: Builds triggered by a `repository_dispatch` (`nvd-published`) that [nvd-scrapper](https://github.com/jgamblin/nvd-scrapper) sends after each successful hourly publish
-- **Scheduled Builds**: Hourly at :25 UTC, as a backup to the dispatch
-- **On Push**: Builds triggered on commits to main branch
-- **Deployment**: Automatic deployment to GitHub Pages
-
-## 📖 Documentation
-
-- [Architecture Guide](docs/ARCHITECTURE.md) - System design and data flow
-- [JSON Schemas](docs/SCHEMAS.md) - Output file format specifications
-- [Counting Methodology](docs/COUNTING.md) - How CVEs are counted
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Run tests (`pytest tests/ -v`)
-4. Commit changes (`git commit -m 'Add amazing feature'`)
-5. Push to branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - [NIST NVD](https://nvd.nist.gov/) for vulnerability data
-- [CVE Program](https://www.cve.org/) for CVE identifiers
-- [FIRST.org](https://www.first.org/) for EPSS scoring
-- [CISA](https://www.cisa.gov/) for KEV catalog
-- [Chart.js](https://www.chartjs.org/) for visualizations
-
----
-
-<p align="center">
-  <a href="https://rogolabs.net/"><img src="https://img.shields.io/badge/A_Project_From-RogoLabs-blue?style=for-the-badge" alt="RogoLabs"></a>
-</p>
-
-<p align="center">
-  Built by <a href="https://github.com/jgamblin">Jerry Gamblin</a> at <a href="https://rogolabs.net/">RogoLabs</a>
-</p>
+- [CVE Program](https://www.cve.org/) for CVE records and publisher data
+- [FIRST](https://www.first.org/) for EPSS
+- [CISA](https://www.cisa.gov/) for the KEV catalog

@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 186,
-      "avg_per_day": 13.18,
+      "avg_per_day": 6.7,
+      "avg_per_active_day": 13.18,
       "highest_day": {
         "date": "2004-12-31",
         "count": 1098
@@ -475,8 +476,8 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 273,
-      "epss_gt_0_5": 61,
+      "epss_gt_0_1": 275,
+      "epss_gt_0_5": 62,
       "epss_gt_0_9": 0
     }
   },
@@ -572,83 +573,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-79",
-        "count": 24
+        "count": 24,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-119",
-        "count": 23
+        "count": 23,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-264",
-        "count": 20
+        "count": 20,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-20",
-        "count": 17
+        "count": 17,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-22",
-        "count": 15
+        "count": 15,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-89",
-        "count": 10
+        "count": 10,
+        "name": "SQL Injection"
       },
       {
         "cwe": "CWE-476",
-        "count": 9
+        "count": 9,
+        "name": "NULL Pointer Dereference"
       },
       {
         "cwe": "CWE-203",
-        "count": 7
+        "count": 7,
+        "name": "Observable Discrepancy"
       },
       {
         "cwe": "CWE-200",
-        "count": 6
+        "count": 6,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-88",
-        "count": 6
+        "count": 6,
+        "name": "Argument Injection"
       },
       {
         "cwe": "CWE-287",
-        "count": 6
+        "count": 6,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-94",
-        "count": 6
+        "count": 6,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-59",
-        "count": 6
+        "count": 6,
+        "name": "Link Following"
       },
       {
         "cwe": "CWE-125",
-        "count": 6
+        "count": 6,
+        "name": "Out-of-bounds Read"
       },
       {
         "cwe": "CWE-255",
-        "count": 6
+        "count": 6,
+        "name": "Credentials Management Errors"
       },
       {
         "cwe": "CWE-134",
-        "count": 5
+        "count": 5,
+        "name": "Format String"
       },
       {
         "cwe": "CWE-787",
-        "count": 5
+        "count": 5,
+        "name": "Out-of-bounds Write"
       },
       {
         "cwe": "CWE-415",
-        "count": 4
+        "count": 4,
+        "name": "Double Free"
       },
       {
         "cwe": "CWE-120",
-        "count": 4
+        "count": 4,
+        "name": "Classic Buffer Overflow"
       },
       {
         "cwe": "CWE-352",
-        "count": 4
+        "count": 4,
+        "name": "Cross-Site Request Forgery (CSRF)"
       }
     ]
   },
@@ -656,11 +677,11 @@
     "vulnerability_status": [
       {
         "status": "Modified",
-        "count": 2448
+        "count": 2447
       },
       {
         "status": "Analyzed",
-        "count": 3
+        "count": 4
       }
     ],
     "cve_tags": [],
@@ -679,7 +700,7 @@
       },
       {
         "tag": "Third Party Advisory",
-        "count": 1610
+        "count": 1612
       },
       {
         "tag": "Broken Link",
@@ -711,7 +732,7 @@
       },
       {
         "tag": "Permissions Required",
-        "count": 12
+        "count": 14
       },
       {
         "tag": "Tool Signature",
@@ -732,7 +753,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:55.218183",
+    "processed_at": "2026-12-20T16:23:36.720284",
     "data_source": "data/cache/nvd.json"
   }
 }

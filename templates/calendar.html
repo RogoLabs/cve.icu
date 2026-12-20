@@ -34,8 +34,11 @@ CVE.page(async (S) => {
   const YR = {{ current_year }};
   const cal = await CVE.json('calendar_analysis.json');
   const all = (cal.daily_data || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-  const yearsAvail = [...new Set(all.map(d => d.date.slice(0, 4)))].sort().reverse().slice(0, 6);
-  let year = String(YR);
+  // Only years with at least one publication get a button. In the first hours
+  // of a new year that excludes the new year, so open on the latest one with data.
+  const yearsAvail = [...new Set(all.filter(d => d.value > 0).map(d => d.date.slice(0, 4)))]
+    .sort().reverse().slice(0, 6);
+  let year = yearsAvail.includes(String(YR)) ? String(YR) : (yearsAvail[0] || String(YR));
 
   el('#yearsel').innerHTML = yearsAvail.map(y =>
     `<button data-y="${y}" class="${y === year ? 'on' : ''}">${y}</button>`).join('');
@@ -54,7 +57,7 @@ CVE.page(async (S) => {
       { lead: 1, lbl: `Published in ${year}`, v: fmt.n(total),
         sub: `across <b>${fmt.n(active)}</b> days with at least one CVE` },
       { lbl: 'Average per active day', v: fmt.n(active ? Math.round(total / active) : 0),
-        sub: `${fmt.n(days.length)} days in range` },
+        sub: `<b>${fmt.n(days.length ? Math.round(total / days.length) : 0)}</b> across all ${fmt.n(days.length)} days` },
       { lbl: 'Busiest day', v: fmt.n(peak.value), sub: peak.date || '&mdash;' },
       { lbl: 'Quietest active day', v: fmt.n(quiet.value === Infinity ? 0 : quiet.value),
         sub: quiet.date || '&mdash;' }

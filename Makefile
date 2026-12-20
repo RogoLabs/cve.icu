@@ -1,97 +1,93 @@
-# CVE.ICU Makefile
-# Task runner for common build and development operations
+# CVE.ICU task runner
 
-.PHONY: help build quick test lint clean serve install
+PYTHON ?= python
 
-# Default target
+.PHONY: help install build refresh quick validate test test-coverage lint format typecheck check clean serve dev \
+	rebuild-cna rebuild-cpe rebuild-cvss rebuild-cwe rebuild-growth rebuild-quality rebuild-all
+
 help:
-	@echo "CVE.ICU Build System"
+	@echo "CVE.ICU"
 	@echo ""
-	@echo "Usage: make [target]"
+	@echo "  install        Install Python dependencies"
+	@echo "  build          Full site build from cached data"
+	@echo "  refresh        Full site build with freshly downloaded data"
+	@echo "  quick          Re-render templates only (uses web/data as is)"
+	@echo "  validate       Check counting consistency of the current build"
+	@echo "  serve          Serve web/ at http://localhost:8000"
+	@echo "  dev            quick + serve"
 	@echo ""
-	@echo "Targets:"
-	@echo "  build     - Full site build (data + templates)"
-	@echo "  quick     - Quick template-only build (no data regeneration)"
-	@echo "  test      - Run test suite"
-	@echo "  lint      - Run linters (flake8)"
-	@echo "  clean     - Clean build artifacts"
-	@echo "  serve     - Start local development server"
-	@echo "  install   - Install Python dependencies"
+	@echo "  test           Run the test suite"
+	@echo "  lint           ruff check and ruff format --check (what CI runs)"
+	@echo "  format         Apply ruff formatting and safe fixes"
+	@echo "  typecheck      mypy (what CI runs)"
+	@echo "  check          lint + typecheck + test"
+	@echo "  clean          Remove caches and coverage output (keeps the web/data snapshot)"
 	@echo ""
-	@echo "Data rebuild targets:"
-	@echo "  rebuild-cna    - Rebuild CNA analysis only"
-	@echo "  rebuild-cpe    - Rebuild CPE analysis only"
-	@echo "  rebuild-cvss   - Rebuild CVSS analysis only"
-	@echo "  rebuild-cwe    - Rebuild CWE analysis only"
-	@echo "  rebuild-growth - Rebuild growth analysis only"
-	@echo "  rebuild-quality - Rebuild data quality analysis only"
+	@echo "  rebuild-cna | rebuild-cpe | rebuild-cvss | rebuild-cwe | rebuild-growth | rebuild-quality | rebuild-all"
 
-# Install dependencies
 install:
-	pip install -r requirements.txt
+	$(PYTHON) -m pip install -r requirements.txt
 
-# Full build
 build:
-	python build.py
+	$(PYTHON) build.py
 
-# Quick template-only build
+refresh:
+	$(PYTHON) build.py --refresh-data
+
 quick:
-	python data/scripts/quick_build.py
+	$(PYTHON) data/scripts/quick_build.py
 
-# Run tests
+validate:
+	$(PYTHON) build.py validate
+
 test:
-	python -m pytest tests/ -v
+	$(PYTHON) -m pytest tests/ -q
 
-# Run tests with coverage
 test-coverage:
-	python -m pytest tests/ -v --cov=data --cov-report=term-missing
+	$(PYTHON) -m pytest tests/ -q --cov=data --cov-report=term-missing
 
-# Run linters
 lint:
-	python -m flake8 data/ --max-line-length=120 --ignore=E501,W503
+	$(PYTHON) -m ruff check .
+	$(PYTHON) -m ruff format --check .
 
-# Clean build artifacts
+format:
+	$(PYTHON) -m ruff check --fix .
+	$(PYTHON) -m ruff format .
+
+typecheck:
+	$(PYTHON) -m mypy build.py data/*.py
+
+check: lint typecheck test
+
+# web/*.html and web/data are build output, but web/data is also the committed
+# snapshot the invariant tests read, so clean never deletes it.
 clean:
-	rm -rf web/*.html
-	rm -rf web/data/*.json
-	rm -rf __pycache__
-	rm -rf data/__pycache__
-	rm -rf data/scripts/__pycache__
-	rm -rf tests/__pycache__
-	rm -rf .pytest_cache
-	rm -rf .coverage
+	rm -rf .pytest_cache .mypy_cache .ruff_cache .coverage coverage.xml htmlcov
+	find . -name __pycache__ -type d -not -path "./.venv/*" -prune -exec rm -rf {} +
 
-# Start local development server
 serve:
-	@echo "Starting local server at http://localhost:8000"
-	cd web && python -m http.server 8000
+	@echo "Serving http://localhost:8000"
+	cd web && $(PYTHON) -m http.server 8000
 
-# Individual rebuild targets
+dev: quick serve
+
 rebuild-cna:
-	python data/scripts/rebuild_cna.py
+	$(PYTHON) data/scripts/rebuild_cna.py
 
 rebuild-cpe:
-	python data/scripts/rebuild_cpe.py
+	$(PYTHON) data/scripts/rebuild_cpe.py
 
 rebuild-cvss:
-	python data/scripts/rebuild_cvss.py
+	$(PYTHON) data/scripts/rebuild_cvss.py
 
 rebuild-cwe:
-	python data/scripts/rebuild_cwe.py
+	$(PYTHON) data/scripts/rebuild_cwe.py
 
 rebuild-growth:
-	python data/scripts/rebuild_growth.py
+	$(PYTHON) data/scripts/rebuild_growth.py
 
 rebuild-quality:
-	python data/scripts/rebuild_data_quality.py
+	$(PYTHON) data/scripts/rebuild_data_quality.py
 
-# Rebuild all analysis files without full build
 rebuild-all: rebuild-cna rebuild-cpe rebuild-cvss rebuild-cwe rebuild-growth rebuild-quality
 	@echo "All analysis files rebuilt"
-
-# Validate JSON schemas
-validate:
-	python -m pytest tests/test_schemas.py -v
-
-# Development workflow: quick build + serve
-dev: quick serve

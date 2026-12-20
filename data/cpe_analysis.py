@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +18,11 @@ try:
     from data.logging_config import get_logger
 except ImportError:  # pragma: no cover - depends on how the module is imported
     from logging_config import get_logger  # type: ignore[no-redef]
+
+try:
+    from record_source import RecordSource, default_record_source
+except ImportError:  # pragma: no cover - depends on how the module is imported
+    from data.record_source import RecordSource, default_record_source
 
 logger = get_logger(__name__)
 
@@ -30,7 +35,8 @@ class CPEAnalyzer:
     cache_dir: Path
     data_dir: Path
     quiet: bool = False
-    current_year: int = field(default_factory=lambda: datetime.now().year)
+    current_year: int = field(default_factory=lambda: datetime.now(UTC).year)
+    source: RecordSource | None = None
 
     def __post_init__(self) -> None:
         """Convert path arguments to Path objects if needed."""
@@ -85,7 +91,9 @@ class CPEAnalyzer:
         # Analyze CPE patterns
         cpe_counts = Counter(cpe_data["cpe_list"])
         vendor_counts = Counter(cpe_data["vendor_list"])
-        product_counts = Counter(cpe_data["product_list"])
+        # Keyed by vendor and product: the bare product name merges different
+        # vendors' products (Samsung's and Google's "android", Adobe's and SAP's "commerce").
+        product_counts = Counter(zip(cpe_data["vendor_list"], cpe_data["product_list"], strict=True))
         type_counts = Counter(cpe_data["type_list"])
 
         # Get top CPEs
@@ -101,7 +109,10 @@ class CPEAnalyzer:
         top_vendors = [{"vendor": vendor, "count": count} for vendor, count in vendor_counts.most_common(20)]
 
         # Get top products
-        top_products = [{"product": product, "count": count} for product, count in product_counts.most_common(20)]
+        top_products = [
+            {"vendor": vendor, "product": product, "count": count}
+            for (vendor, product), count in product_counts.most_common(20)
+        ]
 
         # CPE type distribution
         cpe_type_distribution = [
@@ -116,7 +127,7 @@ class CPEAnalyzer:
             cves_with_most_cpes.append({"cve": cve, "cpe_count": cpe_count})
 
         cpe_analysis = {
-            "generated_at": datetime.now().isoformat(),
+            "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             "total_unique_cpes": len(cpe_counts),
             "total_cpe_entries": len(cpe_data["cpe_list"]),
             "total_cves_with_cpes": len(set(cpe_data["cve_list"])),
@@ -154,7 +165,11 @@ class CPEAnalyzer:
         # Analyze current year CPE patterns
         cpe_counts = Counter(current_year_cpe_data["cpe_list"])
         vendor_counts = Counter(current_year_cpe_data["vendor_list"])
-        product_counts = Counter(current_year_cpe_data["product_list"])
+        # Keyed by vendor and product: the bare product name merges different
+        # vendors' products (Samsung's and Google's "android", Adobe's and SAP's "commerce").
+        product_counts = Counter(
+            zip(current_year_cpe_data["vendor_list"], current_year_cpe_data["product_list"], strict=True)
+        )
         type_counts = Counter(current_year_cpe_data["type_list"])
 
         # Get top CPEs for current year
@@ -170,7 +185,10 @@ class CPEAnalyzer:
         top_vendors = [{"vendor": vendor, "count": count} for vendor, count in vendor_counts.most_common(15)]
 
         # Get top products for current year
-        top_products = [{"product": product, "count": count} for product, count in product_counts.most_common(15)]
+        top_products = [
+            {"vendor": vendor, "product": product, "count": count}
+            for (vendor, product), count in product_counts.most_common(15)
+        ]
 
         # CPE type distribution for current year
         cpe_type_distribution = [
@@ -189,7 +207,7 @@ class CPEAnalyzer:
             cves_with_most_cpes.append({"cve": cve, "cpe_count": cpe_count})
 
         current_year_cpe_analysis = {
-            "generated_at": datetime.now().isoformat(),
+            "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             "year": self.current_year,
             "total_unique_cpes": len(cpe_counts),
             "total_cpe_entries": len(current_year_cpe_data["cpe_list"]),
@@ -217,177 +235,51 @@ class CPEAnalyzer:
         return current_year_cpe_analysis
 
     def _process_cpe_data_from_cache(self) -> dict[str, list[str]] | None:
-        """Process CPE data from cached nvd.json file"""
-        nvd_file = self.cache_dir / "nvd.json"
-
-        if not nvd_file.exists():
-            logger.warning(f"    ⚠️  NVD cache file not found: {nvd_file}")
-            return None
-
-        if not self.quiet:
-            logger.info(f"    📂 Processing CPE data from {nvd_file}")
-
-        cpe_list = []
-        vendor_list = []
-        product_list = []
-        type_list = []
-        cve_list = []
-
-        try:
-            with open(nvd_file, encoding="utf-8") as f:
-                if not self.quiet:
-                    logger.info(f"    📂 Loading NVD data from {nvd_file}...")
-                nvd_data = json.load(f)
-
-                # Handle different possible data structures
-                cve_items = []
-                if isinstance(nvd_data, list):
-                    cve_items = nvd_data
-                elif isinstance(nvd_data, dict):
-                    # Check for common NVD data structure patterns
-                    if "CVE_Items" in nvd_data:
-                        cve_items = nvd_data["CVE_Items"]
-                    elif "vulnerabilities" in nvd_data:
-                        cve_items = nvd_data["vulnerabilities"]
-                    else:
-                        # Assume it's a single CVE item
-                        cve_items = [nvd_data]
-
-                if not self.quiet:
-                    logger.info(f"    📊 Processing {len(cve_items):,} CVE records...")
-
-                for idx, cve_item in enumerate(cve_items):
-                    if idx % 50000 == 0 and idx > 0 and not self.quiet:
-                        logger.debug(f"    📊 Processed {idx:,} CVE records...")
-
-                    try:
-                        # Handle different CVE data structures
-                        cve_data = cve_item
-                        if "cve" in cve_item:
-                            cve_data = cve_item["cve"]
-
-                        cve_id = cve_data.get("id", cve_data.get("CVE_data_meta", {}).get("ID", ""))
-
-                        # Extract CPE data from configurations
-                        configurations = cve_data.get("configurations", [])
-                        if not configurations and "configurations" in cve_item:
-                            configurations = cve_item["configurations"]
-
-                        for config in configurations:
-                            for node in config.get("nodes", []):
-                                if "cpeMatch" in node:
-                                    for cpe_match in node["cpeMatch"]:
-                                        if cpe_match.get("vulnerable", False):
-                                            if cpe_string := cpe_match.get("criteria", ""):
-                                                cpe_list.append(cpe_string)
-                                                cve_list.append(cve_id)
-                                                vendor_list.append(self.extract_cpe_vendor(cpe_string))
-                                                product_list.append(self.extract_cpe_product(cpe_string))
-                                                type_list.append(self.extract_cpe_type(cpe_string))
-
-                    except (KeyError, TypeError, AttributeError):
-                        continue
-
-        except (FileNotFoundError, json.JSONDecodeError, OSError) as e:
-            logger.error(f"    ❌ Error processing NVD file: {e}")
-            return None
-
-        if not self.quiet:
-            logger.info(f"    ✅ Processed {len(cpe_list):,} CPE entries from {len(set(cve_list)):,} CVEs")
-
-        return {
-            "cpe_list": cpe_list,
-            "vendor_list": vendor_list,
-            "product_list": product_list,
-            "type_list": type_list,
-            "cve_list": cve_list,
-        }
+        """CPE entries across every counted CVE."""
+        return self._collect_cpe_data()
 
     def _process_current_year_cpe_data(self) -> dict[str, list[str]] | None:
-        """Process CPE data for current year only"""
-        nvd_file = self.cache_dir / "nvd.json"
+        """CPE entries for CVEs published in the current year."""
+        return self._collect_cpe_data(year=self.current_year)
 
-        if not nvd_file.exists():
-            logger.warning(f"    ⚠️  NVD cache file not found: {nvd_file}")
-            return None
+    def _collect_cpe_data(self, year: int | None = None) -> dict[str, list[str]] | None:
+        """Walk vulnerable CPE matches on the site's counted records.
 
-        if not self.quiet:
-            logger.info(f"    📂 Processing current year CPE data from {nvd_file}")
-
-        cpe_list = []
-        vendor_list = []
-        product_list = []
-        type_list = []
-        cve_list = []
+        Reads the shared record source rather than re-parsing nvd.json, so
+        rejected and pre-1999 records are excluded exactly as in the yearly
+        totals, and the feed is decoded once per build.
+        """
+        source = self.source or default_record_source(self.quiet)
+        cpe_list: list[str] = []
+        vendor_list: list[str] = []
+        product_list: list[str] = []
+        type_list: list[str] = []
+        cve_list: list[str] = []
 
         try:
-            with open(nvd_file, encoding="utf-8") as f:
-                if not self.quiet:
-                    logger.info(f"    📂 Loading NVD data for current year from {nvd_file}...")
-                nvd_data = json.load(f)
-
-                # Handle different possible data structures
-                cve_items = []
-                if isinstance(nvd_data, list):
-                    cve_items = nvd_data
-                elif isinstance(nvd_data, dict):
-                    # Check for common NVD data structure patterns
-                    if "CVE_Items" in nvd_data:
-                        cve_items = nvd_data["CVE_Items"]
-                    elif "vulnerabilities" in nvd_data:
-                        cve_items = nvd_data["vulnerabilities"]
-                    else:
-                        # Assume it's a single CVE item
-                        cve_items = [nvd_data]
-
-                if not self.quiet:
-                    logger.info(f"    📊 Processing {len(cve_items):,} CVE records for current year...")
-
-                for idx, cve_item in enumerate(cve_items):
-                    if idx % 50000 == 0 and idx > 0 and not self.quiet:
-                        logger.debug(f"    📊 Processed {idx:,} CVE records for current year...")
-
-                    try:
-                        # Handle different CVE data structures
-                        cve_data = cve_item
-                        if "cve" in cve_item:
-                            cve_data = cve_item["cve"]
-
-                        cve_id = cve_data.get("id", cve_data.get("CVE_data_meta", {}).get("ID", ""))
-
-                        # Check if CVE is from current year
-                        published_date = cve_data.get("published", cve_data.get("publishedDate", ""))
-                        if not published_date.startswith(str(self.current_year)):
-                            continue
-
-                        # Extract CPE data from configurations
-                        configurations = cve_data.get("configurations", [])
-                        if not configurations and "configurations" in cve_item:
-                            configurations = cve_item["configurations"]
-
-                        for config in configurations:
-                            for node in config.get("nodes", []):
-                                if "cpeMatch" in node:
-                                    for cpe_match in node["cpeMatch"]:
-                                        if cpe_match.get("vulnerable", False):
-                                            if cpe_string := cpe_match.get("criteria", ""):
-                                                cpe_list.append(cpe_string)
-                                                cve_list.append(cve_id)
-                                                vendor_list.append(self.extract_cpe_vendor(cpe_string))
-                                                product_list.append(self.extract_cpe_product(cpe_string))
-                                                type_list.append(self.extract_cpe_type(cpe_string))
-
-                    except (KeyError, TypeError, AttributeError):
-                        continue
-
-        except (FileNotFoundError, json.JSONDecodeError, OSError) as e:
-            logger.error(f"    ❌ Error processing NVD file for current year: {e}")
+            for cve_item, _pub in source.counted_records(year):
+                cve_data = cve_item.get("cve", cve_item)
+                cve_id = cve_data.get("id", "")
+                for config in cve_data.get("configurations", []) or []:
+                    for node in config.get("nodes", []) or []:
+                        for cpe_match in node.get("cpeMatch", []) or []:
+                            if not cpe_match.get("vulnerable", False):
+                                continue
+                            if cpe_string := cpe_match.get("criteria", ""):
+                                cpe_list.append(cpe_string)
+                                cve_list.append(cve_id)
+                                vendor_list.append(self.extract_cpe_vendor(cpe_string))
+                                product_list.append(self.extract_cpe_product(cpe_string))
+                                type_list.append(self.extract_cpe_type(cpe_string))
+        except (OSError, ValueError) as e:
+            logger.error(f"    ❌ Could not read CVE records for CPE analysis: {e}")
             return None
 
+        if not cpe_list:
+            return None
         if not self.quiet:
-            logger.info(
-                f"    ✅ Processed {len(cpe_list):,} CPE entries from {len(set(cve_list)):,} CVEs for {self.current_year}"
-            )
+            scope = f" for {year}" if year else ""
+            logger.info(f"    ✅ Processed {len(cpe_list):,} CPE entries from {len(set(cve_list)):,} CVEs{scope}")
 
         return {
             "cpe_list": cpe_list,
@@ -400,7 +292,7 @@ class CPEAnalyzer:
     def _generate_minimal_cpe_analysis(self) -> dict[str, Any]:
         """Generate minimal CPE analysis when no data is available"""
         return {
-            "generated_at": datetime.now().isoformat(),
+            "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             "total_unique_cpes": 0,
             "total_cpe_entries": 0,
             "total_cves_with_cpes": 0,

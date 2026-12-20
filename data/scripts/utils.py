@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 
@@ -64,7 +64,7 @@ def load_all_year_data(data_dir: Path) -> list[dict]:
         List of year data dictionaries
     """
     all_year_data: list[dict] = []
-    current_year = datetime.now().year
+    current_year = datetime.now(UTC).year
 
     for year in range(1999, current_year + 1):
         year_file = data_dir / f"cve_{year}.json"

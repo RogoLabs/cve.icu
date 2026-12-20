@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 270,
-      "avg_per_day": 24.13,
+      "avg_per_day": 17.85,
+      "avg_per_active_day": 24.13,
       "highest_day": {
         "date": "2007-03-02",
         "count": 114
@@ -491,8 +492,8 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 666,
-      "epss_gt_0_5": 121,
+      "epss_gt_0_1": 676,
+      "epss_gt_0_5": 123,
       "epss_gt_0_9": 3
     }
   },
@@ -536,7 +537,7 @@
       },
       {
         "name": "Mozilla",
-        "count": 89
+        "count": 88
       },
       {
         "name": "Hp",
@@ -588,83 +589,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-119",
-        "count": 431
+        "count": 431,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-79",
-        "count": 361
+        "count": 361,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-94",
-        "count": 308
+        "count": 308,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-89",
-        "count": 256
+        "count": 256,
+        "name": "SQL Injection"
       },
       {
         "cwe": "CWE-20",
-        "count": 237
+        "count": 237,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-264",
-        "count": 217
+        "count": 217,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-22",
-        "count": 165
+        "count": 165,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-200",
-        "count": 101
+        "count": 101,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-399",
-        "count": 98
+        "count": 98,
+        "name": "Resource Management Errors"
       },
       {
         "cwe": "CWE-189",
-        "count": 88
+        "count": 88,
+        "name": "Numeric Errors"
       },
       {
         "cwe": "CWE-287",
-        "count": 68
+        "count": 68,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-352",
-        "count": 37
+        "count": 37,
+        "name": "Cross-Site Request Forgery (CSRF)"
       },
       {
         "cwe": "CWE-16",
-        "count": 32
+        "count": 32,
+        "name": "Configuration"
       },
       {
         "cwe": "CWE-134",
-        "count": 30
+        "count": 30,
+        "name": "Format String"
       },
       {
         "cwe": "CWE-310",
-        "count": 24
+        "count": 24,
+        "name": "Cryptographic Issues"
       },
       {
         "cwe": "CWE-255",
-        "count": 23
+        "count": 23,
+        "name": "Credentials Management Errors"
       },
       {
         "cwe": "CWE-59",
-        "count": 23
+        "count": 23,
+        "name": "Link Following"
       },
       {
         "cwe": "CWE-362",
-        "count": 17
+        "count": 17,
+        "name": "Race Condition"
       },
       {
         "cwe": "CWE-190",
-        "count": 9
+        "count": 9,
+        "name": "Integer Overflow"
       },
       {
         "cwe": "CWE-787",
-        "count": 7
+        "count": 7,
+        "name": "Out-of-bounds Write"
       }
     ]
   },
@@ -672,11 +693,11 @@
     "vulnerability_status": [
       {
         "status": "Modified",
-        "count": 6506
+        "count": 6504
       },
       {
         "status": "Analyzed",
-        "count": 10
+        "count": 12
       }
     ],
     "cve_tags": [],
@@ -691,7 +712,7 @@
       },
       {
         "tag": "Third Party Advisory",
-        "count": 5058
+        "count": 5066
       },
       {
         "tag": "Exploit",
@@ -699,7 +720,7 @@
       },
       {
         "tag": "Broken Link",
-        "count": 2154
+        "count": 2180
       },
       {
         "tag": "US Government Resource",
@@ -710,12 +731,12 @@
         "count": 1358
       },
       {
-        "tag": "Permissions Required",
-        "count": 242
+        "tag": "Mailing List",
+        "count": 246
       },
       {
-        "tag": "Mailing List",
-        "count": 240
+        "tag": "Permissions Required",
+        "count": 244
       },
       {
         "tag": "Not Applicable",
@@ -727,7 +748,7 @@
       },
       {
         "tag": "Issue Tracking",
-        "count": 102
+        "count": 104
       },
       {
         "tag": "Release Notes",
@@ -748,7 +769,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:55.617141",
+    "processed_at": "2026-12-20T16:23:36.866070",
     "data_source": "data/cache/nvd.json"
   }
 }

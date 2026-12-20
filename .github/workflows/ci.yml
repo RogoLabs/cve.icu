@@ -7,7 +7,7 @@ permissions:
 on:
   # Run on pull requests
   pull_request:
-    branches: [ main, Refactor-Ideas ]
+    branches: [ main ]
   
   # Run on push to feature branches
   push:
@@ -71,7 +71,6 @@ jobs:
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
-        pip install pytest pytest-cov pytest-asyncio
         
     - name: Run tests with coverage
       run: |
@@ -108,9 +107,8 @@ jobs:
     - name: Show build system info
       run: python build.py info
         
-    - name: Quick build test
-      run: |
-        python data/scripts/quick_build.py
+    - name: Render templates against the committed data snapshot
+      run: python data/scripts/quick_build.py
         
     - name: Verify build outputs
       run: |

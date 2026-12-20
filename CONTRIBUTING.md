@@ -10,7 +10,7 @@ Be respectful and constructive in all interactions. We're all here to build bett
 
 ### Prerequisites
 
-- Python 3.11+
+- Python 3.12+
 - Git
 - ~2GB disk space for cached data
 
@@ -100,7 +100,7 @@ We especially welcome contributions in:
 
 1. **Test Coverage** - More edge cases and integration tests
 2. **Performance** - Build time and data processing optimizations
-3. **Visualizations** - New Chart.js visualizations
+3. **Visualizations** - New charts (inline SVG via the shared runtime in web/static/js/app.js)
 4. **Documentation** - Improved explanations and examples
 5. **Accessibility** - Web accessibility improvements
 

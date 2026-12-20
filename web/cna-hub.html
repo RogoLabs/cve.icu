@@ -14,14 +14,15 @@
 <meta property="og:title" content="CVE.ICU">
 <meta property="og:description" content="Counts and statistics for every CVE published from 1999 to 2026.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cve.icu">
+<meta property="og:url" content="https://cve.icu/cna-hub.html">
+<link rel="canonical" href="https://cve.icu/cna-hub.html">
 <meta property="og:image" content="https://cve.icu/static/images/logo.png">
 
 <link rel="icon" type="image/png" href="static/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=6ef77805">
+<link rel="stylesheet" href="static/css/style.css?v=bc802b2d">
 
 <!-- Page-specific head content (styles, preloads) -->
 
@@ -146,7 +147,7 @@ and how well their names line up with the official registry.</p>
   </div>
 </footer>
 
-<script src="static/js/app.js?v=6ef77805"></script>
+<script src="static/js/app.js?v=bc802b2d"></script>
 
 <script>
 CVE.page(async () => {
@@ -166,7 +167,7 @@ CVE.page(async () => {
       <div class="v">${t.v}</div><div class="sub">${t.sub}</div></div>`).join('');
 
   chart.rank('#top', list.slice().sort((a, b) => b.count - a.count).slice(0, 12)
-    .map(c => ({ label: c.name, sub: `since ${c.first_cve_year || '?'}`, value: c.count })),
+    .map(c => ({ label: CVE.cnaName(c), sub: `since ${c.first_cve_year || '?'}`, value: c.count })),
     { compact: true, name: 'cve-icu-largest-publishers' });
 });
 </script>

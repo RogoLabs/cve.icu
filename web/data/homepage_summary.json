@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-10-01T10:00:50.207447Z",
-  "data_as_of": "2026-10-01T09:53:37.174293Z",
+  "generated_at": "2026-12-20T22:25:50.981215Z",
+  "data_as_of": "2026-12-20T22:23:00.213094Z",
   "data_age_hours": 0.0,
-  "source_last_run": "2026-10-01T09:45:50.205656+00:00",
+  "source_last_run": "2026-12-20T22:11:05.869792+00:00",
   "source_age_hours": 0.2,
-  "source_cve_count": 400172,
+  "source_cve_count": 450700,
   "current_year": 2026,
   "yearly_summary": {
     "years": {
@@ -114,11 +114,11 @@
       },
       "2025": {
         "year": 2025,
-        "total_cves": 48152
+        "total_cves": 48149
       },
       "2026": {
         "year": 2026,
-        "total_cves": 72869
+        "total_cves": 122271
       }
     }
   },
@@ -127,10 +127,10 @@
       {
         "year": 1999,
         "cves": 894,
-        "growth_rate": 0,
-        "growth_absolute": 0,
+        "growth_rate": null,
+        "growth_absolute": null,
         "is_ytd": false,
-        "growth_rate_3yr_avg": 0
+        "growth_rate_3yr_avg": null
       },
       {
         "year": 2000,
@@ -146,7 +146,7 @@
         "growth_rate": 64.5,
         "growth_absolute": 657,
         "is_ytd": false,
-        "growth_rate_3yr_avg": 26.2
+        "growth_rate_3yr_avg": 39.2
       },
       {
         "year": 2002,
@@ -334,90 +334,93 @@
       },
       {
         "year": 2025,
-        "cves": 48152,
+        "cves": 48149,
         "growth_rate": 20.5,
-        "growth_absolute": 8199,
+        "growth_absolute": 8196,
         "is_ytd": false,
         "growth_rate_3yr_avg": 24.7
       },
       {
         "year": 2026,
-        "cves": 72869,
-        "growth_rate": 104.6,
-        "growth_absolute": 37261,
+        "cves": 122271,
+        "growth_rate": 162.4,
+        "growth_absolute": 75362,
         "is_ytd": true,
-        "projected_full_year": 97070,
-        "ytd_vs_prev_full": 51.3,
-        "ytd_vs_prev_ytd": 104.6,
-        "prev_year_ytd_actual": 35608,
-        "growth_rate_3yr_avg": 104.6
+        "ytd_vs_prev_full": 153.9,
+        "ytd_through": "2026-12-19",
+        "ytd_cves_through": 121778,
+        "prev_year_ytd_actual": 46416,
+        "ytd_vs_prev_ytd": 162.4,
+        "ytd_absolute": 75362,
+        "projected_full_year": 125918,
+        "growth_rate_3yr_avg": 162.4
       }
     ]
   },
   "cvss_analysis": {
     "score_distribution": {
       "v2.0": {
-        "10.0": 9031,
-        "5.0": 26886,
-        "7.5": 27115,
-        "4.6": 5466,
-        "5.1": 1171,
+        "10.0": 9186,
+        "5.0": 27275,
+        "7.5": 27723,
+        "4.6": 5472,
+        "5.1": 1181,
         "3.7": 152,
         "0.0": 17,
-        "6.4": 2745,
-        "7.2": 6194,
-        "4.9": 2056,
-        "2.1": 6848,
-        "7.8": 3231,
-        "2.6": 1409,
-        "6.2": 235,
-        "9.3": 8442,
-        "1.2": 183,
-        "3.6": 870,
-        "7.6": 1265,
-        "7.1": 1040,
-        "4.0": 9154,
-        "9.0": 3854,
-        "4.3": 27237,
-        "3.5": 7524,
-        "3.3": 1513,
-        "6.8": 15524,
+        "6.4": 2780,
+        "7.2": 6195,
+        "4.9": 2055,
+        "2.1": 6856,
+        "7.8": 3272,
+        "2.6": 1446,
+        "6.2": 234,
+        "9.3": 8444,
+        "1.2": 182,
+        "3.6": 871,
+        "7.6": 1266,
+        "7.1": 1039,
+        "4.0": 9372,
+        "9.0": 3965,
+        "4.3": 27317,
+        "3.5": 7529,
+        "3.3": 1569,
+        "6.8": 15538,
         "5.4": 1613,
-        "1.7": 436,
-        "6.9": 1501,
+        "1.7": 477,
+        "6.9": 1504,
         "1.9": 882,
         "3.8": 16,
-        "8.5": 487,
-        "8.3": 501,
-        "6.6": 198,
-        "9.4": 125,
-        "5.8": 4281,
+        "8.5": 486,
+        "8.3": 548,
+        "6.6": 197,
+        "9.4": 124,
+        "5.8": 4353,
         "8.8": 46,
-        "6.5": 9619,
-        "4.4": 1031,
-        "5.2": 587,
+        "6.5": 9947,
+        "4.4": 1032,
+        "5.2": 588,
         "4.8": 95,
-        "6.3": 149,
-        "6.0": 1016,
-        "4.7": 362,
-        "1.0": 56,
-        "5.5": 1780,
+        "6.3": 148,
+        "6.0": 1017,
+        "4.7": 368,
+        "1.0": 58,
+        "5.5": 1812,
         "5.6": 55,
-        "6.1": 461,
+        "6.1": 472,
         "5.7": 56,
         "1.5": 36,
-        "3.2": 59,
+        "3.2": 71,
         "9.7": 11,
         "2.3": 62,
-        "4.1": 57,
+        "4.1": 56,
         "2.7": 164,
-        "2.4": 22,
-        "2.9": 215,
+        "2.4": 21,
+        "2.9": 216,
         "7.9": 85,
         "7.3": 10,
         "3.4": 2,
         "7.4": 31,
-        "1.8": 44,
+        "1.8": 45,
         "3.0": 14,
         "5.9": 15,
         "8.0": 36,
@@ -427,292 +430,290 @@
         "2.8": 14,
         "5.3": 1,
         "6.7": 5,
-        "7.0": 10,
+        "7.0": 9,
         "1.4": 34,
         "8.7": 6,
         "0.8": 6,
         "2.2": 3
       },
       "v3.0": {
-        "7.5": 6184,
-        "9.8": 6066,
-        "5.6": 88,
-        "6.1": 3787,
-        "5.9": 1079,
-        "4.2": 119,
-        "3.7": 242,
-        "6.3": 335,
-        "6.5": 3545,
-        "5.3": 1896,
-        "6.8": 616,
-        "4.9": 331,
-        "5.5": 2545,
-        "7.8": 6583,
-        "3.3": 664,
-        "8.1": 1075,
-        "7.3": 442,
-        "4.3": 1482,
-        "8.3": 147,
-        "8.6": 459,
-        "10.0": 282,
-        "8.0": 274,
-        "6.7": 322,
-        "9.1": 489,
-        "7.2": 778,
-        "8.8": 5653,
-        "9.9": 162,
-        "8.5": 156,
-        "8.7": 42,
+        "7.5": 6308,
+        "9.8": 6187,
+        "5.6": 85,
+        "6.1": 3829,
+        "5.9": 1087,
+        "4.2": 105,
+        "3.7": 221,
+        "6.3": 328,
+        "6.5": 3572,
+        "5.3": 1872,
+        "6.8": 608,
+        "4.9": 341,
+        "5.5": 2593,
+        "7.8": 6809,
+        "3.3": 675,
+        "8.1": 1101,
+        "7.3": 430,
+        "4.3": 1472,
+        "8.3": 128,
+        "8.6": 443,
+        "10.0": 271,
+        "8.0": 272,
+        "6.7": 326,
+        "9.1": 506,
+        "7.2": 789,
+        "8.8": 5763,
+        "9.9": 165,
+        "8.5": 146,
+        "8.7": 36,
         "6.9": 18,
-        "4.4": 219,
-        "2.3": 22,
-        "5.8": 147,
-        "4.0": 159,
-        "8.4": 219,
-        "7.4": 347,
-        "6.2": 174,
-        "7.6": 170,
-        "5.4": 2234,
-        "5.1": 95,
-        "7.0": 547,
-        "7.7": 164,
+        "4.4": 213,
+        "2.3": 18,
+        "5.8": 131,
+        "4.0": 141,
+        "8.4": 179,
+        "7.4": 341,
+        "6.2": 164,
+        "7.6": 166,
+        "5.4": 2275,
+        "5.1": 82,
+        "7.0": 550,
+        "7.7": 150,
         "2.5": 38,
-        "4.7": 408,
-        "5.0": 145,
-        "3.5": 99,
-        "3.1": 166,
+        "4.7": 405,
+        "5.0": 134,
+        "3.5": 91,
+        "3.1": 153,
         "6.6": 138,
-        "9.0": 149,
-        "9.6": 181,
-        "6.4": 215,
-        "4.6": 184,
-        "7.1": 539,
-        "4.1": 52,
-        "8.2": 598,
-        "2.0": 8,
-        "2.9": 19,
-        "2.6": 12,
-        "9.3": 62,
-        "5.7": 118,
-        "7.9": 18,
-        "3.4": 22,
-        "3.8": 44,
-        "4.8": 589,
-        "2.7": 86,
-        "6.0": 143,
-        "4.5": 39,
+        "9.0": 138,
+        "9.6": 180,
+        "6.4": 207,
+        "4.6": 174,
+        "7.1": 526,
+        "4.1": 47,
+        "8.2": 589,
+        "2.0": 5,
+        "2.9": 14,
+        "2.6": 9,
+        "9.3": 59,
+        "5.7": 116,
+        "7.9": 16,
+        "3.4": 19,
+        "3.8": 40,
+        "4.8": 583,
+        "2.7": 85,
+        "6.0": 140,
+        "4.5": 35,
         "3.0": 7,
-        "9.4": 47,
-        "2.4": 57,
-        "2.8": 20,
-        "2.1": 8,
-        "1.8": 5,
+        "9.4": 46,
+        "2.4": 56,
+        "2.8": 16,
+        "2.1": 7,
+        "1.8": 4,
         "1.9": 3,
-        "3.9": 27,
-        "5.2": 59,
-        "2.2": 15,
-        "3.6": 11,
-        "8.9": 4,
-        "1.6": 1,
-        "3.2": 6,
+        "3.9": 23,
+        "5.2": 55,
+        "2.2": 13,
+        "3.6": 13,
+        "8.9": 3,
+        "3.2": 5,
         "0.0": 4
       },
       "v3.1": {
-        "7.3": 5491,
-        "7.5": 22855,
-        "9.8": 20884,
-        "8.2": 2414,
-        "7.8": 21024,
-        "5.5": 16318,
-        "7.1": 6995,
-        "8.8": 18788,
-        "5.3": 10734,
-        "9.1": 3499,
-        "3.3": 1897,
-        "6.5": 18305,
-        "6.1": 10240,
-        "4.8": 2969,
-        "7.0": 1673,
-        "5.9": 3741,
-        "8.4": 1530,
-        "3.7": 1176,
-        "4.7": 2168,
-        "7.4": 1323,
-        "4.5": 239,
-        "4.3": 11641,
-        "5.0": 886,
-        "6.3": 6018,
-        "5.6": 438,
-        "8.1": 5600,
-        "7.2": 4902,
-        "5.4": 10919,
-        "4.6": 997,
-        "6.8": 2177,
-        "4.4": 1969,
-        "9.9": 1459,
-        "5.8": 645,
-        "7.7": 1269,
-        "5.7": 764,
-        "6.0": 641,
-        "9.6": 1296,
-        "6.7": 2533,
-        "9.0": 682,
-        "10.0": 1311,
-        "7.6": 1181,
-        "9.3": 904,
-        "4.9": 2181,
-        "4.2": 639,
-        "4.0": 669,
-        "3.4": 142,
-        "8.0": 1383,
-        "5.1": 402,
-        "6.6": 754,
-        "6.4": 4114,
-        "8.6": 1539,
-        "6.2": 1113,
-        "4.1": 421,
-        "2.5": 263,
-        "7.9": 181,
-        "8.9": 105,
-        "2.7": 659,
-        "2.4": 771,
-        "3.5": 2416,
-        "8.3": 1088,
-        "3.1": 911,
-        "3.8": 355,
-        "1.9": 52,
-        "2.6": 181,
-        "3.6": 89,
-        "2.8": 113,
-        "9.4": 278,
-        "5.2": 175,
-        "8.7": 593,
-        "2.1": 17,
-        "8.5": 945,
-        "2.2": 126,
-        "2.3": 116,
-        "6.9": 169,
-        "1.6": 8,
-        "3.9": 174,
-        "1.8": 30,
-        "2.0": 102,
-        "2.9": 171,
-        "3.0": 87,
-        "3.2": 99,
-        "1.7": 2,
-        "0.0": 44,
-        "9.2": 9
+        "5.3": 12766,
+        "7.5": 28757,
+        "9.8": 29271,
+        "8.2": 2250,
+        "7.8": 24744,
+        "5.5": 20283,
+        "7.1": 7562,
+        "8.8": 26491,
+        "7.3": 3409,
+        "9.1": 4184,
+        "3.3": 2151,
+        "6.5": 22333,
+        "6.1": 13917,
+        "4.8": 4317,
+        "7.0": 2602,
+        "5.9": 3295,
+        "8.4": 1194,
+        "3.7": 1262,
+        "4.7": 2044,
+        "7.4": 1460,
+        "4.5": 184,
+        "4.3": 12578,
+        "5.0": 775,
+        "6.3": 3004,
+        "5.6": 354,
+        "8.1": 6812,
+        "7.2": 6544,
+        "5.4": 15852,
+        "4.6": 894,
+        "6.8": 2436,
+        "4.4": 2010,
+        "9.9": 1604,
+        "5.8": 509,
+        "7.7": 1238,
+        "5.7": 663,
+        "6.0": 513,
+        "9.6": 1618,
+        "6.7": 2572,
+        "9.0": 601,
+        "10.0": 1253,
+        "7.6": 953,
+        "9.3": 866,
+        "4.9": 2529,
+        "4.2": 676,
+        "4.0": 349,
+        "3.4": 144,
+        "8.0": 1281,
+        "6.6": 741,
+        "6.4": 3131,
+        "8.6": 1402,
+        "6.2": 756,
+        "5.1": 239,
+        "4.1": 322,
+        "2.5": 203,
+        "7.9": 119,
+        "8.9": 62,
+        "2.7": 755,
+        "2.4": 426,
+        "3.5": 902,
+        "8.3": 1084,
+        "3.1": 920,
+        "3.8": 353,
+        "1.9": 31,
+        "2.6": 93,
+        "3.6": 117,
+        "2.8": 83,
+        "9.4": 244,
+        "5.2": 155,
+        "8.7": 535,
+        "2.1": 16,
+        "8.5": 813,
+        "2.2": 102,
+        "2.3": 114,
+        "3.9": 107,
+        "1.8": 14,
+        "6.9": 74,
+        "3.2": 71,
+        "2.0": 43,
+        "3.0": 55,
+        "2.9": 95,
+        "0.0": 14,
+        "9.2": 3,
+        "1.6": 4
       },
       "v4.0": {
-        "7.1": 1654,
-        "8.7": 3363,
-        "10.0": 378,
-        "7.3": 508,
-        "9.3": 1909,
-        "8.6": 1159,
-        "6.9": 3437,
-        "5.9": 292,
-        "5.1": 2238,
-        "8.8": 757,
-        "5.3": 3549,
-        "2.1": 3012,
-        "9.2": 471,
-        "6.3": 799,
-        "5.5": 2590,
-        "5.2": 83,
-        "9.1": 125,
-        "2.0": 1003,
-        "4.8": 792,
-        "5.4": 267,
-        "2.3": 484,
-        "8.2": 497,
-        "9.4": 476,
-        "1.9": 791,
-        "9.0": 82,
-        "1.0": 52,
-        "8.5": 1047,
-        "7.5": 191,
-        "8.9": 367,
-        "5.7": 182,
-        "7.0": 433,
-        "7.7": 421,
-        "6.7": 126,
-        "6.8": 426,
-        "4.6": 242,
-        "8.1": 44,
-        "1.8": 66,
-        "8.4": 552,
-        "6.4": 110,
-        "1.3": 198,
-        "6.0": 411,
-        "8.3": 377,
-        "5.6": 79,
-        "7.4": 972,
-        "1.2": 64,
-        "7.2": 295,
-        "6.2": 51,
-        "7.8": 63,
-        "6.1": 119,
-        "9.5": 102,
-        "6.5": 18,
-        "9.9": 31,
-        "7.6": 200,
-        "5.8": 129,
-        "4.3": 32,
-        "4.1": 42,
-        "4.9": 67,
-        "2.4": 75,
-        "6.6": 102,
-        "4.4": 20,
-        "5.0": 15,
-        "2.7": 74,
-        "7.9": 24,
-        "2.9": 213,
-        "1.1": 73,
-        "4.5": 21,
-        "4.7": 14,
-        "4.0": 16,
-        "8.0": 14,
-        "1.7": 44,
-        "0.0": 61,
+        "7.1": 2887,
+        "8.7": 4975,
+        "10.0": 439,
+        "7.3": 663,
+        "9.3": 2627,
+        "7.2": 519,
+        "8.6": 1841,
+        "6.9": 4980,
+        "5.9": 440,
+        "5.1": 2965,
+        "8.8": 958,
+        "5.3": 5530,
+        "2.1": 3821,
+        "9.2": 782,
+        "6.3": 1463,
+        "5.5": 3227,
+        "5.2": 115,
+        "9.1": 284,
+        "2.0": 1241,
+        "4.8": 1127,
+        "5.4": 324,
+        "2.3": 975,
+        "8.2": 963,
+        "9.4": 659,
+        "1.9": 926,
+        "9.0": 125,
+        "1.0": 67,
+        "8.5": 1566,
+        "7.5": 274,
+        "8.9": 415,
+        "5.7": 302,
+        "7.0": 643,
+        "7.7": 695,
+        "6.7": 181,
+        "6.8": 835,
+        "4.6": 289,
+        "8.1": 52,
+        "1.8": 85,
+        "8.4": 740,
+        "6.4": 134,
+        "1.3": 215,
+        "6.0": 727,
+        "8.3": 640,
+        "5.6": 110,
+        "7.4": 1032,
+        "1.2": 79,
+        "6.2": 67,
+        "7.8": 78,
+        "6.1": 193,
+        "9.5": 137,
+        "6.5": 36,
+        "9.9": 43,
+        "7.6": 341,
+        "5.8": 214,
+        "4.3": 50,
+        "4.1": 62,
+        "4.9": 78,
+        "2.4": 92,
+        "6.6": 109,
+        "4.4": 31,
+        "5.0": 19,
+        "2.7": 79,
+        "7.9": 27,
+        "2.9": 242,
+        "1.1": 81,
+        "4.5": 22,
+        "4.7": 19,
+        "4.0": 22,
+        "8.0": 16,
+        "1.7": 48,
+        "0.0": 67,
         "2.6": 1,
         "0.3": 14,
-        "0.9": 21,
+        "0.9": 32,
         "2.5": 2,
-        "0.5": 6,
-        "0.6": 15,
+        "0.5": 8,
+        "0.6": 17,
         "2.2": 6,
         "3.7": 1,
-        "3.8": 6,
+        "3.8": 8,
         "0.1": 2,
-        "0.4": 1,
+        "0.4": 3,
         "3.6": 6,
         "3.3": 2,
         "1.6": 1,
-        "4.2": 1
+        "4.2": 2
       }
     },
-    "kev_global_count": 1730,
-    "total_scores_all_versions": 545568
+    "kev_global_count": 1861,
+    "total_scores_all_versions": 606542
   },
   "epss_analysis": {
     "statistics": {
-      "average_score": 0.027117,
-      "gt_0_1": 17275,
-      "gt_0_3": 7025,
-      "gt_0_5": 4316,
-      "gt_0_7": 2449,
-      "gt_0_9": 796
+      "average_score": 0.02518,
+      "gt_0_1": 17948,
+      "gt_0_3": 7367,
+      "gt_0_5": 4501,
+      "gt_0_7": 2583,
+      "gt_0_9": 872
     },
-    "total_cves_with_epss": 381189,
-    "total_cves_with_epss_matched": 380507,
-    "epss_without_published_record": 682
+    "total_cves_with_epss": 431160,
+    "total_cves_with_epss_matched": 430460,
+    "epss_without_published_record": 700
   },
   "kev_analysis": {
     "statistics": {
-      "added_last_30_days": 43,
-      "added_last_90_days": 99,
-      "ransomware_associated": 361
+      "added_last_30_days": 75,
+      "added_last_90_days": 145,
+      "ransomware_associated": 366
     },
     "by_year_added": {
       "2021": 311,
@@ -720,7 +721,7 @@
       "2023": 187,
       "2024": 186,
       "2025": 245,
-      "2026": 246
+      "2026": 377
     },
     "by_year_published": {
       "2002": 1,
@@ -735,97 +736,108 @@
       "2012": 22,
       "2013": 35,
       "2014": 34,
-      "2015": 45,
-      "2016": 53,
+      "2015": 47,
+      "2016": 54,
       "2017": 89,
       "2018": 76,
       "2019": 129,
       "2020": 146,
-      "2021": 214,
-      "2022": 131,
-      "2023": 165,
-      "2024": 160,
-      "2025": 197,
-      "2026": 174
+      "2021": 215,
+      "2022": 134,
+      "2023": 169,
+      "2024": 165,
+      "2025": 206,
+      "2026": 280
     }
   },
   "cwe_analysis": {
     "top_cwes": [
       {
         "id": "79",
-        "name": "CWE-79: Cross-site Scripting (XSS)",
-        "count": 54207,
-        "description": "Cross-site Scripting (XSS)"
+        "cwe": "CWE-79",
+        "count": 52094,
+        "description": "Cross-site Scripting (XSS)",
+        "name": "CWE-79: Cross-site Scripting (XSS)"
       },
       {
         "id": "89",
-        "name": "CWE-89: SQL Injection",
-        "count": 24629,
-        "description": "SQL Injection"
+        "cwe": "CWE-89",
+        "count": 22285,
+        "description": "SQL Injection",
+        "name": "CWE-89: SQL Injection"
       },
       {
         "id": "787",
-        "name": "CWE-787: Out-of-bounds Write",
-        "count": 17365,
-        "description": "Out-of-bounds Write"
-      },
-      {
-        "id": "20",
-        "name": "CWE-20: Improper Input Validation",
-        "count": 13762,
-        "description": "Improper Input Validation"
+        "cwe": "CWE-787",
+        "count": 16174,
+        "description": "Out-of-bounds Write",
+        "name": "CWE-787: Out-of-bounds Write"
       },
       {
         "id": "119",
-        "name": "CWE-119: Buffer Overflow",
-        "count": 12752,
-        "description": "Buffer Overflow"
+        "cwe": "CWE-119",
+        "count": 14845,
+        "description": "Buffer Overflow",
+        "name": "CWE-119: Buffer Overflow"
       },
       {
-        "id": "22",
-        "name": "CWE-22: Path Traversal",
-        "count": 11784,
-        "description": "Path Traversal"
-      },
-      {
-        "id": "200",
-        "name": "CWE-200: Information Exposure",
-        "count": 11548,
-        "description": "Information Exposure"
-      },
-      {
-        "id": "125",
-        "name": "CWE-125: Out-of-bounds Read",
-        "count": 11370,
-        "description": "Out-of-bounds Read"
+        "id": "20",
+        "cwe": "CWE-20",
+        "count": 14035,
+        "description": "Improper Input Validation",
+        "name": "CWE-20: Improper Input Validation"
       },
       {
         "id": "862",
-        "name": "CWE-862: Missing Authorization",
-        "count": 11052,
-        "description": "Missing Authorization"
+        "cwe": "CWE-862",
+        "count": 13422,
+        "description": "Missing Authorization",
+        "name": "CWE-862: Missing Authorization"
+      },
+      {
+        "id": "200",
+        "cwe": "CWE-200",
+        "count": 12627,
+        "description": "Information Exposure",
+        "name": "CWE-200: Information Exposure"
+      },
+      {
+        "id": "22",
+        "cwe": "CWE-22",
+        "count": 11805,
+        "description": "Path Traversal",
+        "name": "CWE-22: Path Traversal"
+      },
+      {
+        "id": "125",
+        "cwe": "CWE-125",
+        "count": 11415,
+        "description": "Out-of-bounds Read",
+        "name": "CWE-125: Out-of-bounds Read"
       },
       {
         "id": "416",
-        "name": "CWE-416: Use After Free",
-        "count": 10437,
-        "description": "Use After Free"
+        "cwe": "CWE-416",
+        "count": 11157,
+        "description": "Use After Free",
+        "name": "CWE-416: Use After Free"
       }
     ],
-    "total_cves_with_cwe": 271667,
-    "total_unique_cwes": 69
+    "total_cves_with_cwe": 366900,
+    "total_unique_cwes": 815
   },
   "cna_analysis": {
     "cna_list": [
       {
         "name": "mitre",
+        "display_name": "MITRE Corporation",
         "assigner_org_id": "8254265b-2729-46b6-b9e3-3dfca2d5bfca",
-        "count": 115148,
+        "count": 115692,
         "years_active": 28,
         "first_cve_year": 1999,
         "last_cve_year": 2026,
         "first_cve_date": "1999-09-29T00:00:00.000Z",
-        "last_cve_date": "2026-09-30T19:40:53.200Z",
+        "last_cve_date": "2026-12-20T01:58:08.958Z",
         "days_since_last_cve": 0,
         "activity_status": "Active",
         "is_official": true,
@@ -833,26 +845,26 @@
           "Program"
         ],
         "cves_by_year": {
-          "2001": 1323,
-          "2002": 1690,
-          "2004": 1612,
-          "2007": 6730,
-          "2005": 6302,
-          "2003": 1223,
-          "2006": 6355,
-          "2000": 1437,
-          "2009": 4899,
           "1999": 320,
+          "2000": 1437,
+          "2001": 1323,
+          "2004": 1612,
+          "2002": 1690,
           "2020": 7221,
+          "2005": 6302,
+          "2006": 6355,
+          "2007": 6730,
+          "2009": 4899,
+          "2003": 1223,
           "2016": 1647,
           "2010": 2831,
           "2011": 2086,
           "2014": 2655,
           "2015": 2031,
-          "2019": 7730,
           "2013": 1234,
+          "2019": 7730,
           "2021": 6473,
-          "2025": 5203,
+          "2025": 5201,
           "2008": 5038,
           "2018": 7290,
           "2017": 6611,
@@ -860,7 +872,7 @@
           "2022": 7610,
           "2023": 6237,
           "2024": 5910,
-          "2026": 3343
+          "2026": 3889
         },
         "years_active_list": [
           1999,
@@ -868,35 +880,36 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 322,
-        "epss_high_count": 1738,
-        "epss_elevated_count": 7271,
+        "kev_count": 347,
+        "epss_high_count": 1780,
+        "epss_elevated_count": 7488,
         "top_cwes": [],
         "rank": 1
       },
       {
         "name": "GitHub_M",
+        "display_name": "GitHub, Inc. (maintainer security advisories)",
         "assigner_org_id": "a0819718-46f1-4df5-94e2-005712e83aaa",
-        "count": 20546,
+        "count": 23866,
         "years_active": 8,
         "first_cve_year": 2019,
         "last_cve_year": 2026,
         "first_cve_date": "2019-09-30T21:39:38.000Z",
-        "last_cve_date": "2026-09-30T21:15:12.862Z",
-        "days_since_last_cve": 0,
+        "last_cve_date": "2026-12-19T00:38:32.813Z",
+        "days_since_last_cve": 1,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
           "Open Source"
         ],
         "cves_by_year": {
-          "2020": 498,
           "2019": 26,
+          "2020": 498,
           "2022": 1293,
-          "2024": 2120,
           "2021": 1065,
+          "2024": 2120,
           "2023": 1771,
-          "2026": 10907,
+          "2026": 14227,
           "2025": 2866
         },
         "years_active_list": [
@@ -905,21 +918,55 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 41,
-        "epss_high_count": 174,
-        "epss_elevated_count": 385,
+        "kev_count": 50,
+        "epss_high_count": 190,
+        "epss_elevated_count": 458,
         "top_cwes": [],
         "rank": 2
       },
       {
+        "name": "Linux",
+        "display_name": "kernel.org",
+        "assigner_org_id": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
+        "count": 21350,
+        "years_active": 3,
+        "first_cve_year": 2024,
+        "last_cve_year": 2026,
+        "first_cve_date": "2024-02-20T12:52:56.753Z",
+        "last_cve_date": "2026-12-16T16:03:54.953Z",
+        "days_since_last_cve": 4,
+        "activity_status": "Active",
+        "is_official": true,
+        "cna_types": [
+          "Open Source"
+        ],
+        "cves_by_year": {
+          "2024": 4287,
+          "2025": 5674,
+          "2026": 11389
+        },
+        "years_active_list": [
+          2024,
+          2026
+        ],
+        "severity_distribution": {},
+        "top_cwe_types": {},
+        "kev_count": 13,
+        "epss_high_count": 6,
+        "epss_elevated_count": 17,
+        "top_cwes": [],
+        "rank": 3
+      },
+      {
         "name": "Patchstack",
+        "display_name": "Patchstack",
         "assigner_org_id": "21595511-bba5-4825-b968-b78d1f9984a3",
-        "count": 18200,
+        "count": 21118,
         "years_active": 6,
         "first_cve_year": 2021,
         "last_cve_year": 2026,
         "first_cve_date": "2021-09-09T11:18:20.862Z",
-        "last_cve_date": "2026-09-30T17:39:08.197Z",
+        "last_cve_date": "2026-12-20T10:00:15.891Z",
         "days_since_last_cve": 0,
         "activity_status": "Active",
         "is_official": true,
@@ -931,7 +978,7 @@
           "2021": 30,
           "2023": 2146,
           "2024": 4564,
-          "2026": 4073,
+          "2026": 6991,
           "2025": 7006
         },
         "years_active_list": [
@@ -942,51 +989,20 @@
         "top_cwe_types": {},
         "kev_count": 0,
         "epss_high_count": 12,
-        "epss_elevated_count": 34,
-        "top_cwes": [],
-        "rank": 3
-      },
-      {
-        "name": "Linux",
-        "assigner_org_id": "416baaa9-dc9f-4396-8d5f-8c081fb06d67",
-        "count": 17115,
-        "years_active": 3,
-        "first_cve_year": 2024,
-        "last_cve_year": 2026,
-        "first_cve_date": "2024-02-20T12:52:56.753Z",
-        "last_cve_date": "2026-09-29T12:02:12.574Z",
-        "days_since_last_cve": 1,
-        "activity_status": "Active",
-        "is_official": true,
-        "cna_types": [
-          "Open Source"
-        ],
-        "cves_by_year": {
-          "2024": 4287,
-          "2025": 5674,
-          "2026": 7154
-        },
-        "years_active_list": [
-          2024,
-          2026
-        ],
-        "severity_distribution": {},
-        "top_cwe_types": {},
-        "kev_count": 11,
-        "epss_high_count": 2,
-        "epss_elevated_count": 9,
+        "epss_elevated_count": 37,
         "top_cwes": [],
         "rank": 4
       },
       {
         "name": "VulDB",
+        "display_name": "VulDB",
         "assigner_org_id": "1af790b2-7ee1-4545-860a-a788eba489b5",
-        "count": 16985,
+        "count": 19348,
         "years_active": 5,
         "first_cve_year": 2022,
         "last_cve_year": 2026,
         "first_cve_date": "2022-03-28T18:00:15.000Z",
-        "last_cve_date": "2026-10-01T06:15:12.332Z",
+        "last_cve_date": "2026-12-20T22:15:12.121Z",
         "days_since_last_cve": 0,
         "activity_status": "Active",
         "is_official": true,
@@ -995,10 +1011,10 @@
         ],
         "cves_by_year": {
           "2023": 1931,
-          "2022": 853,
           "2024": 2930,
-          "2025": 5901,
-          "2026": 5370
+          "2022": 853,
+          "2026": 7733,
+          "2025": 5901
         },
         "years_active_list": [
           2022,
@@ -1006,22 +1022,23 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 4,
-        "epss_high_count": 32,
-        "epss_elevated_count": 244,
+        "kev_count": 6,
+        "epss_high_count": 35,
+        "epss_elevated_count": 288,
         "top_cwes": [],
         "rank": 5
       },
       {
         "name": "microsoft",
+        "display_name": "Microsoft Corporation",
         "assigner_org_id": "f38d906d-7342-40ea-92c1-6c4a2c6478c8",
-        "count": 14480,
+        "count": 18414,
         "years_active": 22,
         "first_cve_year": 2005,
         "last_cve_year": 2026,
         "first_cve_date": "2005-04-13T04:00:00.000Z",
-        "last_cve_date": "2026-09-25T19:39:27.315Z",
-        "days_since_last_cve": 5,
+        "last_cve_date": "2026-12-17T22:32:46.876Z",
+        "days_since_last_cve": 2,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1031,25 +1048,25 @@
           "2005": 49,
           "2006": 121,
           "2007": 109,
-          "2014": 342,
           "2008": 146,
+          "2014": 342,
           "2009": 170,
           "2010": 264,
           "2011": 221,
           "2012": 148,
           "2013": 321,
-          "2018": 703,
           "2015": 526,
           "2017": 695,
+          "2018": 703,
           "2016": 461,
           "2020": 1262,
           "2019": 845,
-          "2023": 994,
           "2021": 871,
+          "2023": 994,
           "2022": 931,
           "2024": 1095,
           "2025": 1244,
-          "2026": 2962
+          "2026": 6896
         },
         "years_active_list": [
           2005,
@@ -1057,155 +1074,22 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 380,
-        "epss_high_count": 545,
-        "epss_elevated_count": 3649,
+        "kev_count": 387,
+        "epss_high_count": 558,
+        "epss_elevated_count": 3692,
         "top_cwes": [],
         "rank": 6
       },
       {
-        "name": "redhat",
-        "assigner_org_id": "53f830b8-0a3f-465b-8143-3b8a9948e749",
-        "count": 11736,
-        "years_active": 22,
-        "first_cve_year": 2005,
-        "last_cve_year": 2026,
-        "first_cve_date": "2005-02-07T05:00:00.000Z",
-        "last_cve_date": "2026-10-01T09:17:53.758Z",
-        "days_since_last_cve": 0,
-        "activity_status": "Active",
-        "is_official": true,
-        "cna_types": [
-          "Vendor"
-        ],
-        "cves_by_year": {
-          "2019": 630,
-          "2006": 270,
-          "2021": 452,
-          "2014": 950,
-          "2005": 239,
-          "2020": 567,
-          "2010": 464,
-          "2007": 244,
-          "2008": 272,
-          "2012": 1156,
-          "2017": 477,
-          "2013": 970,
-          "2009": 311,
-          "2011": 515,
-          "2018": 562,
-          "2022": 627,
-          "2016": 537,
-          "2015": 400,
-          "2023": 446,
-          "2024": 306,
-          "2025": 300,
-          "2026": 1041
-        },
-        "years_active_list": [
-          2005,
-          2026
-        ],
-        "severity_distribution": {},
-        "top_cwe_types": {},
-        "kev_count": 33,
-        "epss_high_count": 187,
-        "epss_elevated_count": 783,
-        "top_cwes": [],
-        "rank": 7
-      },
-      {
-        "name": "Wordfence",
-        "assigner_org_id": "b15e7b5b-3da4-40ae-a43c-f7aa60e62599",
-        "count": 11324,
-        "years_active": 6,
-        "first_cve_year": 2021,
-        "last_cve_year": 2026,
-        "first_cve_date": "2021-07-07T12:20:58.388Z",
-        "last_cve_date": "2026-10-01T09:26:58.287Z",
-        "days_since_last_cve": 0,
-        "activity_status": "Active",
-        "is_official": true,
-        "cna_types": [
-          "Security Researcher"
-        ],
-        "cves_by_year": {
-          "2025": 3450,
-          "2024": 3524,
-          "2023": 879,
-          "2026": 3148,
-          "2021": 154,
-          "2022": 169
-        },
-        "years_active_list": [
-          2021,
-          2026
-        ],
-        "severity_distribution": {},
-        "top_cwe_types": {},
-        "kev_count": 0,
-        "epss_high_count": 54,
-        "epss_elevated_count": 134,
-        "top_cwes": [],
-        "rank": 8
-      },
-      {
-        "name": "oracle",
-        "assigner_org_id": "43595867-4340-4103-b7a2-9a5208d29a85",
-        "count": 11319,
-        "years_active": 19,
-        "first_cve_year": 2008,
-        "last_cve_year": 2026,
-        "first_cve_date": "2008-10-14T21:00:00.000Z",
-        "last_cve_date": "2026-09-15T21:53:18.809Z",
-        "days_since_last_cve": 15,
-        "activity_status": "Active",
-        "is_official": true,
-        "cna_types": [
-          "Vendor"
-        ],
-        "cves_by_year": {
-          "2013": 525,
-          "2009": 145,
-          "2008": 32,
-          "2010": 250,
-          "2012": 406,
-          "2011": 307,
-          "2014": 447,
-          "2015": 483,
-          "2016": 667,
-          "2017": 869,
-          "2018": 707,
-          "2019": 613,
-          "2020": 811,
-          "2024": 370,
-          "2021": 586,
-          "2022": 416,
-          "2025": 314,
-          "2023": 295,
-          "2026": 3076
-        },
-        "years_active_list": [
-          2008,
-          2026
-        ],
-        "severity_distribution": {},
-        "top_cwe_types": {},
-        "kev_count": 44,
-        "epss_high_count": 116,
-        "epss_elevated_count": 216,
-        "top_cwes": [],
-        "rank": 9
-      },
-      {
         "name": "VulnCheck",
+        "display_name": "VulnCheck",
         "assigner_org_id": "83251b91-4cc7-4094-a5c7-464a1b83ea10",
-        "count": 7924,
+        "count": 15947,
         "years_active": 4,
         "first_cve_year": 2023,
         "last_cve_year": 2026,
         "first_cve_date": "2023-04-19T19:10:12.523Z",
-        "last_cve_date": "2026-10-01T02:28:18.194Z",
+        "last_cve_date": "2026-12-20T16:15:00.091Z",
         "days_since_last_cve": 0,
         "activity_status": "Active",
         "is_official": true,
@@ -1213,8 +1097,8 @@
           "Vendor"
         ],
         "cves_by_year": {
-          "2025": 1073,
-          "2026": 6803,
+          "2026": 14827,
+          "2025": 1072,
           "2023": 10,
           "2024": 38
         },
@@ -1224,21 +1108,159 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 19,
-        "epss_high_count": 31,
-        "epss_elevated_count": 74,
+        "kev_count": 20,
+        "epss_high_count": 42,
+        "epss_elevated_count": 177,
+        "top_cwes": [],
+        "rank": 7
+      },
+      {
+        "name": "oracle",
+        "display_name": "Oracle",
+        "assigner_org_id": "43595867-4340-4103-b7a2-9a5208d29a85",
+        "count": 13136,
+        "years_active": 19,
+        "first_cve_year": 2008,
+        "last_cve_year": 2026,
+        "first_cve_date": "2008-10-14T21:00:00.000Z",
+        "last_cve_date": "2026-12-18T22:54:10.384Z",
+        "days_since_last_cve": 1,
+        "activity_status": "Active",
+        "is_official": true,
+        "cna_types": [
+          "Vendor"
+        ],
+        "cves_by_year": {
+          "2013": 525,
+          "2008": 32,
+          "2009": 145,
+          "2010": 250,
+          "2012": 406,
+          "2011": 307,
+          "2014": 447,
+          "2015": 483,
+          "2016": 667,
+          "2017": 869,
+          "2019": 613,
+          "2018": 707,
+          "2020": 811,
+          "2024": 370,
+          "2021": 586,
+          "2022": 416,
+          "2025": 314,
+          "2023": 295,
+          "2026": 4893
+        },
+        "years_active_list": [
+          2008,
+          2026
+        ],
+        "severity_distribution": {},
+        "top_cwe_types": {},
+        "kev_count": 44,
+        "epss_high_count": 117,
+        "epss_elevated_count": 221,
+        "top_cwes": [],
+        "rank": 8
+      },
+      {
+        "name": "Wordfence",
+        "display_name": "Wordfence",
+        "assigner_org_id": "b15e7b5b-3da4-40ae-a43c-f7aa60e62599",
+        "count": 13044,
+        "years_active": 6,
+        "first_cve_year": 2021,
+        "last_cve_year": 2026,
+        "first_cve_date": "2021-07-07T12:20:58.388Z",
+        "last_cve_date": "2026-12-19T08:25:40.685Z",
+        "days_since_last_cve": 1,
+        "activity_status": "Active",
+        "is_official": true,
+        "cna_types": [
+          "Security Researcher"
+        ],
+        "cves_by_year": {
+          "2025": 3450,
+          "2024": 3524,
+          "2023": 879,
+          "2026": 4868,
+          "2021": 154,
+          "2022": 169
+        },
+        "years_active_list": [
+          2021,
+          2026
+        ],
+        "severity_distribution": {},
+        "top_cwe_types": {},
+        "kev_count": 1,
+        "epss_high_count": 58,
+        "epss_elevated_count": 150,
+        "top_cwes": [],
+        "rank": 9
+      },
+      {
+        "name": "redhat",
+        "display_name": "Red Hat, Inc.",
+        "assigner_org_id": "53f830b8-0a3f-465b-8143-3b8a9948e749",
+        "count": 12607,
+        "years_active": 22,
+        "first_cve_year": 2005,
+        "last_cve_year": 2026,
+        "first_cve_date": "2005-02-07T05:00:00.000Z",
+        "last_cve_date": "2026-12-19T20:42:42.990Z",
+        "days_since_last_cve": 1,
+        "activity_status": "Active",
+        "is_official": true,
+        "cna_types": [
+          "Vendor"
+        ],
+        "cves_by_year": {
+          "2019": 630,
+          "2021": 452,
+          "2006": 270,
+          "2014": 950,
+          "2005": 239,
+          "2020": 567,
+          "2007": 244,
+          "2010": 464,
+          "2012": 1156,
+          "2008": 272,
+          "2017": 477,
+          "2013": 970,
+          "2009": 311,
+          "2018": 562,
+          "2011": 515,
+          "2022": 627,
+          "2016": 537,
+          "2015": 400,
+          "2023": 446,
+          "2024": 306,
+          "2025": 300,
+          "2026": 1912
+        },
+        "years_active_list": [
+          2005,
+          2026
+        ],
+        "severity_distribution": {},
+        "top_cwe_types": {},
+        "kev_count": 34,
+        "epss_high_count": 188,
+        "epss_elevated_count": 785,
         "top_cwes": [],
         "rank": 10
       },
       {
         "name": "ibm",
+        "display_name": "IBM Corporation",
         "assigner_org_id": "9a959283-ebb5-44b6-b705-dcc2bbced522",
-        "count": 7812,
+        "count": 8674,
         "years_active": 15,
         "first_cve_year": 2012,
         "last_cve_year": 2026,
         "first_cve_date": "2012-01-18T20:00:00.000Z",
-        "last_cve_date": "2026-09-29T18:00:05.613Z",
+        "last_cve_date": "2026-12-19T00:04:12.061Z",
         "days_since_last_cve": 1,
         "activity_status": "Active",
         "is_official": true,
@@ -1249,8 +1271,8 @@
           "2022": 406,
           "2013": 388,
           "2012": 151,
-          "2018": 644,
           "2020": 565,
+          "2018": 644,
           "2014": 448,
           "2015": 309,
           "2017": 677,
@@ -1260,7 +1282,7 @@
           "2023": 414,
           "2024": 504,
           "2025": 606,
-          "2026": 1238
+          "2026": 2100
         },
         "years_active_list": [
           2012,
@@ -1268,22 +1290,69 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 8,
-        "epss_high_count": 18,
-        "epss_elevated_count": 53,
+        "kev_count": 9,
+        "epss_high_count": 19,
+        "epss_elevated_count": 55,
         "top_cwes": [],
         "rank": 11
       },
       {
+        "name": "Chrome",
+        "display_name": "Chrome",
+        "assigner_org_id": "ebfee0ef-53dd-4cf3-9e2a-08a5bd7a7e28",
+        "count": 8406,
+        "years_active": 16,
+        "first_cve_year": 2011,
+        "last_cve_year": 2026,
+        "first_cve_date": "2011-05-16T17:00:00.000Z",
+        "last_cve_date": "2026-12-18T01:27:15.901Z",
+        "days_since_last_cve": 2,
+        "activity_status": "Active",
+        "is_official": true,
+        "cna_types": [
+          "Vendor"
+        ],
+        "cves_by_year": {
+          "2020": 262,
+          "2011": 165,
+          "2019": 358,
+          "2012": 194,
+          "2013": 219,
+          "2014": 116,
+          "2017": 164,
+          "2015": 178,
+          "2018": 163,
+          "2016": 171,
+          "2021": 375,
+          "2024": 261,
+          "2023": 297,
+          "2022": 357,
+          "2025": 195,
+          "2026": 4931
+        },
+        "years_active_list": [
+          2011,
+          2026
+        ],
+        "severity_distribution": {},
+        "top_cwe_types": {},
+        "kev_count": 78,
+        "epss_high_count": 19,
+        "epss_elevated_count": 132,
+        "top_cwes": [],
+        "rank": 12
+      },
+      {
         "name": "adobe",
+        "display_name": "Adobe Systems Incorporated",
         "assigner_org_id": "078d4453-3bcd-4900-85e6-15281da43538",
-        "count": 7594,
+        "count": 8143,
         "years_active": 18,
         "first_cve_year": 2009,
         "last_cve_year": 2026,
         "first_cve_date": "2009-10-13T10:00:00.000Z",
-        "last_cve_date": "2026-09-22T18:58:12.860Z",
-        "days_since_last_cve": 8,
+        "last_cve_date": "2026-12-08T22:36:14.449Z",
+        "days_since_last_cve": 11,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1301,10 +1370,10 @@
           "2016": 547,
           "2017": 353,
           "2019": 704,
-          "2023": 681,
           "2020": 349,
+          "2023": 681,
+          "2026": 1379,
           "2021": 431,
-          "2026": 830,
           "2022": 460,
           "2024": 753,
           "2025": 829
@@ -1315,22 +1384,23 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 76,
-        "epss_high_count": 119,
-        "epss_elevated_count": 714,
+        "kev_count": 78,
+        "epss_high_count": 122,
+        "epss_elevated_count": 710,
         "top_cwes": [],
-        "rank": 12
+        "rank": 13
       },
       {
         "name": "apple",
+        "display_name": "Apple Inc.",
         "assigner_org_id": "286789f9-fbc2-4510-9f9a-43facdede74c",
-        "count": 7348,
+        "count": 8079,
         "years_active": 17,
         "first_cve_year": 2010,
         "last_cve_year": 2026,
         "first_cve_date": "2010-01-20T16:00:00.000Z",
-        "last_cve_date": "2026-09-28T19:13:52.603Z",
-        "days_since_last_cve": 2,
+        "last_cve_date": "2026-12-16T23:57:05.863Z",
+        "days_since_last_cve": 3,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1338,11 +1408,11 @@
         ],
         "cves_by_year": {
           "2010": 265,
-          "2017": 581,
           "2011": 211,
+          "2017": 581,
           "2013": 173,
-          "2020": 463,
           "2012": 281,
+          "2020": 463,
           "2014": 253,
           "2015": 612,
           "2016": 303,
@@ -1353,7 +1423,7 @@
           "2022": 370,
           "2023": 460,
           "2024": 596,
-          "2026": 812
+          "2026": 1543
         },
         "years_active_list": [
           2010,
@@ -1361,22 +1431,59 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 95,
-        "epss_high_count": 11,
-        "epss_elevated_count": 127,
+        "kev_count": 99,
+        "epss_high_count": 13,
+        "epss_elevated_count": 130,
         "top_cwes": [],
-        "rank": 13
+        "rank": 14
+      },
+      {
+        "name": "WPScan",
+        "display_name": "WPScan",
+        "assigner_org_id": "1bfdd5d7-9bf6-4a53-96ea-42e2716d7a81",
+        "count": 6818,
+        "years_active": 6,
+        "first_cve_year": 2021,
+        "last_cve_year": 2026,
+        "first_cve_date": "2021-03-18T14:57:47.000Z",
+        "last_cve_date": "2026-12-20T06:00:17.260Z",
+        "days_since_last_cve": 0,
+        "activity_status": "Active",
+        "is_official": true,
+        "cna_types": [
+          "Vendor"
+        ],
+        "cves_by_year": {
+          "2021": 747,
+          "2025": 595,
+          "2024": 773,
+          "2022": 1144,
+          "2023": 935,
+          "2026": 2624
+        },
+        "years_active_list": [
+          2021,
+          2026
+        ],
+        "severity_distribution": {},
+        "top_cwe_types": {},
+        "kev_count": 2,
+        "epss_high_count": 37,
+        "epss_elevated_count": 151,
+        "top_cwes": [],
+        "rank": 15
       },
       {
         "name": "cisco",
+        "display_name": "Cisco Systems, Inc.",
         "assigner_org_id": "d1c1063e-7a18-46af-9102-31f8928bc633",
-        "count": 6524,
+        "count": 6815,
         "years_active": 20,
         "first_cve_year": 2007,
         "last_cve_year": 2026,
         "first_cve_date": "2007-11-08T02:00:00.000Z",
-        "last_cve_date": "2026-09-30T13:04:32.095Z",
-        "days_since_last_cve": 0,
+        "last_cve_date": "2026-12-16T16:31:11.903Z",
+        "days_since_last_cve": 4,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1390,8 +1497,8 @@
           "2011": 133,
           "2017": 466,
           "2020": 558,
-          "2019": 566,
           "2012": 159,
+          "2019": 566,
           "2013": 432,
           "2014": 365,
           "2015": 489,
@@ -1399,10 +1506,10 @@
           "2018": 464,
           "2025": 274,
           "2024": 361,
-          "2023": 263,
           "2021": 586,
+          "2023": 263,
           "2022": 316,
-          "2026": 464
+          "2026": 755
         },
         "years_active_list": [
           2007,
@@ -1410,102 +1517,23 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 99,
-        "epss_high_count": 74,
-        "epss_elevated_count": 225,
-        "top_cwes": [],
-        "rank": 14
-      },
-      {
-        "name": "Chrome",
-        "assigner_org_id": "ebfee0ef-53dd-4cf3-9e2a-08a5bd7a7e28",
-        "count": 6410,
-        "years_active": 16,
-        "first_cve_year": 2011,
-        "last_cve_year": 2026,
-        "first_cve_date": "2011-05-16T17:00:00.000Z",
-        "last_cve_date": "2026-09-29T19:45:07.541Z",
-        "days_since_last_cve": 1,
-        "activity_status": "Active",
-        "is_official": true,
-        "cna_types": [
-          "Vendor"
-        ],
-        "cves_by_year": {
-          "2011": 165,
-          "2012": 194,
-          "2019": 358,
-          "2020": 262,
-          "2014": 116,
-          "2013": 219,
-          "2017": 164,
-          "2015": 178,
-          "2018": 163,
-          "2016": 171,
-          "2021": 375,
-          "2024": 261,
-          "2023": 297,
-          "2022": 357,
-          "2025": 195,
-          "2026": 2935
-        },
-        "years_active_list": [
-          2011,
-          2026
-        ],
-        "severity_distribution": {},
-        "top_cwe_types": {},
-        "kev_count": 76,
-        "epss_high_count": 17,
-        "epss_elevated_count": 125,
-        "top_cwes": [],
-        "rank": 15
-      },
-      {
-        "name": "WPScan",
-        "assigner_org_id": "1bfdd5d7-9bf6-4a53-96ea-42e2716d7a81",
-        "count": 5657,
-        "years_active": 6,
-        "first_cve_year": 2021,
-        "last_cve_year": 2026,
-        "first_cve_date": "2021-03-18T14:57:47.000Z",
-        "last_cve_date": "2026-10-01T06:00:25.989Z",
-        "days_since_last_cve": 0,
-        "activity_status": "Active",
-        "is_official": true,
-        "cna_types": [
-          "Vendor"
-        ],
-        "cves_by_year": {
-          "2025": 595,
-          "2021": 747,
-          "2024": 773,
-          "2022": 1144,
-          "2023": 935,
-          "2026": 1463
-        },
-        "years_active_list": [
-          2021,
-          2026
-        ],
-        "severity_distribution": {},
-        "top_cwe_types": {},
-        "kev_count": 2,
-        "epss_high_count": 34,
-        "epss_elevated_count": 149,
+        "kev_count": 105,
+        "epss_high_count": 79,
+        "epss_elevated_count": 231,
         "top_cwes": [],
         "rank": 16
       },
       {
         "name": "google_android",
+        "display_name": "Android (associated with Google Inc. or Open Handset Alliance)",
         "assigner_org_id": "baff130e-b8d5-4e15-b3d3-c3cf5d5545c6",
-        "count": 5230,
+        "count": 5520,
         "years_active": 12,
         "first_cve_year": 2015,
         "last_cve_year": 2026,
         "first_cve_date": "2015-10-01T00:00:00.000Z",
-        "last_cve_date": "2026-09-08T19:20:33.261Z",
-        "days_since_last_cve": 22,
+        "last_cve_date": "2026-12-10T10:18:29.162Z",
+        "days_since_last_cve": 10,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1514,8 +1542,8 @@
         "cves_by_year": {
           "2016": 518,
           "2017": 702,
-          "2020": 535,
           "2018": 286,
+          "2020": 535,
           "2015": 82,
           "2024": 258,
           "2025": 286,
@@ -1523,7 +1551,7 @@
           "2021": 530,
           "2022": 698,
           "2023": 626,
-          "2026": 232
+          "2026": 522
         },
         "years_active_list": [
           2015,
@@ -1539,14 +1567,15 @@
       },
       {
         "name": "icscert",
+        "display_name": "Cybersecurity and Infrastructure Security Agency (CISA) Industrial Control Systems (ICS)",
         "assigner_org_id": "7d14cffa-0d7d-4270-9dc0-52cabd5a23a6",
-        "count": 3838,
+        "count": 4010,
         "years_active": 15,
         "first_cve_year": 2012,
         "last_cve_year": 2026,
         "first_cve_date": "2012-05-09T10:00:00.000Z",
-        "last_cve_date": "2026-09-29T21:46:48.138Z",
-        "days_since_last_cve": 1,
+        "last_cve_date": "2026-12-18T01:41:33.684Z",
+        "days_since_last_cve": 2,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1561,13 +1590,13 @@
           "2018": 338,
           "2016": 130,
           "2017": 276,
-          "2020": 280,
           "2023": 335,
+          "2020": 280,
           "2022": 493,
           "2021": 306,
+          "2026": 626,
           "2024": 255,
-          "2025": 333,
-          "2026": 454
+          "2025": 333
         },
         "years_active_list": [
           2012,
@@ -1576,21 +1605,63 @@
         "severity_distribution": {},
         "top_cwe_types": {},
         "kev_count": 8,
-        "epss_high_count": 27,
-        "epss_elevated_count": 155,
+        "epss_high_count": 28,
+        "epss_elevated_count": 157,
         "top_cwes": [],
         "rank": 18
       },
       {
+        "name": "apache",
+        "display_name": "Apache Software Foundation",
+        "assigner_org_id": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
+        "count": 3722,
+        "years_active": 11,
+        "first_cve_year": 2016,
+        "last_cve_year": 2026,
+        "first_cve_date": "2016-12-05T19:00:00.000Z",
+        "last_cve_date": "2026-12-18T11:01:51.180Z",
+        "days_since_last_cve": 2,
+        "activity_status": "Active",
+        "is_official": true,
+        "cna_types": [
+          "Open Source"
+        ],
+        "cves_by_year": {
+          "2023": 259,
+          "2017": 160,
+          "2018": 166,
+          "2016": 1,
+          "2026": 1965,
+          "2019": 137,
+          "2020": 148,
+          "2021": 185,
+          "2022": 222,
+          "2024": 261,
+          "2025": 218
+        },
+        "years_active_list": [
+          2016,
+          2026
+        ],
+        "severity_distribution": {},
+        "top_cwe_types": {},
+        "kev_count": 39,
+        "epss_high_count": 187,
+        "epss_elevated_count": 341,
+        "top_cwes": [],
+        "rank": 19
+      },
+      {
         "name": "zdi",
+        "display_name": "Zero Day Initiative",
         "assigner_org_id": "99f1926a-a320-47d8-bbb5-42feb611262e",
-        "count": 3426,
+        "count": 3631,
         "years_active": 12,
         "first_cve_year": 2015,
         "last_cve_year": 2026,
         "first_cve_date": "2015-05-20T18:00:00.000Z",
-        "last_cve_date": "2026-09-15T18:05:59.201Z",
-        "days_since_last_cve": 15,
+        "last_cve_date": "2026-12-10T17:04:38.264Z",
+        "days_since_last_cve": 10,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1608,7 +1679,7 @@
           "2024": 1286,
           "2023": 259,
           "2025": 487,
-          "2026": 220
+          "2026": 425
         },
         "years_active_list": [
           2015,
@@ -1618,20 +1689,65 @@
         "top_cwe_types": {},
         "kev_count": 6,
         "epss_high_count": 84,
-        "epss_elevated_count": 152,
+        "epss_elevated_count": 154,
         "top_cwes": [],
-        "rank": 19
+        "rank": 20
+      },
+      {
+        "name": "mozilla",
+        "display_name": "Mozilla Corporation",
+        "assigner_org_id": "f16b083a-5664-49f3-a51e-8d479e5ed7fe",
+        "count": 3406,
+        "years_active": 14,
+        "first_cve_year": 2013,
+        "last_cve_year": 2026,
+        "first_cve_date": "2013-01-13T20:00:00.000Z",
+        "last_cve_date": "2026-12-15T13:44:06.913Z",
+        "days_since_last_cve": 5,
+        "activity_status": "Active",
+        "is_official": true,
+        "cna_types": [
+          "Vendor"
+        ],
+        "cves_by_year": {
+          "2013": 158,
+          "2014": 117,
+          "2019": 144,
+          "2020": 173,
+          "2015": 185,
+          "2016": 134,
+          "2017": 2,
+          "2018": 350,
+          "2023": 194,
+          "2021": 148,
+          "2022": 176,
+          "2024": 202,
+          "2025": 208,
+          "2026": 1215
+        },
+        "years_active_list": [
+          2013,
+          2026
+        ],
+        "severity_distribution": {},
+        "top_cwe_types": {},
+        "kev_count": 12,
+        "epss_high_count": 13,
+        "epss_elevated_count": 58,
+        "top_cwes": [],
+        "rank": 21
       },
       {
         "name": "jpcert",
+        "display_name": "JPCERT/CC",
         "assigner_org_id": "ede6fdc4-6654-4307-a26d-3331c018e2ce",
-        "count": 3241,
+        "count": 3334,
         "years_active": 17,
         "first_cve_year": 2010,
         "last_cve_year": 2026,
         "first_cve_date": "2010-06-25T18:00:00.000Z",
-        "last_cve_date": "2026-09-30T07:51:52.401Z",
-        "days_since_last_cve": 1,
+        "last_cve_date": "2026-12-18T01:32:55.901Z",
+        "days_since_last_cve": 2,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1645,16 +1761,16 @@
           "2012": 93,
           "2013": 120,
           "2015": 154,
-          "2023": 324,
           "2019": 195,
           "2017": 408,
+          "2023": 324,
           "2018": 172,
           "2016": 112,
           "2021": 242,
-          "2025": 270,
           "2022": 217,
+          "2025": 270,
           "2024": 281,
-          "2026": 256
+          "2026": 349
         },
         "years_active_list": [
           2010,
@@ -1662,22 +1778,23 @@
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 6,
-        "epss_high_count": 8,
-        "epss_elevated_count": 21,
+        "kev_count": 7,
+        "epss_high_count": 9,
+        "epss_elevated_count": 22,
         "top_cwes": [],
-        "rank": 20
+        "rank": 22
       },
       {
         "name": "certcc",
+        "display_name": "CERT/CC",
         "assigner_org_id": "37e5125f-f79b-445b-8fad-9564f167944b",
-        "count": 3140,
+        "count": 3236,
         "years_active": 22,
         "first_cve_year": 2005,
         "last_cve_year": 2026,
         "first_cve_date": "2005-03-08T05:00:00.000Z",
-        "last_cve_date": "2026-09-28T19:37:58.973Z",
-        "days_since_last_cve": 2,
+        "last_cve_date": "2026-12-17T20:56:16.806Z",
+        "days_since_last_cve": 3,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1690,21 +1807,21 @@
           "2009": 32,
           "2008": 47,
           "2010": 27,
-          "2015": 154,
           "2012": 231,
-          "2019": 43,
+          "2015": 154,
           "2011": 58,
+          "2019": 43,
           "2020": 53,
           "2013": 111,
           "2014": 1536,
           "2017": 200,
-          "2022": 26,
           "2016": 124,
+          "2022": 26,
           "2018": 110,
           "2024": 24,
-          "2021": 9,
           "2023": 37,
-          "2026": 183,
+          "2021": 9,
+          "2026": 279,
           "2025": 47
         },
         "years_active_list": [
@@ -1715,20 +1832,21 @@
         "top_cwe_types": {},
         "kev_count": 7,
         "epss_high_count": 66,
-        "epss_elevated_count": 230,
+        "epss_elevated_count": 228,
         "top_cwes": [],
-        "rank": 21
+        "rank": 23
       },
       {
         "name": "qualcomm",
+        "display_name": "Qualcomm, Inc.",
         "assigner_org_id": "2cfc7d3e-20d3-47ac-8db7-1b7285aff15f",
-        "count": 3064,
+        "count": 3100,
         "years_active": 10,
         "first_cve_year": 2017,
         "last_cve_year": 2026,
         "first_cve_date": "2017-04-06T19:00:00.000Z",
-        "last_cve_date": "2026-09-22T09:45:23.173Z",
-        "days_since_last_cve": 9,
+        "last_cve_date": "2026-12-08T15:26:18.096Z",
+        "days_since_last_cve": 12,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
@@ -1744,7 +1862,7 @@
           "2022": 246,
           "2023": 314,
           "2025": 273,
-          "2026": 137
+          "2026": 173
         },
         "years_active_list": [
           2017,
@@ -1756,2113 +1874,3029 @@
         "epss_high_count": 0,
         "epss_elevated_count": 4,
         "top_cwes": [],
-        "rank": 22
-      },
-      {
-        "name": "mozilla",
-        "assigner_org_id": "f16b083a-5664-49f3-a51e-8d479e5ed7fe",
-        "count": 2782,
-        "years_active": 14,
-        "first_cve_year": 2013,
-        "last_cve_year": 2026,
-        "first_cve_date": "2013-01-13T20:00:00.000Z",
-        "last_cve_date": "2026-09-30T17:15:06.357Z",
-        "days_since_last_cve": 0,
-        "activity_status": "Active",
-        "is_official": true,
-        "cna_types": [
-          "Vendor"
-        ],
-        "cves_by_year": {
-          "2013": 158,
-          "2019": 144,
-          "2014": 117,
-          "2020": 173,
-          "2015": 185,
-          "2016": 134,
-          "2017": 2,
-          "2018": 350,
-          "2023": 194,
-          "2021": 148,
-          "2022": 176,
-          "2024": 202,
-          "2025": 208,
-          "2026": 591
-        },
-        "years_active_list": [
-          2013,
-          2026
-        ],
-        "severity_distribution": {},
-        "top_cwe_types": {},
-        "kev_count": 12,
-        "epss_high_count": 13,
-        "epss_elevated_count": 57,
-        "top_cwes": [],
-        "rank": 23
-      },
-      {
-        "name": "apache",
-        "assigner_org_id": "f0158376-9dc2-43b6-827c-5f631a4d8d09",
-        "count": 2660,
-        "years_active": 11,
-        "first_cve_year": 2016,
-        "last_cve_year": 2026,
-        "first_cve_date": "2016-12-05T19:00:00.000Z",
-        "last_cve_date": "2026-09-30T12:25:28.399Z",
-        "days_since_last_cve": 0,
-        "activity_status": "Active",
-        "is_official": true,
-        "cna_types": [
-          "Open Source"
-        ],
-        "cves_by_year": {
-          "2023": 259,
-          "2017": 160,
-          "2018": 166,
-          "2016": 1,
-          "2026": 903,
-          "2019": 137,
-          "2020": 148,
-          "2021": 185,
-          "2022": 222,
-          "2024": 261,
-          "2025": 218
-        },
-        "years_active_list": [
-          2016,
-          2026
-        ],
-        "severity_distribution": {},
-        "top_cwe_types": {},
-        "kev_count": 35,
-        "epss_high_count": 180,
-        "epss_elevated_count": 331,
-        "top_cwes": [],
         "rank": 24
       },
       {
-        "name": "talos",
-        "assigner_org_id": "b86d76f8-0f8a-4a96-a78d-d8abfc7fc29b",
-        "count": 2418,
-        "years_active": 11,
-        "first_cve_year": 2016,
+        "name": "dell",
+        "display_name": "Dell",
+        "assigner_org_id": "c550e75a-17ff-4988-97f0-544cde3820fe",
+        "count": 2893,
+        "years_active": 18,
+        "first_cve_year": 2009,
         "last_cve_year": 2026,
-        "first_cve_date": "2016-10-28T14:00:00.000Z",
-        "last_cve_date": "2026-06-25T21:46:00.057Z",
-        "days_since_last_cve": 97,
+        "first_cve_date": "2009-04-15T19:00:00.000Z",
+        "last_cve_date": "2026-12-14T16:17:26.383Z",
+        "days_since_last_cve": 6,
         "activity_status": "Active",
         "is_official": true,
         "cna_types": [
           "Vendor"
         ],
         "cves_by_year": {
-          "2016": 14,
-          "2017": 133,
-          "2018": 335,
-          "2023": 347,
-          "2019": 187,
-          "2020": 198,
-          "2021": 272,
-          "2022": 408,
-          "2024": 259,
-          "2025": 200,
-          "2026": 65
+          "2009": 1,
+          "2020": 68,
+          "2010": 9,
+          "2011": 24,
+          "2012": 37,
+          "2013": 50,
+          "2014": 59,
+          "2017": 143,
+          "2018": 177,
+          "2015": 79,
+          "2016": 63,
+          "2019": 99,
+          "2021": 177,
+          "2022": 187,
+          "2024": 258,
+          "2023": 266,
+          "2026": 973,
+          "2025": 223
         },
         "years_active_list": [
-          2016,
+          2009,
           2026
         ],
         "severity_distribution": {},
         "top_cwe_types": {},
-        "kev_count": 2,
-        "epss_high_count": 28,
-        "epss_elevated_count": 140,
+        "kev_count": 3,
+        "epss_high_count": 12,
+        "epss_elevated_count": 36,
         "top_cwes": [],
         "rank": 25
       }
     ],
-    "total_cnas": 475,
-    "active_cnas": 398
+    "total_cnas": 515,
+    "active_cnas": 442
+  },
+  "cna_analysis_current_year": {
+    "year": 2026,
+    "total_cnas": 441,
+    "cna_list": [
+      {
+        "name": "VulnCheck",
+        "display_name": "VulnCheck",
+        "count": 14827
+      },
+      {
+        "name": "GitHub_M",
+        "display_name": "GitHub, Inc. (maintainer security advisories)",
+        "count": 14227
+      },
+      {
+        "name": "Linux",
+        "display_name": "kernel.org",
+        "count": 11389
+      },
+      {
+        "name": "VulDB",
+        "display_name": "VulDB",
+        "count": 7733
+      },
+      {
+        "name": "Patchstack",
+        "display_name": "Patchstack",
+        "count": 6991
+      },
+      {
+        "name": "microsoft",
+        "display_name": "Microsoft Corporation",
+        "count": 6896
+      },
+      {
+        "name": "Chrome",
+        "display_name": "Chrome",
+        "count": 4931
+      },
+      {
+        "name": "oracle",
+        "display_name": "Oracle",
+        "count": 4893
+      },
+      {
+        "name": "Wordfence",
+        "display_name": "Wordfence",
+        "count": 4868
+      },
+      {
+        "name": "mitre",
+        "display_name": "MITRE Corporation",
+        "count": 3889
+      },
+      {
+        "name": "WPScan",
+        "display_name": "WPScan",
+        "count": 2624
+      },
+      {
+        "name": "ibm",
+        "display_name": "IBM Corporation",
+        "count": 2100
+      },
+      {
+        "name": "apache",
+        "display_name": "Apache Software Foundation",
+        "count": 1965
+      },
+      {
+        "name": "redhat",
+        "display_name": "Red Hat, Inc.",
+        "count": 1912
+      },
+      {
+        "name": "apple",
+        "display_name": "Apple Inc.",
+        "count": 1543
+      },
+      {
+        "name": "adobe",
+        "display_name": "Adobe Systems Incorporated",
+        "count": 1379
+      },
+      {
+        "name": "mozilla",
+        "display_name": "Mozilla Corporation",
+        "count": 1215
+      },
+      {
+        "name": "dell",
+        "display_name": "Dell",
+        "count": 973
+      },
+      {
+        "name": "cisco",
+        "display_name": "Cisco Systems, Inc.",
+        "count": 755
+      },
+      {
+        "name": "Joomla",
+        "display_name": "Joomla! Project",
+        "count": 732
+      },
+      {
+        "name": "icscert",
+        "display_name": "Cybersecurity and Infrastructure Security Agency (CISA) Industrial Control Systems (ICS)",
+        "count": 626
+      },
+      {
+        "name": "GitLab",
+        "display_name": "GitLab Inc.",
+        "count": 608
+      },
+      {
+        "name": "CPANSec",
+        "display_name": "CPAN Security Group",
+        "count": 581
+      },
+      {
+        "name": "JetBrains",
+        "display_name": "JetBrains s.r.o.",
+        "count": 542
+      },
+      {
+        "name": "EEF",
+        "display_name": "Erlang Ecosystem Foundation",
+        "count": 535
+      }
+    ]
   },
   "cpe_analysis": {
     "top_cpes": [
       {
         "cpe": "cpe:2.3:o:linux:linux_kernel:*:*:*:*:*:*:*:*",
-        "count": 51997,
+        "count": 55300,
         "vendor": "linux",
         "product": "linux_kernel",
         "type": "Operating System"
       },
       {
         "cpe": "cpe:2.3:a:google:chrome:*:*:*:*:*:*:*:*",
-        "count": 6808,
+        "count": 8482,
         "vendor": "google",
         "product": "chrome",
         "type": "Application"
       },
       {
         "cpe": "cpe:2.3:o:apple:macos:*:*:*:*:*:*:*:*",
-        "count": 5184,
+        "count": 5961,
         "vendor": "apple",
         "product": "macos",
         "type": "Operating System"
       },
       {
+        "cpe": "cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*",
+        "count": 5112,
+        "vendor": "microsoft",
+        "product": "windows_server_2012",
+        "type": "Operating System"
+      },
+      {
         "cpe": "cpe:2.3:o:apple:iphone_os:*:*:*:*:*:*:*:*",
-        "count": 4594,
+        "count": 4947,
         "vendor": "apple",
         "product": "iphone_os",
         "type": "Operating System"
       },
       {
-        "cpe": "cpe:2.3:o:microsoft:windows_server_2012:r2:*:*:*:*:*:*:*",
-        "count": 4432,
-        "vendor": "microsoft",
-        "product": "windows_server_2012",
-        "type": "Operating System"
-      },
-      {
         "cpe": "cpe:2.3:o:microsoft:windows_server_2012:-:*:*:*:*:*:*:*",
-        "count": 4210,
+        "count": 4856,
         "vendor": "microsoft",
         "product": "windows_server_2012",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*",
-        "count": 3999,
-        "vendor": "debian",
-        "product": "debian_linux",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:debian:debian_linux:8.0:*:*:*:*:*:*:*",
-        "count": 3481,
-        "vendor": "debian",
-        "product": "debian_linux",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
-        "count": 3438,
-        "vendor": "debian",
-        "product": "debian_linux",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*",
-        "count": 3376,
-        "vendor": "gitlab",
-        "product": "gitlab",
-        "type": "Application"
-      },
-      {
-        "cpe": "cpe:2.3:a:mozilla:firefox:*:*:*:*:*:*:*:*",
-        "count": 2868,
-        "vendor": "mozilla",
-        "product": "firefox",
-        "type": "Application"
-      },
-      {
-        "cpe": "cpe:2.3:a:gitlab:gitlab:*:*:*:*:community:*:*:*",
-        "count": 2857,
-        "vendor": "gitlab",
-        "product": "gitlab",
-        "type": "Application"
-      },
-      {
-        "cpe": "cpe:2.3:o:apple:mac_os_x:*:*:*:*:*:*:*:*",
-        "count": 2726,
-        "vendor": "apple",
-        "product": "mac_os_x",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:microsoft:windows_server_2019:-:*:*:*:*:*:*:*",
-        "count": 2701,
-        "vendor": "microsoft",
-        "product": "windows_server_2019",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:microsoft:windows_server_2022:*:*:*:*:*:*:*:*",
-        "count": 2644,
-        "vendor": "microsoft",
-        "product": "windows_server_2022",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:microsoft:windows_server_2016:-:*:*:*:*:*:*:*",
-        "count": 2641,
-        "vendor": "microsoft",
-        "product": "windows_server_2016",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:apple:ipados:*:*:*:*:*:*:*:*",
-        "count": 2600,
-        "vendor": "apple",
-        "product": "ipados",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:*",
-        "count": 2530,
-        "vendor": "microsoft",
-        "product": "windows_server_2019",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:o:microsoft:windows_server_2008:r2:sp1:*:*:*:*:x64:*",
-        "count": 2405,
-        "vendor": "microsoft",
-        "product": "windows_server_2008",
-        "type": "Operating System"
-      },
-      {
-        "cpe": "cpe:2.3:a:adobe:acrobat_dc:*:*:*:*:classic:*:*:*",
-        "count": 2383,
-        "vendor": "adobe",
-        "product": "acrobat_dc",
-        "type": "Application"
-      },
-      {
-        "cpe": "cpe:2.3:a:adobe:acrobat_reader_dc:*:*:*:*:classic:*:*:*",
-        "count": 2380,
-        "vendor": "adobe",
-        "product": "acrobat_reader_dc",
-        "type": "Application"
-      },
-      {
-        "cpe": "cpe:2.3:o:microsoft:windows_server_2016:*:*:*:*:*:*:*:*",
-        "count": 2365,
-        "vendor": "microsoft",
-        "product": "windows_server_2016",
         "type": "Operating System"
       },
       {
         "cpe": "cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:x64:*",
-        "count": 2278,
+        "count": 4112,
         "vendor": "microsoft",
         "product": "windows_10_1809",
         "type": "Operating System"
       },
       {
         "cpe": "cpe:2.3:o:microsoft:windows_10_1809:*:*:*:*:*:*:x86:*",
-        "count": 2223,
+        "count": 4031,
         "vendor": "microsoft",
         "product": "windows_10_1809",
         "type": "Operating System"
       },
       {
-        "cpe": "cpe:2.3:o:apple:tvos:*:*:*:*:*:*:*:*",
-        "count": 2150,
-        "vendor": "apple",
-        "product": "tvos",
+        "cpe": "cpe:2.3:o:debian:debian_linux:9.0:*:*:*:*:*:*:*",
+        "count": 4000,
+        "vendor": "debian",
+        "product": "debian_linux",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_11_24h2:*:*:*:*:*:*:x64:*",
+        "count": 3720,
+        "vendor": "microsoft",
+        "product": "windows_11_24h2",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_11_24h2:*:*:*:*:*:*:arm64:*",
+        "count": 3709,
+        "vendor": "microsoft",
+        "product": "windows_11_24h2",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:a:gitlab:gitlab:*:*:*:*:enterprise:*:*:*",
+        "count": 3667,
+        "vendor": "gitlab",
+        "product": "gitlab",
+        "type": "Application"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_11_25h2:*:*:*:*:*:*:x64:*",
+        "count": 3592,
+        "vendor": "microsoft",
+        "product": "windows_11_25h2",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:x64:*",
+        "count": 3591,
+        "vendor": "microsoft",
+        "product": "windows_10_1607",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_11_25h2:*:*:*:*:*:*:arm64:*",
+        "count": 3585,
+        "vendor": "microsoft",
+        "product": "windows_11_25h2",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_11_26h1:*:*:*:*:*:*:x64:*",
+        "count": 3577,
+        "vendor": "microsoft",
+        "product": "windows_11_26h1",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_11_26h1:*:*:*:*:*:*:arm64:*",
+        "count": 3572,
+        "vendor": "microsoft",
+        "product": "windows_11_26h1",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_10_1607:*:*:*:*:*:*:x86:*",
+        "count": 3528,
+        "vendor": "microsoft",
+        "product": "windows_10_1607",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:debian:debian_linux:8.0:*:*:*:*:*:*:*",
+        "count": 3483,
+        "vendor": "debian",
+        "product": "debian_linux",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_server_2019:*:*:*:*:*:*:*:*",
+        "count": 3444,
+        "vendor": "microsoft",
+        "product": "windows_server_2019",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:debian:debian_linux:10.0:*:*:*:*:*:*:*",
+        "count": 3442,
+        "vendor": "debian",
+        "product": "debian_linux",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:x64:*",
+        "count": 3393,
+        "vendor": "microsoft",
+        "product": "windows_10_22h2",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_10_21h2:*:*:*:*:*:*:x64:*",
+        "count": 3365,
+        "vendor": "microsoft",
+        "product": "windows_10_21h2",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:arm64:*",
+        "count": 3328,
+        "vendor": "microsoft",
+        "product": "windows_10_22h2",
+        "type": "Operating System"
+      },
+      {
+        "cpe": "cpe:2.3:o:microsoft:windows_10_22h2:*:*:*:*:*:*:x86:*",
+        "count": 3301,
+        "vendor": "microsoft",
+        "product": "windows_10_22h2",
         "type": "Operating System"
       }
     ],
     "top_products": [
       {
+        "vendor": "linux",
         "product": "linux_kernel",
-        "count": 163077
+        "count": 168464
       },
       {
+        "vendor": "cisco",
         "product": "ios",
-        "count": 69388
+        "count": 69347
       },
       {
+        "vendor": "juniper",
         "product": "junos",
-        "count": 65330
+        "count": 65547
       },
       {
-        "product": "android",
-        "count": 59679
-      },
-      {
-        "product": "firefox",
-        "count": 37894
-      },
-      {
+        "vendor": "google",
         "product": "chrome",
-        "count": 37046
+        "count": 38719
       },
       {
+        "vendor": "mozilla",
+        "product": "firefox",
+        "count": 38296
+      },
+      {
+        "vendor": "samsung",
+        "product": "android",
+        "count": 35524
+      },
+      {
+        "vendor": "cisco",
         "product": "ios_xe",
         "count": 34145
       },
       {
-        "product": "jre",
-        "count": 28704
+        "vendor": "google",
+        "product": "android",
+        "count": 24812
       },
       {
-        "product": "jdk",
-        "count": 24356
-      },
-      {
+        "vendor": "mozilla",
         "product": "seamonkey",
         "count": 22185
       },
       {
+        "vendor": "opera",
         "product": "opera_browser",
         "count": 20879
       },
       {
-        "product": "safari",
-        "count": 19364
+        "vendor": "sun",
+        "product": "jre",
+        "count": 20213
       },
       {
+        "vendor": "apple",
+        "product": "safari",
+        "count": 19398
+      },
+      {
+        "vendor": "microsoft",
         "product": "windows_10",
         "count": 19340
       },
       {
+        "vendor": "adobe",
         "product": "flash_player",
-        "count": 19014
+        "count": 18789
       },
       {
+        "vendor": "apple",
         "product": "mac_os_x",
-        "count": 18211
+        "count": 18210
       },
       {
+        "vendor": "php",
         "product": "php",
-        "count": 16569
+        "count": 16609
       },
       {
+        "vendor": "debian",
         "product": "debian_linux",
-        "count": 16362
+        "count": 16370
       },
       {
+        "vendor": "sun",
+        "product": "jdk",
+        "count": 16031
+      },
+      {
+        "vendor": "apple",
         "product": "itunes",
         "count": 15472
       },
       {
-        "product": "adaptive_security_appliance_software",
-        "count": 14577
-      },
-      {
+        "vendor": "mozilla",
         "product": "thunderbird",
-        "count": 14508
+        "count": 14861
       }
     ],
     "top_vendors": [
       {
+        "vendor": "microsoft",
+        "count": 213525
+      },
+      {
         "vendor": "qualcomm",
-        "count": 208649
+        "count": 210572
       },
       {
         "vendor": "cisco",
-        "count": 193127
+        "count": 195518
       },
       {
         "vendor": "linux",
-        "count": 163315
-      },
-      {
-        "vendor": "microsoft",
-        "count": 159728
+        "count": 168706
       },
       {
         "vendor": "adobe",
-        "count": 97611
+        "count": 101574
       },
       {
         "vendor": "apple",
-        "count": 94713
+        "count": 96595
       },
       {
         "vendor": "mozilla",
-        "count": 85905
-      },
-      {
-        "vendor": "juniper",
-        "count": 75739
+        "count": 86662
       },
       {
         "vendor": "ibm",
-        "count": 74247
+        "count": 76961
+      },
+      {
+        "vendor": "juniper",
+        "count": 76087
       },
       {
         "vendor": "oracle",
-        "count": 71338
+        "count": 73818
       },
       {
         "vendor": "google",
-        "count": 65123
+        "count": 67357
       },
       {
         "vendor": "intel",
-        "count": 58780
+        "count": 59140
       },
       {
         "vendor": "sun",
-        "count": 56588
+        "count": 55966
       },
       {
         "vendor": "samsung",
-        "count": 39540
+        "count": 39648
       },
       {
         "vendor": "f5",
-        "count": 38132
+        "count": 38353
       },
       {
         "vendor": "redhat",
-        "count": 34323
+        "count": 35081
       },
       {
         "vendor": "hp",
-        "count": 32916
+        "count": 32688
       },
       {
         "vendor": "dell",
-        "count": 30830
+        "count": 31416
       },
       {
         "vendor": "apache",
-        "count": 21868
+        "count": 22113
       },
       {
         "vendor": "opera",
         "count": 21541
       }
     ],
-    "total_cpe_entries": 2616431,
-    "total_cves_with_cpes": 317982
+    "total_cpe_entries": 2707199,
+    "total_cves_with_cpes": 329869
   },
   "calendar_analysis_current_year": {
     "daily_data": [
       {
         "date": "2026-01-01",
         "value": 35,
-        "avg_cvss": 6.2,
-        "cvss_count": 35
+        "avg_cvss": 5.2,
+        "cvss_count": 35,
+        "cvss_sum": 182.4
       },
       {
         "date": "2026-01-02",
         "value": 105,
-        "avg_cvss": 6.7,
-        "cvss_count": 101
+        "avg_cvss": 5.1,
+        "cvss_count": 105,
+        "cvss_sum": 534.2
       },
       {
         "date": "2026-01-03",
         "value": 3,
-        "avg_cvss": 7.1,
-        "cvss_count": 2
+        "avg_cvss": 7.8,
+        "cvss_count": 3,
+        "cvss_sum": 23.4
       },
       {
         "date": "2026-01-04",
         "value": 15,
-        "avg_cvss": 6.3,
-        "cvss_count": 15
+        "avg_cvss": 5.1,
+        "cvss_count": 15,
+        "cvss_sum": 76.5
       },
       {
         "date": "2026-01-05",
         "value": 144,
-        "avg_cvss": 7.1,
-        "cvss_count": 128
+        "avg_cvss": 6.5,
+        "cvss_count": 131,
+        "cvss_sum": 857.1
       },
       {
         "date": "2026-01-06",
         "value": 156,
         "avg_cvss": 6.8,
-        "cvss_count": 156
+        "cvss_count": 156,
+        "cvss_sum": 1057.1
       },
       {
         "date": "2026-01-07",
         "value": 235,
         "avg_cvss": 6.5,
-        "cvss_count": 221
+        "cvss_count": 235,
+        "cvss_sum": 1529.5
       },
       {
         "date": "2026-01-08",
         "value": 212,
-        "avg_cvss": 7.1,
-        "cvss_count": 204
+        "avg_cvss": 7.0,
+        "cvss_count": 212,
+        "cvss_sum": 1480.7
       },
       {
         "date": "2026-01-09",
         "value": 129,
-        "avg_cvss": 6.6,
-        "cvss_count": 120
+        "avg_cvss": 6.4,
+        "cvss_count": 129,
+        "cvss_sum": 824.0
       },
       {
         "date": "2026-01-10",
         "value": 74,
         "avg_cvss": 6.5,
-        "cvss_count": 74
+        "cvss_count": 74,
+        "cvss_sum": 483.1
       },
       {
         "date": "2026-01-11",
         "value": 12,
-        "avg_cvss": 7.0,
-        "cvss_count": 12
+        "avg_cvss": 5.2,
+        "cvss_count": 12,
+        "cvss_sum": 62.5
       },
       {
         "date": "2026-01-12",
         "value": 87,
-        "avg_cvss": 7.6,
-        "cvss_count": 78
+        "avg_cvss": 7.2,
+        "cvss_count": 87,
+        "cvss_sum": 623.0
       },
       {
         "date": "2026-01-13",
         "value": 443,
-        "avg_cvss": 7.4,
-        "cvss_count": 405
+        "avg_cvss": 7.3,
+        "cvss_count": 409,
+        "cvss_sum": 2989.1
       },
       {
         "date": "2026-01-14",
         "value": 181,
-        "avg_cvss": 6.5,
-        "cvss_count": 172
+        "avg_cvss": 6.1,
+        "cvss_count": 180,
+        "cvss_sum": 1098.5
       },
       {
         "date": "2026-01-15",
         "value": 151,
-        "avg_cvss": 6.9,
-        "cvss_count": 149
+        "avg_cvss": 7.2,
+        "cvss_count": 151,
+        "cvss_sum": 1092.2
       },
       {
         "date": "2026-01-16",
         "value": 187,
-        "avg_cvss": 7.1,
-        "cvss_count": 182
+        "avg_cvss": 6.9,
+        "cvss_count": 187,
+        "cvss_sum": 1294.3
       },
       {
         "date": "2026-01-17",
         "value": 38,
-        "avg_cvss": 5.6,
-        "cvss_count": 38
+        "avg_cvss": 4.9,
+        "cvss_count": 38,
+        "cvss_sum": 187.8
       },
       {
         "date": "2026-01-18",
         "value": 28,
-        "avg_cvss": 6.2,
-        "cvss_count": 28
+        "avg_cvss": 4.0,
+        "cvss_count": 28,
+        "cvss_sum": 112.8
       },
       {
         "date": "2026-01-19",
         "value": 111,
-        "avg_cvss": 6.7,
-        "cvss_count": 110
+        "avg_cvss": 6.1,
+        "cvss_count": 111,
+        "cvss_sum": 673.2
       },
       {
         "date": "2026-01-20",
         "value": 237,
         "avg_cvss": 6.5,
-        "cvss_count": 221
+        "cvss_count": 237,
+        "cvss_sum": 1543.3
       },
       {
         "date": "2026-01-21",
         "value": 118,
-        "avg_cvss": 7.1,
-        "cvss_count": 115
+        "avg_cvss": 7.3,
+        "cvss_count": 118,
+        "cvss_sum": 861.2
       },
       {
         "date": "2026-01-22",
         "value": 443,
         "avg_cvss": 7.0,
-        "cvss_count": 431
+        "cvss_count": 443,
+        "cvss_sum": 3115.1
       },
       {
         "date": "2026-01-23",
         "value": 253,
-        "avg_cvss": 6.8,
-        "cvss_count": 252
+        "avg_cvss": 6.7,
+        "cvss_count": 253,
+        "cvss_sum": 1689.0
       },
       {
         "date": "2026-01-24",
         "value": 70,
-        "avg_cvss": 6.1,
-        "cvss_count": 69
+        "avg_cvss": 6.3,
+        "cvss_count": 70,
+        "cvss_sum": 443.7
       },
       {
         "date": "2026-01-25",
         "value": 31,
-        "avg_cvss": 6.3,
-        "cvss_count": 31
+        "avg_cvss": 5.9,
+        "cvss_count": 31,
+        "cvss_sum": 182.3
       },
       {
         "date": "2026-01-26",
         "value": 115,
         "avg_cvss": 6.3,
-        "cvss_count": 91
+        "cvss_count": 115,
+        "cvss_sum": 719.9
       },
       {
         "date": "2026-01-27",
         "value": 189,
-        "avg_cvss": 7.3,
-        "cvss_count": 149
+        "avg_cvss": 7.5,
+        "cvss_count": 189,
+        "cvss_sum": 1425.3
       },
       {
         "date": "2026-01-28",
         "value": 211,
-        "avg_cvss": 6.8,
-        "cvss_count": 205
+        "avg_cvss": 6.7,
+        "cvss_count": 211,
+        "cvss_sum": 1413.1
       },
       {
         "date": "2026-01-29",
         "value": 123,
-        "avg_cvss": 7.0,
-        "cvss_count": 119
+        "avg_cvss": 6.7,
+        "cvss_count": 123,
+        "cvss_sum": 821.2
       },
       {
         "date": "2026-01-30",
         "value": 122,
-        "avg_cvss": 7.1,
-        "cvss_count": 110
+        "avg_cvss": 6.8,
+        "cvss_count": 122,
+        "cvss_sum": 830.9
       },
       {
         "date": "2026-01-31",
         "value": 44,
-        "avg_cvss": 5.7,
-        "cvss_count": 31
+        "avg_cvss": 5.6,
+        "cvss_count": 31,
+        "cvss_sum": 173.6
       },
       {
         "date": "2026-02-01",
         "value": 34,
-        "avg_cvss": 6.9,
-        "cvss_count": 33
+        "avg_cvss": 6.5,
+        "cvss_count": 34,
+        "cvss_sum": 222.5
       },
       {
         "date": "2026-02-02",
         "value": 146,
-        "avg_cvss": 6.9,
-        "cvss_count": 132
+        "avg_cvss": 6.6,
+        "cvss_count": 146,
+        "cvss_sum": 964.7
       },
       {
         "date": "2026-02-03",
         "value": 346,
-        "avg_cvss": 6.7,
-        "cvss_count": 319
+        "avg_cvss": 6.1,
+        "cvss_count": 346,
+        "cvss_sum": 2094.5
       },
       {
         "date": "2026-02-04",
         "value": 237,
-        "avg_cvss": 6.6,
-        "cvss_count": 203
+        "avg_cvss": 6.7,
+        "cvss_count": 210,
+        "cvss_sum": 1397.5
       },
       {
         "date": "2026-02-05",
         "value": 132,
-        "avg_cvss": 6.7,
-        "cvss_count": 127
+        "avg_cvss": 6.6,
+        "cvss_count": 132,
+        "cvss_sum": 869.8
       },
       {
         "date": "2026-02-06",
         "value": 172,
-        "avg_cvss": 6.7,
-        "cvss_count": 171
+        "avg_cvss": 6.3,
+        "cvss_count": 172,
+        "cvss_sum": 1083.7
       },
       {
         "date": "2026-02-07",
         "value": 83,
-        "avg_cvss": 6.7,
-        "cvss_count": 83
+        "avg_cvss": 5.9,
+        "cvss_count": 83,
+        "cvss_sum": 490.6
       },
       {
         "date": "2026-02-08",
         "value": 75,
-        "avg_cvss": 6.7,
-        "cvss_count": 75
+        "avg_cvss": 5.3,
+        "cvss_count": 75,
+        "cvss_sum": 395.7
       },
       {
         "date": "2026-02-09",
         "value": 163,
-        "avg_cvss": 7.0,
-        "cvss_count": 156
+        "avg_cvss": 6.5,
+        "cvss_count": 163,
+        "cvss_sum": 1055.8
       },
       {
         "date": "2026-02-10",
         "value": 285,
-        "avg_cvss": 6.7,
-        "cvss_count": 261
+        "avg_cvss": 6.6,
+        "cvss_count": 285,
+        "cvss_sum": 1883.5
       },
       {
         "date": "2026-02-11",
         "value": 325,
-        "avg_cvss": 6.7,
-        "cvss_count": 314
+        "avg_cvss": 5.8,
+        "cvss_count": 325,
+        "cvss_sum": 1868.8
       },
       {
         "date": "2026-02-12",
         "value": 123,
-        "avg_cvss": 7.6,
-        "cvss_count": 114
+        "avg_cvss": 7.5,
+        "cvss_count": 123,
+        "cvss_sum": 923.7
       },
       {
         "date": "2026-02-13",
         "value": 63,
-        "avg_cvss": 7.5,
-        "cvss_count": 57
+        "avg_cvss": 7.1,
+        "cvss_count": 63,
+        "cvss_sum": 449.5
       },
       {
         "date": "2026-02-14",
         "value": 163,
-        "avg_cvss": 6.1,
-        "cvss_count": 155
+        "avg_cvss": 5.9,
+        "cvss_count": 155,
+        "cvss_sum": 912.8
       },
       {
         "date": "2026-02-15",
         "value": 30,
-        "avg_cvss": 7.1,
-        "cvss_count": 27
+        "avg_cvss": 6.7,
+        "cvss_count": 30,
+        "cvss_sum": 201.2
       },
       {
         "date": "2026-02-16",
         "value": 88,
-        "avg_cvss": 6.3,
-        "cvss_count": 88
+        "avg_cvss": 5.1,
+        "cvss_count": 88,
+        "cvss_sum": 447.0
       },
       {
         "date": "2026-02-17",
         "value": 96,
         "avg_cvss": 6.7,
-        "cvss_count": 93
+        "cvss_count": 96,
+        "cvss_sum": 642.1
       },
       {
         "date": "2026-02-18",
         "value": 237,
-        "avg_cvss": 6.4,
-        "cvss_count": 230
+        "avg_cvss": 6.1,
+        "cvss_count": 237,
+        "cvss_sum": 1456.9
       },
       {
         "date": "2026-02-19",
         "value": 374,
-        "avg_cvss": 6.2,
-        "cvss_count": 363
+        "avg_cvss": 6.0,
+        "cvss_count": 374,
+        "cvss_sum": 2249.2
       },
       {
         "date": "2026-02-20",
         "value": 385,
-        "avg_cvss": 7.4,
-        "cvss_count": 376
+        "avg_cvss": 7.2,
+        "cvss_count": 385,
+        "cvss_sum": 2788.3
       },
       {
         "date": "2026-02-21",
         "value": 73,
-        "avg_cvss": 6.9,
-        "cvss_count": 73
+        "avg_cvss": 6.5,
+        "cvss_count": 73,
+        "cvss_sum": 477.4
       },
       {
         "date": "2026-02-22",
         "value": 57,
-        "avg_cvss": 6.9,
-        "cvss_count": 57
+        "avg_cvss": 5.9,
+        "cvss_count": 57,
+        "cvss_sum": 336.0
       },
       {
         "date": "2026-02-23",
         "value": 93,
-        "avg_cvss": 6.6,
-        "cvss_count": 88
+        "avg_cvss": 5.7,
+        "cvss_count": 93,
+        "cvss_sum": 525.6
       },
       {
         "date": "2026-02-24",
         "value": 228,
-        "avg_cvss": 7.5,
-        "cvss_count": 227
+        "avg_cvss": 7.3,
+        "cvss_count": 228,
+        "cvss_sum": 1661.1
       },
       {
         "date": "2026-02-25",
         "value": 222,
-        "avg_cvss": 7.0,
-        "cvss_count": 216
+        "avg_cvss": 6.6,
+        "cvss_count": 222,
+        "cvss_sum": 1462.0
       },
       {
         "date": "2026-02-26",
         "value": 168,
-        "avg_cvss": 6.5,
-        "cvss_count": 163
+        "avg_cvss": 6.2,
+        "cvss_count": 168,
+        "cvss_sum": 1041.2
       },
       {
         "date": "2026-02-27",
         "value": 203,
-        "avg_cvss": 7.2,
-        "cvss_count": 199
+        "avg_cvss": 7.1,
+        "cvss_count": 203,
+        "cvss_sum": 1447.4
       },
       {
         "date": "2026-02-28",
         "value": 15,
-        "avg_cvss": 6.4,
-        "cvss_count": 15
+        "avg_cvss": 6.7,
+        "cvss_count": 15,
+        "cvss_sum": 100.9
       },
       {
         "date": "2026-03-01",
         "value": 20,
-        "avg_cvss": 5.2,
-        "cvss_count": 20
+        "avg_cvss": 3.7,
+        "cvss_count": 20,
+        "cvss_sum": 74.6
       },
       {
         "date": "2026-03-02",
         "value": 219,
-        "avg_cvss": 7.4,
-        "cvss_count": 213
+        "avg_cvss": 7.2,
+        "cvss_count": 219,
+        "cvss_sum": 1587.4
       },
       {
         "date": "2026-03-03",
         "value": 137,
         "avg_cvss": 7.0,
-        "cvss_count": 135
+        "cvss_count": 137,
+        "cvss_sum": 956.9
       },
       {
         "date": "2026-03-04",
         "value": 200,
         "avg_cvss": 7.0,
-        "cvss_count": 198
+        "cvss_count": 200,
+        "cvss_sum": 1400.3
       },
       {
         "date": "2026-03-05",
         "value": 463,
         "avg_cvss": 7.8,
-        "cvss_count": 461
+        "cvss_count": 463,
+        "cvss_sum": 3605.4
       },
       {
         "date": "2026-03-06",
         "value": 209,
-        "avg_cvss": 7.1,
-        "cvss_count": 207
+        "avg_cvss": 7.2,
+        "cvss_count": 209,
+        "cvss_sum": 1508.7
       },
       {
         "date": "2026-03-07",
         "value": 110,
-        "avg_cvss": 6.2,
-        "cvss_count": 110
+        "avg_cvss": 6.0,
+        "cvss_count": 110,
+        "cvss_sum": 661.8
       },
       {
         "date": "2026-03-08",
         "value": 81,
-        "avg_cvss": 6.5,
-        "cvss_count": 81
+        "avg_cvss": 4.2,
+        "cvss_count": 81,
+        "cvss_sum": 341.7
       },
       {
         "date": "2026-03-09",
         "value": 114,
-        "avg_cvss": 7.3,
-        "cvss_count": 113
+        "avg_cvss": 6.7,
+        "cvss_count": 114,
+        "cvss_sum": 760.2
       },
       {
         "date": "2026-03-10",
         "value": 387,
-        "avg_cvss": 7.0,
-        "cvss_count": 372
+        "avg_cvss": 7.1,
+        "cvss_count": 387,
+        "cvss_sum": 2737.8
       },
       {
         "date": "2026-03-11",
         "value": 336,
-        "avg_cvss": 6.7,
-        "cvss_count": 333
+        "avg_cvss": 6.6,
+        "cvss_count": 336,
+        "cvss_sum": 2221.2
       },
       {
         "date": "2026-03-12",
         "value": 178,
-        "avg_cvss": 7.3,
-        "cvss_count": 173
+        "avg_cvss": 7.0,
+        "cvss_count": 178,
+        "cvss_sum": 1242.8
       },
       {
         "date": "2026-03-13",
         "value": 247,
-        "avg_cvss": 6.2,
-        "cvss_count": 247
+        "avg_cvss": 6.4,
+        "cvss_count": 247,
+        "cvss_sum": 1572.9
+      },
+      {
+        "date": "2026-03-14",
+        "value": 0
+      },
+      {
+        "date": "2026-03-15",
+        "value": 0
       },
       {
         "date": "2026-03-16",
         "value": 325,
-        "avg_cvss": 6.4,
-        "cvss_count": 314
+        "avg_cvss": 6.2,
+        "cvss_count": 325,
+        "cvss_sum": 2008.4
       },
       {
         "date": "2026-03-17",
         "value": 103,
-        "avg_cvss": 6.5,
-        "cvss_count": 100
+        "avg_cvss": 6.8,
+        "cvss_count": 103,
+        "cvss_sum": 703.4
       },
       {
         "date": "2026-03-18",
         "value": 201,
-        "avg_cvss": 7.0,
-        "cvss_count": 193
+        "avg_cvss": 6.7,
+        "cvss_count": 201,
+        "cvss_sum": 1352.9
       },
       {
         "date": "2026-03-19",
         "value": 230,
-        "avg_cvss": 6.9,
-        "cvss_count": 229
+        "avg_cvss": 6.7,
+        "cvss_count": 230,
+        "cvss_sum": 1529.7
       },
       {
         "date": "2026-03-20",
         "value": 299,
-        "avg_cvss": 7.2,
-        "cvss_count": 299
+        "avg_cvss": 6.8,
+        "cvss_count": 299,
+        "cvss_sum": 2036.3
       },
       {
         "date": "2026-03-21",
         "value": 182,
         "avg_cvss": 6.1,
-        "cvss_count": 182
+        "cvss_count": 182,
+        "cvss_sum": 1115.8
       },
       {
         "date": "2026-03-22",
         "value": 77,
-        "avg_cvss": 6.4,
-        "cvss_count": 77
+        "avg_cvss": 6.2,
+        "cvss_count": 77,
+        "cvss_sum": 475.8
       },
       {
         "date": "2026-03-23",
         "value": 181,
-        "avg_cvss": 6.8,
-        "cvss_count": 173
+        "avg_cvss": 6.3,
+        "cvss_count": 181,
+        "cvss_sum": 1147.3
       },
       {
         "date": "2026-03-24",
         "value": 274,
-        "avg_cvss": 7.5,
-        "cvss_count": 256
+        "avg_cvss": 7.4,
+        "cvss_count": 274,
+        "cvss_sum": 2036.4
       },
       {
         "date": "2026-03-25",
         "value": 606,
         "avg_cvss": 6.9,
-        "cvss_count": 604
+        "cvss_count": 606,
+        "cvss_sum": 4163.2
       },
       {
         "date": "2026-03-26",
         "value": 297,
         "avg_cvss": 6.5,
-        "cvss_count": 295
+        "cvss_count": 297,
+        "cvss_sum": 1927.6
       },
       {
         "date": "2026-03-27",
         "value": 246,
-        "avg_cvss": 7.1,
-        "cvss_count": 240
+        "avg_cvss": 6.7,
+        "cvss_count": 246,
+        "cvss_sum": 1658.5
       },
       {
         "date": "2026-03-28",
-        "value": 56,
-        "avg_cvss": 7.5,
-        "cvss_count": 56
+        "value": 55,
+        "avg_cvss": 6.8,
+        "cvss_count": 55,
+        "cvss_sum": 372.8
       },
       {
         "date": "2026-03-29",
         "value": 47,
-        "avg_cvss": 7.8,
-        "cvss_count": 47
+        "avg_cvss": 6.8,
+        "cvss_count": 47,
+        "cvss_sum": 321.7
       },
       {
         "date": "2026-03-30",
         "value": 139,
         "avg_cvss": 6.8,
-        "cvss_count": 134
+        "cvss_count": 139,
+        "cvss_sum": 942.5
       },
       {
         "date": "2026-03-31",
         "value": 270,
-        "avg_cvss": 6.8,
-        "cvss_count": 267
+        "avg_cvss": 6.5,
+        "cvss_count": 270,
+        "cvss_sum": 1756.6
       },
       {
         "date": "2026-04-01",
         "value": 235,
-        "avg_cvss": 7.0,
-        "cvss_count": 234
+        "avg_cvss": 6.9,
+        "cvss_count": 235,
+        "cvss_sum": 1628.7
       },
       {
         "date": "2026-04-02",
         "value": 254,
-        "avg_cvss": 6.8,
-        "cvss_count": 251
+        "avg_cvss": 6.4,
+        "cvss_count": 254,
+        "cvss_sum": 1622.2
       },
       {
         "date": "2026-04-03",
         "value": 215,
-        "avg_cvss": 6.9,
-        "cvss_count": 215
+        "avg_cvss": 6.7,
+        "cvss_count": 215,
+        "cvss_sum": 1433.1
       },
       {
         "date": "2026-04-04",
         "value": 69,
-        "avg_cvss": 6.8,
-        "cvss_count": 69
+        "avg_cvss": 7.2,
+        "cvss_count": 69,
+        "cvss_sum": 498.6
       },
       {
         "date": "2026-04-05",
         "value": 111,
-        "avg_cvss": 6.8,
-        "cvss_count": 110
+        "avg_cvss": 5.5,
+        "cvss_count": 111,
+        "cvss_sum": 614.4
       },
       {
         "date": "2026-04-06",
         "value": 253,
-        "avg_cvss": 6.9,
-        "cvss_count": 253
+        "avg_cvss": 6.4,
+        "cvss_count": 253,
+        "cvss_sum": 1612.3
       },
       {
         "date": "2026-04-07",
         "value": 271,
-        "avg_cvss": 7.2,
-        "cvss_count": 256
+        "avg_cvss": 7.3,
+        "cvss_count": 271,
+        "cvss_sum": 1988.2
       },
       {
         "date": "2026-04-08",
         "value": 487,
         "avg_cvss": 6.4,
-        "cvss_count": 484
+        "cvss_count": 487,
+        "cvss_sum": 3127.7
       },
       {
         "date": "2026-04-09",
         "value": 271,
-        "avg_cvss": 7.1,
-        "cvss_count": 270
+        "avg_cvss": 6.6,
+        "cvss_count": 271,
+        "cvss_sum": 1793.5
       },
       {
         "date": "2026-04-10",
         "value": 220,
-        "avg_cvss": 6.9,
-        "cvss_count": 215
+        "avg_cvss": 6.7,
+        "cvss_count": 220,
+        "cvss_sum": 1463.1
       },
       {
         "date": "2026-04-11",
         "value": 39,
         "avg_cvss": 7.2,
-        "cvss_count": 39
+        "cvss_count": 39,
+        "cvss_sum": 281.0
       },
       {
         "date": "2026-04-12",
         "value": 54,
-        "avg_cvss": 7.3,
-        "cvss_count": 54
+        "avg_cvss": 6.9,
+        "cvss_count": 54,
+        "cvss_sum": 370.3
       },
       {
         "date": "2026-04-13",
         "value": 220,
-        "avg_cvss": 6.5,
-        "cvss_count": 215
+        "avg_cvss": 6.2,
+        "cvss_count": 220,
+        "cvss_sum": 1354.4
       },
       {
         "date": "2026-04-14",
         "value": 395,
-        "avg_cvss": 6.8,
-        "cvss_count": 387
+        "avg_cvss": 6.9,
+        "cvss_count": 395,
+        "cvss_sum": 2712.5
       },
       {
         "date": "2026-04-15",
         "value": 200,
         "avg_cvss": 6.9,
-        "cvss_count": 195
+        "cvss_count": 200,
+        "cvss_sum": 1384.4
       },
       {
         "date": "2026-04-16",
         "value": 130,
         "avg_cvss": 7.1,
-        "cvss_count": 123
+        "cvss_count": 130,
+        "cvss_sum": 929.1
       },
       {
         "date": "2026-04-17",
         "value": 151,
-        "avg_cvss": 6.9,
-        "cvss_count": 146
+        "avg_cvss": 6.8,
+        "cvss_count": 151,
+        "cvss_sum": 1027.1
       },
       {
         "date": "2026-04-18",
         "value": 53,
-        "avg_cvss": 6.8,
-        "cvss_count": 49
+        "avg_cvss": 7.1,
+        "cvss_count": 53,
+        "cvss_sum": 374.1
       },
       {
         "date": "2026-04-19",
         "value": 22,
-        "avg_cvss": 6.5,
-        "cvss_count": 22
+        "avg_cvss": 4.5,
+        "cvss_count": 22,
+        "cvss_sum": 99.6
       },
       {
         "date": "2026-04-20",
         "value": 164,
-        "avg_cvss": 6.6,
-        "cvss_count": 162
+        "avg_cvss": 5.8,
+        "cvss_count": 164,
+        "cvss_sum": 951.0
       },
       {
         "date": "2026-04-21",
         "value": 354,
         "avg_cvss": 6.7,
-        "cvss_count": 332
+        "cvss_count": 354,
+        "cvss_sum": 2357.5
       },
       {
         "date": "2026-04-22",
         "value": 338,
-        "avg_cvss": 6.3,
-        "cvss_count": 326
+        "avg_cvss": 6.5,
+        "cvss_count": 338,
+        "cvss_sum": 2191.8
       },
       {
         "date": "2026-04-23",
         "value": 187,
-        "avg_cvss": 7.2,
-        "cvss_count": 181
+        "avg_cvss": 7.1,
+        "cvss_count": 187,
+        "cvss_sum": 1336.1
       },
       {
         "date": "2026-04-24",
         "value": 285,
         "avg_cvss": 6.9,
-        "cvss_count": 281
+        "cvss_count": 285,
+        "cvss_sum": 1960.6
       },
       {
         "date": "2026-04-25",
-        "value": 40,
-        "avg_cvss": 5.9,
-        "cvss_count": 40
+        "value": 39,
+        "avg_cvss": 5.0,
+        "cvss_count": 39,
+        "cvss_sum": 194.1
       },
       {
         "date": "2026-04-26",
         "value": 76,
-        "avg_cvss": 6.3,
-        "cvss_count": 76
+        "avg_cvss": 5.7,
+        "cvss_count": 76,
+        "cvss_sum": 436.1
       },
       {
         "date": "2026-04-27",
         "value": 177,
-        "avg_cvss": 7.2,
-        "cvss_count": 169
+        "avg_cvss": 6.1,
+        "cvss_count": 177,
+        "cvss_sum": 1087.8
       },
       {
         "date": "2026-04-28",
         "value": 245,
-        "avg_cvss": 6.9,
-        "cvss_count": 241
+        "avg_cvss": 6.3,
+        "cvss_count": 245,
+        "cvss_sum": 1552.7
       },
       {
         "date": "2026-04-29",
         "value": 133,
-        "avg_cvss": 6.9,
-        "cvss_count": 125
+        "avg_cvss": 6.6,
+        "cvss_count": 133,
+        "cvss_sum": 875.1
       },
       {
         "date": "2026-04-30",
         "value": 161,
-        "avg_cvss": 6.6,
-        "cvss_count": 161
+        "avg_cvss": 6.5,
+        "cvss_count": 161,
+        "cvss_sum": 1050.2
       },
       {
         "date": "2026-05-01",
         "value": 263,
-        "avg_cvss": 6.9,
-        "cvss_count": 257
+        "avg_cvss": 6.7,
+        "cvss_count": 263,
+        "cvss_sum": 1760.3
       },
       {
         "date": "2026-05-02",
         "value": 73,
-        "avg_cvss": 6.5,
-        "cvss_count": 73
+        "avg_cvss": 5.7,
+        "cvss_count": 73,
+        "cvss_sum": 416.9
       },
       {
         "date": "2026-05-03",
         "value": 41,
-        "avg_cvss": 6.0,
-        "cvss_count": 41
+        "avg_cvss": 3.6,
+        "cvss_count": 41,
+        "cvss_sum": 149.0
       },
       {
         "date": "2026-05-04",
         "value": 189,
-        "avg_cvss": 7.2,
-        "cvss_count": 177
+        "avg_cvss": 6.6,
+        "cvss_count": 189,
+        "cvss_sum": 1249.5
       },
       {
         "date": "2026-05-05",
         "value": 193,
-        "avg_cvss": 7.2,
-        "cvss_count": 185
+        "avg_cvss": 6.9,
+        "cvss_count": 193,
+        "cvss_sum": 1338.2
       },
       {
         "date": "2026-05-06",
         "value": 482,
-        "avg_cvss": 6.5,
-        "cvss_count": 474
+        "avg_cvss": 6.6,
+        "cvss_count": 482,
+        "cvss_sum": 3157.7
       },
       {
         "date": "2026-05-07",
         "value": 201,
         "avg_cvss": 7.1,
-        "cvss_count": 192
+        "cvss_count": 201,
+        "cvss_sum": 1432.8
       },
       {
         "date": "2026-05-08",
         "value": 424,
-        "avg_cvss": 6.8,
-        "cvss_count": 394
+        "avg_cvss": 6.7,
+        "cvss_count": 424,
+        "cvss_sum": 2851.1
       },
       {
         "date": "2026-05-09",
         "value": 70,
-        "avg_cvss": 6.5,
-        "cvss_count": 64
+        "avg_cvss": 6.0,
+        "cvss_count": 70,
+        "cvss_sum": 423.3
       },
       {
         "date": "2026-05-10",
         "value": 101,
-        "avg_cvss": 6.4,
-        "cvss_count": 101
+        "avg_cvss": 5.6,
+        "cvss_count": 101,
+        "cvss_sum": 563.5
       },
       {
         "date": "2026-05-11",
         "value": 354,
-        "avg_cvss": 6.5,
-        "cvss_count": 336
+        "avg_cvss": 6.2,
+        "cvss_count": 354,
+        "cvss_sum": 2187.3
       },
       {
         "date": "2026-05-12",
         "value": 554,
-        "avg_cvss": 7.2,
-        "cvss_count": 518
+        "avg_cvss": 7.3,
+        "cvss_count": 554,
+        "cvss_sum": 4034.6
       },
       {
         "date": "2026-05-13",
         "value": 346,
-        "avg_cvss": 6.9,
-        "cvss_count": 325
+        "avg_cvss": 7.0,
+        "cvss_count": 346,
+        "cvss_sum": 2409.2
       },
       {
         "date": "2026-05-14",
         "value": 305,
         "avg_cvss": 6.7,
-        "cvss_count": 273
+        "cvss_count": 305,
+        "cvss_sum": 2053.9
       },
       {
         "date": "2026-05-15",
         "value": 211,
         "avg_cvss": 6.7,
-        "cvss_count": 160
+        "cvss_count": 211,
+        "cvss_sum": 1417.9
       },
       {
         "date": "2026-05-16",
         "value": 47,
-        "avg_cvss": 7.3,
-        "cvss_count": 47
+        "avg_cvss": 7.4,
+        "cvss_count": 47,
+        "cvss_sum": 345.9
       },
       {
         "date": "2026-05-17",
         "value": 62,
-        "avg_cvss": 6.5,
-        "cvss_count": 62
+        "avg_cvss": 5.4,
+        "cvss_count": 62,
+        "cvss_sum": 332.2
       },
       {
         "date": "2026-05-18",
         "value": 103,
-        "avg_cvss": 6.4,
-        "cvss_count": 99
+        "avg_cvss": 6.2,
+        "cvss_count": 103,
+        "cvss_sum": 641.0
       },
       {
         "date": "2026-05-19",
         "value": 201,
-        "avg_cvss": 7.1,
-        "cvss_count": 182
+        "avg_cvss": 7.2,
+        "cvss_count": 201,
+        "cvss_sum": 1448.8
       },
       {
         "date": "2026-05-20",
-        "value": 205,
-        "avg_cvss": 6.6,
-        "cvss_count": 191
+        "value": 204,
+        "avg_cvss": 6.9,
+        "cvss_count": 204,
+        "cvss_sum": 1403.4
       },
       {
         "date": "2026-05-21",
         "value": 189,
-        "avg_cvss": 6.7,
-        "cvss_count": 188
+        "avg_cvss": 6.4,
+        "cvss_count": 189,
+        "cvss_sum": 1206.2
       },
       {
         "date": "2026-05-22",
         "value": 152,
-        "avg_cvss": 6.8,
-        "cvss_count": 137
+        "avg_cvss": 6.9,
+        "cvss_count": 152,
+        "cvss_sum": 1047.2
       },
       {
         "date": "2026-05-23",
         "value": 41,
-        "avg_cvss": 7.3,
-        "cvss_count": 41
+        "avg_cvss": 6.2,
+        "cvss_count": 41,
+        "cvss_sum": 253.5
       },
       {
         "date": "2026-05-24",
         "value": 62,
-        "avg_cvss": 6.9,
-        "cvss_count": 61
+        "avg_cvss": 5.3,
+        "cvss_count": 62,
+        "cvss_sum": 326.1
       },
       {
         "date": "2026-05-25",
         "value": 188,
-        "avg_cvss": 6.8,
-        "cvss_count": 181
+        "avg_cvss": 5.8,
+        "cvss_count": 188,
+        "cvss_sum": 1083.8
       },
       {
         "date": "2026-05-26",
         "value": 274,
-        "avg_cvss": 6.7,
-        "cvss_count": 256
+        "avg_cvss": 6.4,
+        "cvss_count": 274,
+        "cvss_sum": 1767.2
       },
       {
         "date": "2026-05-27",
         "value": 716,
-        "avg_cvss": 6.6,
-        "cvss_count": 702
+        "avg_cvss": 6.7,
+        "cvss_count": 716,
+        "cvss_sum": 4796.4
       },
       {
         "date": "2026-05-28",
         "value": 543,
-        "avg_cvss": 7.1,
-        "cvss_count": 504
+        "avg_cvss": 7.2,
+        "cvss_count": 543,
+        "cvss_sum": 3901.3
       },
       {
         "date": "2026-05-29",
         "value": 249,
-        "avg_cvss": 7.1,
-        "cvss_count": 232
+        "avg_cvss": 7.2,
+        "cvss_count": 249,
+        "cvss_sum": 1794.4
       },
       {
         "date": "2026-05-30",
         "value": 48,
-        "avg_cvss": 7.3,
-        "cvss_count": 48
+        "avg_cvss": 6.8,
+        "cvss_count": 48,
+        "cvss_sum": 328.3
       },
       {
         "date": "2026-05-31",
         "value": 50,
-        "avg_cvss": 6.9,
-        "cvss_count": 50
+        "avg_cvss": 4.9,
+        "cvss_count": 50,
+        "cvss_sum": 247.1
       },
       {
         "date": "2026-06-01",
         "value": 376,
-        "avg_cvss": 6.6,
-        "cvss_count": 361
+        "avg_cvss": 6.0,
+        "cvss_count": 376,
+        "cvss_sum": 2272.4
       },
       {
         "date": "2026-06-02",
         "value": 224,
-        "avg_cvss": 6.7,
-        "cvss_count": 200
+        "avg_cvss": 6.3,
+        "cvss_count": 224,
+        "cvss_sum": 1406.0
       },
       {
         "date": "2026-06-03",
         "value": 154,
-        "avg_cvss": 6.7,
-        "cvss_count": 137
+        "avg_cvss": 6.3,
+        "cvss_count": 154,
+        "cvss_sum": 965.2
       },
       {
         "date": "2026-06-04",
         "value": 553,
-        "avg_cvss": 7.4,
-        "cvss_count": 541
+        "avg_cvss": 7.3,
+        "cvss_count": 553,
+        "cvss_sum": 4063.3
       },
       {
         "date": "2026-06-05",
         "value": 229,
         "avg_cvss": 6.7,
-        "cvss_count": 207
+        "cvss_count": 229,
+        "cvss_sum": 1544.9
       },
       {
         "date": "2026-06-06",
         "value": 54,
-        "avg_cvss": 5.7,
-        "cvss_count": 49
+        "avg_cvss": 5.3,
+        "cvss_count": 54,
+        "cvss_sum": 287.9
       },
       {
         "date": "2026-06-07",
         "value": 20,
-        "avg_cvss": 6.0,
-        "cvss_count": 20
+        "avg_cvss": 4.1,
+        "cvss_count": 20,
+        "cvss_sum": 81.8
       },
       {
         "date": "2026-06-08",
         "value": 215,
-        "avg_cvss": 6.8,
-        "cvss_count": 206
+        "avg_cvss": 5.9,
+        "cvss_count": 215,
+        "cvss_sum": 1275.3
       },
       {
         "date": "2026-06-09",
         "value": 747,
         "avg_cvss": 6.9,
-        "cvss_count": 722
+        "cvss_count": 747,
+        "cvss_sum": 5145.0
       },
       {
         "date": "2026-06-10",
         "value": 296,
-        "avg_cvss": 6.7,
-        "cvss_count": 273
+        "avg_cvss": 6.5,
+        "cvss_count": 296,
+        "cvss_sum": 1934.2
       },
       {
         "date": "2026-06-11",
         "value": 193,
         "avg_cvss": 7.1,
-        "cvss_count": 171
+        "cvss_count": 193,
+        "cvss_sum": 1376.7
       },
       {
         "date": "2026-06-12",
         "value": 279,
-        "avg_cvss": 7.1,
-        "cvss_count": 227
+        "avg_cvss": 7.0,
+        "cvss_count": 279,
+        "cvss_sum": 1941.3
       },
       {
         "date": "2026-06-13",
         "value": 23,
-        "avg_cvss": 6.3,
-        "cvss_count": 22
+        "avg_cvss": 6.1,
+        "cvss_count": 23,
+        "cvss_sum": 140.8
       },
       {
         "date": "2026-06-14",
         "value": 16,
-        "avg_cvss": 7.3,
-        "cvss_count": 16
+        "avg_cvss": 6.4,
+        "cvss_count": 16,
+        "cvss_sum": 102.2
       },
       {
         "date": "2026-06-15",
         "value": 395,
-        "avg_cvss": 7.5,
-        "cvss_count": 371
+        "avg_cvss": 7.4,
+        "cvss_count": 395,
+        "cvss_sum": 2926.9
       },
       {
         "date": "2026-06-16",
         "value": 214,
         "avg_cvss": 7.0,
-        "cvss_count": 198
+        "cvss_count": 214,
+        "cvss_sum": 1494.2
       },
       {
         "date": "2026-06-17",
         "value": 732,
-        "avg_cvss": 8.0,
-        "cvss_count": 709
+        "avg_cvss": 8.1,
+        "cvss_count": 732,
+        "cvss_sum": 5893.1
       },
       {
         "date": "2026-06-18",
         "value": 143,
-        "avg_cvss": 7.1,
-        "cvss_count": 117
+        "avg_cvss": 7.2,
+        "cvss_count": 143,
+        "cvss_sum": 1032.7
       },
       {
         "date": "2026-06-19",
         "value": 203,
-        "avg_cvss": 7.5,
-        "cvss_count": 184
+        "avg_cvss": 7.4,
+        "cvss_count": 203,
+        "cvss_sum": 1511.9
       },
       {
         "date": "2026-06-20",
         "value": 45,
-        "avg_cvss": 6.7,
-        "cvss_count": 41
+        "avg_cvss": 7.0,
+        "cvss_count": 45,
+        "cvss_sum": 314.9
       },
       {
         "date": "2026-06-21",
         "value": 68,
-        "avg_cvss": 6.5,
-        "cvss_count": 67
+        "avg_cvss": 5.4,
+        "cvss_count": 68,
+        "cvss_sum": 365.0
       },
       {
         "date": "2026-06-22",
         "value": 221,
         "avg_cvss": 6.7,
-        "cvss_count": 194
+        "cvss_count": 221,
+        "cvss_sum": 1475.8
       },
       {
         "date": "2026-06-23",
         "value": 255,
-        "avg_cvss": 6.8,
-        "cvss_count": 220
+        "avg_cvss": 6.7,
+        "cvss_count": 255,
+        "cvss_sum": 1716.7
       },
       {
         "date": "2026-06-24",
         "value": 509,
-        "avg_cvss": 6.9,
-        "cvss_count": 464
+        "avg_cvss": 6.8,
+        "cvss_count": 509,
+        "cvss_sum": 3476.3
       },
       {
         "date": "2026-06-25",
         "value": 472,
-        "avg_cvss": 7.0,
-        "cvss_count": 444
+        "avg_cvss": 6.9,
+        "cvss_count": 472,
+        "cvss_sum": 3242.6
       },
       {
         "date": "2026-06-26",
         "value": 362,
-        "avg_cvss": 6.9,
-        "cvss_count": 351
+        "avg_cvss": 7.0,
+        "cvss_count": 362,
+        "cvss_sum": 2528.7
       },
       {
         "date": "2026-06-27",
         "value": 31,
         "avg_cvss": 6.1,
-        "cvss_count": 31
+        "cvss_count": 31,
+        "cvss_sum": 189.5
       },
       {
         "date": "2026-06-28",
         "value": 42,
-        "avg_cvss": 5.8,
-        "cvss_count": 42
+        "avg_cvss": 4.4,
+        "cvss_count": 42,
+        "cvss_sum": 185.7
       },
       {
         "date": "2026-06-29",
         "value": 239,
-        "avg_cvss": 6.7,
-        "cvss_count": 229
+        "avg_cvss": 5.9,
+        "cvss_count": 239,
+        "cvss_sum": 1421.4
       },
       {
         "date": "2026-06-30",
         "value": 632,
-        "avg_cvss": 6.8,
-        "cvss_count": 609
+        "avg_cvss": 6.9,
+        "cvss_count": 632,
+        "cvss_sum": 4386.5
       },
       {
         "date": "2026-07-01",
         "value": 370,
-        "avg_cvss": 7.0,
-        "cvss_count": 345
+        "avg_cvss": 6.7,
+        "cvss_count": 370,
+        "cvss_sum": 2490.0
       },
       {
         "date": "2026-07-02",
         "value": 250,
         "avg_cvss": 7.3,
-        "cvss_count": 238
+        "cvss_count": 250,
+        "cvss_sum": 1831.9
       },
       {
         "date": "2026-07-03",
         "value": 200,
-        "avg_cvss": 7.0,
-        "cvss_count": 194
+        "avg_cvss": 6.9,
+        "cvss_count": 200,
+        "cvss_sum": 1386.6
       },
       {
         "date": "2026-07-04",
         "value": 70,
-        "avg_cvss": 6.6,
-        "cvss_count": 67
+        "avg_cvss": 5.4,
+        "cvss_count": 70,
+        "cvss_sum": 374.8
       },
       {
         "date": "2026-07-05",
         "value": 86,
-        "avg_cvss": 6.2,
-        "cvss_count": 84
+        "avg_cvss": 4.2,
+        "cvss_count": 86,
+        "cvss_sum": 363.5
       },
       {
         "date": "2026-07-06",
         "value": 195,
-        "avg_cvss": 7.0,
-        "cvss_count": 173
+        "avg_cvss": 6.8,
+        "cvss_count": 195,
+        "cvss_sum": 1318.1
       },
       {
         "date": "2026-07-07",
         "value": 167,
-        "avg_cvss": 6.9,
-        "cvss_count": 142
+        "avg_cvss": 7.1,
+        "cvss_count": 167,
+        "cvss_sum": 1179.9
       },
       {
         "date": "2026-07-08",
         "value": 362,
-        "avg_cvss": 6.8,
-        "cvss_count": 350
+        "avg_cvss": 6.9,
+        "cvss_count": 362,
+        "cvss_sum": 2492.3
       },
       {
         "date": "2026-07-09",
         "value": 270,
         "avg_cvss": 6.6,
-        "cvss_count": 245
+        "cvss_count": 270,
+        "cvss_sum": 1778.4
       },
       {
         "date": "2026-07-10",
         "value": 358,
-        "avg_cvss": 6.7,
-        "cvss_count": 297
+        "avg_cvss": 6.6,
+        "cvss_count": 358,
+        "cvss_sum": 2364.1
       },
       {
         "date": "2026-07-11",
         "value": 78,
-        "avg_cvss": 6.2,
-        "cvss_count": 77
+        "avg_cvss": 6.4,
+        "cvss_count": 78,
+        "cvss_sum": 497.9
       },
       {
         "date": "2026-07-12",
         "value": 61,
-        "avg_cvss": 6.6,
-        "cvss_count": 61
+        "avg_cvss": 5.2,
+        "cvss_count": 61,
+        "cvss_sum": 318.6
       },
       {
         "date": "2026-07-13",
         "value": 338,
-        "avg_cvss": 7.1,
-        "cvss_count": 315
+        "avg_cvss": 6.8,
+        "cvss_count": 338,
+        "cvss_sum": 2293.6
       },
       {
         "date": "2026-07-14",
-        "value": 1008,
+        "value": 1007,
         "avg_cvss": 7.2,
-        "cvss_count": 973
+        "cvss_count": 1007,
+        "cvss_sum": 7202.0
       },
       {
         "date": "2026-07-15",
         "value": 266,
-        "avg_cvss": 6.8,
-        "cvss_count": 218
+        "avg_cvss": 7.1,
+        "cvss_count": 266,
+        "cvss_sum": 1890.5
       },
       {
         "date": "2026-07-16",
         "value": 242,
-        "avg_cvss": 6.7,
-        "cvss_count": 202
+        "avg_cvss": 7.0,
+        "cvss_count": 242,
+        "cvss_sum": 1689.1
       },
       {
         "date": "2026-07-17",
         "value": 296,
-        "avg_cvss": 6.8,
-        "cvss_count": 269
+        "avg_cvss": 6.7,
+        "cvss_count": 296,
+        "cvss_sum": 1987.8
       },
       {
         "date": "2026-07-18",
         "value": 80,
-        "avg_cvss": 6.7,
-        "cvss_count": 80
+        "avg_cvss": 5.6,
+        "cvss_count": 80,
+        "cvss_sum": 449.1
       },
       {
         "date": "2026-07-19",
         "value": 462,
-        "avg_cvss": 7.5,
-        "cvss_count": 374
+        "avg_cvss": 7.1,
+        "cvss_count": 462,
+        "cvss_sum": 3282.5
       },
       {
         "date": "2026-07-20",
         "value": 265,
-        "avg_cvss": 7.0,
-        "cvss_count": 230
+        "avg_cvss": 7.2,
+        "cvss_count": 265,
+        "cvss_sum": 1897.8
       },
       {
         "date": "2026-07-21",
         "value": 1474,
         "avg_cvss": 7.4,
-        "cvss_count": 1456
+        "cvss_count": 1474,
+        "cvss_sum": 10895.4
       },
       {
         "date": "2026-07-22",
-        "value": 201,
-        "avg_cvss": 7.1,
-        "cvss_count": 193
+        "value": 200,
+        "avg_cvss": 7.0,
+        "cvss_count": 200,
+        "cvss_sum": 1392.2
       },
       {
         "date": "2026-07-23",
         "value": 374,
         "avg_cvss": 7.0,
-        "cvss_count": 356
+        "cvss_count": 374,
+        "cvss_sum": 2600.3
       },
       {
         "date": "2026-07-24",
-        "value": 196,
-        "avg_cvss": 7.1,
-        "cvss_count": 173
+        "value": 195,
+        "avg_cvss": 7.2,
+        "cvss_count": 195,
+        "cvss_sum": 1395.7
       },
       {
         "date": "2026-07-25",
         "value": 284,
-        "avg_cvss": 7.3,
-        "cvss_count": 229
+        "avg_cvss": 7.0,
+        "cvss_count": 284,
+        "cvss_sum": 1986.9
       },
       {
         "date": "2026-07-26",
         "value": 15,
-        "avg_cvss": 6.8,
-        "cvss_count": 15
+        "avg_cvss": 5.5,
+        "cvss_count": 15,
+        "cvss_sum": 82.1
       },
       {
         "date": "2026-07-27",
         "value": 440,
         "avg_cvss": 7.3,
-        "cvss_count": 399
+        "cvss_count": 440,
+        "cvss_sum": 3197.5
       },
       {
         "date": "2026-07-28",
         "value": 241,
         "avg_cvss": 7.0,
-        "cvss_count": 212
+        "cvss_count": 241,
+        "cvss_sum": 1680.9
       },
       {
         "date": "2026-07-29",
         "value": 274,
-        "avg_cvss": 7.2,
-        "cvss_count": 242
+        "avg_cvss": 7.3,
+        "cvss_count": 274,
+        "cvss_sum": 1995.8
       },
       {
         "date": "2026-07-30",
         "value": 664,
         "avg_cvss": 6.8,
-        "cvss_count": 646
+        "cvss_count": 664,
+        "cvss_sum": 4547.8
       },
       {
         "date": "2026-07-31",
-        "value": 183,
-        "avg_cvss": 6.7,
-        "cvss_count": 164
+        "value": 185,
+        "avg_cvss": 6.8,
+        "cvss_count": 185,
+        "cvss_sum": 1259.2
       },
       {
         "date": "2026-08-01",
         "value": 145,
-        "avg_cvss": 6.6,
-        "cvss_count": 142
+        "avg_cvss": 6.8,
+        "cvss_count": 145,
+        "cvss_sum": 987.0
       },
       {
         "date": "2026-08-02",
         "value": 52,
-        "avg_cvss": 6.7,
-        "cvss_count": 52
+        "avg_cvss": 6.9,
+        "cvss_count": 52,
+        "cvss_sum": 358.1
       },
       {
         "date": "2026-08-03",
         "value": 293,
-        "avg_cvss": 7.0,
-        "cvss_count": 267
+        "avg_cvss": 7.1,
+        "cvss_count": 293,
+        "cvss_sum": 2073.4
       },
       {
         "date": "2026-08-04",
         "value": 283,
-        "avg_cvss": 7.1,
-        "cvss_count": 254
+        "avg_cvss": 7.0,
+        "cvss_count": 283,
+        "cvss_sum": 1983.3
       },
       {
         "date": "2026-08-05",
         "value": 423,
-        "avg_cvss": 7.2,
-        "cvss_count": 402
+        "avg_cvss": 7.1,
+        "cvss_count": 423,
+        "cvss_sum": 3021.4
       },
       {
         "date": "2026-08-06",
-        "value": 477,
-        "avg_cvss": 7.1,
-        "cvss_count": 441
+        "value": 476,
+        "avg_cvss": 6.7,
+        "cvss_count": 476,
+        "cvss_sum": 3208.4
       },
       {
         "date": "2026-08-07",
         "value": 231,
         "avg_cvss": 6.9,
-        "cvss_count": 176
+        "cvss_count": 231,
+        "cvss_sum": 1584.5
       },
       {
         "date": "2026-08-08",
         "value": 54,
-        "avg_cvss": 7.4,
-        "cvss_count": 50
+        "avg_cvss": 6.6,
+        "cvss_count": 54,
+        "cvss_sum": 355.4
       },
       {
         "date": "2026-08-09",
         "value": 84,
-        "avg_cvss": 6.4,
-        "cvss_count": 83
+        "avg_cvss": 5.0,
+        "cvss_count": 84,
+        "cvss_sum": 416.9
       },
       {
         "date": "2026-08-10",
         "value": 674,
-        "avg_cvss": 7.5,
-        "cvss_count": 429
+        "avg_cvss": 7.1,
+        "cvss_count": 574,
+        "cvss_sum": 4094.4
       },
       {
         "date": "2026-08-11",
         "value": 931,
-        "avg_cvss": 7.2,
-        "cvss_count": 844
+        "avg_cvss": 7.1,
+        "cvss_count": 931,
+        "cvss_sum": 6600.9
       },
       {
         "date": "2026-08-12",
         "value": 426,
         "avg_cvss": 7.0,
-        "cvss_count": 374
+        "cvss_count": 412,
+        "cvss_sum": 2904.2
       },
       {
         "date": "2026-08-13",
         "value": 611,
         "avg_cvss": 7.1,
-        "cvss_count": 574
+        "cvss_count": 611,
+        "cvss_sum": 4322.2
       },
       {
         "date": "2026-08-14",
-        "value": 204,
-        "avg_cvss": 7.1,
-        "cvss_count": 170
+        "value": 203,
+        "avg_cvss": 6.7,
+        "cvss_count": 203,
+        "cvss_sum": 1354.0
       },
       {
         "date": "2026-08-15",
         "value": 921,
         "avg_cvss": 8.2,
-        "cvss_count": 582
+        "cvss_count": 585,
+        "cvss_sum": 4804.0
       },
       {
         "date": "2026-08-16",
         "value": 109,
-        "avg_cvss": 6.8,
-        "cvss_count": 107
+        "avg_cvss": 6.3,
+        "cvss_count": 109,
+        "cvss_sum": 685.5
       },
       {
         "date": "2026-08-17",
         "value": 337,
-        "avg_cvss": 6.9,
-        "cvss_count": 303
+        "avg_cvss": 6.8,
+        "cvss_count": 337,
+        "cvss_sum": 2280.1
       },
       {
         "date": "2026-08-18",
         "value": 1406,
         "avg_cvss": 7.4,
-        "cvss_count": 1355
+        "cvss_count": 1406,
+        "cvss_sum": 10363.2
       },
       {
         "date": "2026-08-19",
         "value": 672,
-        "avg_cvss": 7.1,
-        "cvss_count": 595
+        "avg_cvss": 7.2,
+        "cvss_count": 672,
+        "cvss_sum": 4832.3
       },
       {
         "date": "2026-08-20",
         "value": 469,
         "avg_cvss": 7.3,
-        "cvss_count": 405
+        "cvss_count": 469,
+        "cvss_sum": 3412.0
       },
       {
         "date": "2026-08-21",
         "value": 258,
         "avg_cvss": 7.0,
-        "cvss_count": 196
+        "cvss_count": 258,
+        "cvss_sum": 1813.3
       },
       {
         "date": "2026-08-22",
-        "value": 235,
-        "avg_cvss": 7.7,
-        "cvss_count": 164
+        "value": 234,
+        "avg_cvss": 7.8,
+        "cvss_count": 185,
+        "cvss_sum": 1447.0
       },
       {
         "date": "2026-08-23",
         "value": 45,
-        "avg_cvss": 6.7,
-        "cvss_count": 45
+        "avg_cvss": 5.3,
+        "cvss_count": 45,
+        "cvss_sum": 240.3
       },
       {
         "date": "2026-08-24",
-        "value": 310,
-        "avg_cvss": 7.3,
-        "cvss_count": 267
+        "value": 309,
+        "avg_cvss": 7.4,
+        "cvss_count": 309,
+        "cvss_sum": 2273.6
       },
       {
         "date": "2026-08-25",
         "value": 750,
-        "avg_cvss": 6.7,
-        "cvss_count": 694
+        "avg_cvss": 6.8,
+        "cvss_count": 750,
+        "cvss_sum": 5112.7
       },
       {
         "date": "2026-08-26",
         "value": 396,
-        "avg_cvss": 7.4,
-        "cvss_count": 340
+        "avg_cvss": 7.6,
+        "cvss_count": 371,
+        "cvss_sum": 2810.2
       },
       {
         "date": "2026-08-27",
         "value": 365,
-        "avg_cvss": 6.8,
-        "cvss_count": 321
+        "avg_cvss": 7.2,
+        "cvss_count": 365,
+        "cvss_sum": 2641.7
       },
       {
         "date": "2026-08-28",
         "value": 582,
-        "avg_cvss": 7.0,
-        "cvss_count": 458
+        "avg_cvss": 7.2,
+        "cvss_count": 522,
+        "cvss_sum": 3733.5
       },
       {
         "date": "2026-08-29",
         "value": 64,
-        "avg_cvss": 6.9,
-        "cvss_count": 63
+        "avg_cvss": 6.8,
+        "cvss_count": 64,
+        "cvss_sum": 435.9
       },
       {
         "date": "2026-08-30",
         "value": 91,
-        "avg_cvss": 6.3,
-        "cvss_count": 69
+        "avg_cvss": 5.5,
+        "cvss_count": 91,
+        "cvss_sum": 502.8
       },
       {
         "date": "2026-08-31",
         "value": 360,
-        "avg_cvss": 7.1,
-        "cvss_count": 315
+        "avg_cvss": 6.6,
+        "cvss_count": 360,
+        "cvss_sum": 2377.9
       },
       {
         "date": "2026-09-01",
         "value": 450,
-        "avg_cvss": 7.2,
-        "cvss_count": 358
+        "avg_cvss": 7.1,
+        "cvss_count": 450,
+        "cvss_sum": 3214.8
       },
       {
         "date": "2026-09-02",
         "value": 342,
         "avg_cvss": 6.5,
-        "cvss_count": 325
+        "cvss_count": 342,
+        "cvss_sum": 2227.3
       },
       {
         "date": "2026-09-03",
-        "value": 349,
+        "value": 348,
         "avg_cvss": 7.2,
-        "cvss_count": 304
+        "cvss_count": 334,
+        "cvss_sum": 2411.6
       },
       {
         "date": "2026-09-04",
-        "value": 554,
-        "avg_cvss": 6.9,
-        "cvss_count": 367
+        "value": 552,
+        "avg_cvss": 7.1,
+        "cvss_count": 397,
+        "cvss_sum": 2809.8
       },
       {
         "date": "2026-09-05",
         "value": 143,
-        "avg_cvss": 6.6,
-        "cvss_count": 133
+        "avg_cvss": 6.8,
+        "cvss_count": 143,
+        "cvss_sum": 972.9
       },
       {
         "date": "2026-09-06",
         "value": 90,
-        "avg_cvss": 6.8,
-        "cvss_count": 87
+        "avg_cvss": 6.2,
+        "cvss_count": 90,
+        "cvss_sum": 554.9
       },
       {
         "date": "2026-09-07",
         "value": 255,
-        "avg_cvss": 6.4,
-        "cvss_count": 229
+        "avg_cvss": 6.1,
+        "cvss_count": 255,
+        "cvss_sum": 1545.2
       },
       {
         "date": "2026-09-08",
         "value": 1559,
         "avg_cvss": 7.2,
-        "cvss_count": 1523
+        "cvss_count": 1559,
+        "cvss_sum": 11173.5
       },
       {
         "date": "2026-09-09",
-        "value": 655,
-        "avg_cvss": 6.4,
-        "cvss_count": 627
+        "value": 653,
+        "avg_cvss": 6.6,
+        "cvss_count": 645,
+        "cvss_sum": 4231.6
       },
       {
         "date": "2026-09-10",
         "value": 381,
-        "avg_cvss": 7.4,
-        "cvss_count": 347
+        "avg_cvss": 7.3,
+        "cvss_count": 381,
+        "cvss_sum": 2783.8
       },
       {
         "date": "2026-09-11",
-        "value": 708,
+        "value": 705,
         "avg_cvss": 7.6,
-        "cvss_count": 502
+        "cvss_count": 553,
+        "cvss_sum": 4207.7
       },
       {
         "date": "2026-09-12",
         "value": 91,
-        "avg_cvss": 6.6,
-        "cvss_count": 90
+        "avg_cvss": 7.0,
+        "cvss_count": 91,
+        "cvss_sum": 633.2
       },
       {
         "date": "2026-09-13",
         "value": 130,
-        "avg_cvss": 5.9,
-        "cvss_count": 129
+        "avg_cvss": 5.1,
+        "cvss_count": 130,
+        "cvss_sum": 656.8
       },
       {
         "date": "2026-09-14",
         "value": 782,
-        "avg_cvss": 6.3,
-        "cvss_count": 734
+        "avg_cvss": 6.2,
+        "cvss_count": 782,
+        "cvss_sum": 4871.9
       },
       {
         "date": "2026-09-15",
         "value": 1422,
-        "avg_cvss": 7.5,
-        "cvss_count": 1319
+        "avg_cvss": 7.4,
+        "cvss_count": 1422,
+        "cvss_sum": 10578.9
       },
       {
         "date": "2026-09-16",
         "value": 878,
-        "avg_cvss": 7.2,
-        "cvss_count": 688
+        "avg_cvss": 7.3,
+        "cvss_count": 754,
+        "cvss_sum": 5467.3
       },
       {
         "date": "2026-09-17",
-        "value": 1019,
-        "avg_cvss": 7.4,
-        "cvss_count": 511
+        "value": 1016,
+        "avg_cvss": 7.3,
+        "cvss_count": 584,
+        "cvss_sum": 4290.1
       },
       {
         "date": "2026-09-18",
-        "value": 522,
-        "avg_cvss": 6.8,
-        "cvss_count": 501
+        "value": 520,
+        "avg_cvss": 6.9,
+        "cvss_count": 520,
+        "cvss_sum": 3573.8
       },
       {
         "date": "2026-09-19",
         "value": 107,
         "avg_cvss": 6.1,
-        "cvss_count": 105
+        "cvss_count": 107,
+        "cvss_sum": 652.5
       },
       {
         "date": "2026-09-20",
         "value": 102,
-        "avg_cvss": 6.1,
-        "cvss_count": 95
+        "avg_cvss": 5.3,
+        "cvss_count": 102,
+        "cvss_sum": 537.6
       },
       {
         "date": "2026-09-21",
         "value": 288,
         "avg_cvss": 6.6,
-        "cvss_count": 237
+        "cvss_count": 288,
+        "cvss_sum": 1890.6
       },
       {
         "date": "2026-09-22",
-        "value": 448,
-        "avg_cvss": 7.3,
-        "cvss_count": 376
+        "value": 446,
+        "avg_cvss": 7.2,
+        "cvss_count": 446,
+        "cvss_sum": 3229.0
       },
       {
         "date": "2026-09-23",
-        "value": 468,
-        "avg_cvss": 6.8,
-        "cvss_count": 400
+        "value": 467,
+        "avg_cvss": 6.6,
+        "cvss_count": 467,
+        "cvss_sum": 3092.0
       },
       {
         "date": "2026-09-24",
-        "value": 562,
-        "avg_cvss": 6.9,
-        "cvss_count": 344
+        "value": 561,
+        "avg_cvss": 6.8,
+        "cvss_count": 388,
+        "cvss_sum": 2653.5
       },
       {
         "date": "2026-09-25",
-        "value": 683,
-        "avg_cvss": 6.9,
-        "cvss_count": 259
+        "value": 680,
+        "avg_cvss": 6.5,
+        "cvss_count": 483,
+        "cvss_sum": 3121.2
       },
       {
         "date": "2026-09-26",
         "value": 244,
-        "avg_cvss": 6.7,
-        "cvss_count": 236
+        "avg_cvss": 7.2,
+        "cvss_count": 244,
+        "cvss_sum": 1756.7
       },
       {
         "date": "2026-09-27",
         "value": 148,
-        "avg_cvss": 6.5,
-        "cvss_count": 134
+        "avg_cvss": 6.4,
+        "cvss_count": 148,
+        "cvss_sum": 950.3
       },
       {
         "date": "2026-09-28",
         "value": 303,
-        "avg_cvss": 6.7,
-        "cvss_count": 241
+        "avg_cvss": 6.5,
+        "cvss_count": 303,
+        "cvss_sum": 1961.5
       },
       {
         "date": "2026-09-29",
         "value": 605,
-        "avg_cvss": 6.9,
-        "cvss_count": 473
+        "avg_cvss": 7.0,
+        "cvss_count": 605,
+        "cvss_sum": 4261.7
       },
       {
         "date": "2026-09-30",
         "value": 655,
         "avg_cvss": 6.9,
-        "cvss_count": 557
+        "cvss_count": 655,
+        "cvss_sum": 4533.2
       },
       {
         "date": "2026-10-01",
-        "value": 57,
+        "value": 390,
+        "avg_cvss": 6.9,
+        "cvss_count": 390,
+        "cvss_sum": 2704.8
+      },
+      {
+        "date": "2026-10-02",
+        "value": 393,
+        "avg_cvss": 7.1,
+        "cvss_count": 393,
+        "cvss_sum": 2797.4
+      },
+      {
+        "date": "2026-10-03",
+        "value": 115,
+        "avg_cvss": 6.6,
+        "cvss_count": 115,
+        "cvss_sum": 758.4
+      },
+      {
+        "date": "2026-10-04",
+        "value": 68,
+        "avg_cvss": 6.4,
+        "cvss_count": 68,
+        "cvss_sum": 435.1
+      },
+      {
+        "date": "2026-10-05",
+        "value": 405,
+        "avg_cvss": 6.3,
+        "cvss_count": 405,
+        "cvss_sum": 2551.0
+      },
+      {
+        "date": "2026-10-06",
+        "value": 1011,
+        "avg_cvss": 7.0,
+        "cvss_count": 857,
+        "cvss_sum": 5959.8
+      },
+      {
+        "date": "2026-10-07",
+        "value": 340,
+        "avg_cvss": 7.1,
+        "cvss_count": 338,
+        "cvss_sum": 2405.3
+      },
+      {
+        "date": "2026-10-08",
+        "value": 495,
+        "avg_cvss": 7.0,
+        "cvss_count": 495,
+        "cvss_sum": 3459.1
+      },
+      {
+        "date": "2026-10-09",
+        "value": 315,
+        "avg_cvss": 7.1,
+        "cvss_count": 310,
+        "cvss_sum": 2208.8
+      },
+      {
+        "date": "2026-10-10",
+        "value": 412,
+        "avg_cvss": 7.0,
+        "cvss_count": 412,
+        "cvss_sum": 2887.5
+      },
+      {
+        "date": "2026-10-11",
+        "value": 229,
+        "avg_cvss": 6.1,
+        "cvss_count": 229,
+        "cvss_sum": 1396.2
+      },
+      {
+        "date": "2026-10-12",
+        "value": 674,
+        "avg_cvss": 6.4,
+        "cvss_count": 674,
+        "cvss_sum": 4305.2
+      },
+      {
+        "date": "2026-10-13",
+        "value": 2302,
+        "avg_cvss": 7.2,
+        "cvss_count": 2302,
+        "cvss_sum": 16542.1
+      },
+      {
+        "date": "2026-10-14",
+        "value": 823,
+        "avg_cvss": 7.1,
+        "cvss_count": 780,
+        "cvss_sum": 5560.6
+      },
+      {
+        "date": "2026-10-15",
+        "value": 543,
+        "avg_cvss": 7.0,
+        "cvss_count": 543,
+        "cvss_sum": 3811.9
+      },
+      {
+        "date": "2026-10-16",
+        "value": 465,
+        "avg_cvss": 6.9,
+        "cvss_count": 465,
+        "cvss_sum": 3188.3
+      },
+      {
+        "date": "2026-10-17",
+        "value": 100,
+        "avg_cvss": 6.5,
+        "cvss_count": 100,
+        "cvss_sum": 652.7
+      },
+      {
+        "date": "2026-10-18",
+        "value": 547,
+        "avg_cvss": 6.4,
+        "cvss_count": 149,
+        "cvss_sum": 948.7
+      },
+      {
+        "date": "2026-10-19",
+        "value": 437,
+        "avg_cvss": 6.2,
+        "cvss_count": 437,
+        "cvss_sum": 2704.9
+      },
+      {
+        "date": "2026-10-20",
+        "value": 1923,
+        "avg_cvss": 6.9,
+        "cvss_count": 1923,
+        "cvss_sum": 13348.2
+      },
+      {
+        "date": "2026-10-21",
+        "value": 542,
+        "avg_cvss": 6.7,
+        "cvss_count": 542,
+        "cvss_sum": 3615.1
+      },
+      {
+        "date": "2026-10-22",
+        "value": 492,
+        "avg_cvss": 6.6,
+        "cvss_count": 492,
+        "cvss_sum": 3263.5
+      },
+      {
+        "date": "2026-10-23",
+        "value": 490,
+        "avg_cvss": 7.1,
+        "cvss_count": 327,
+        "cvss_sum": 2311.8
+      },
+      {
+        "date": "2026-10-24",
+        "value": 73,
+        "avg_cvss": 6.6,
+        "cvss_count": 73,
+        "cvss_sum": 484.5
+      },
+      {
+        "date": "2026-10-25",
+        "value": 131,
+        "avg_cvss": 5.8,
+        "cvss_count": 131,
+        "cvss_sum": 756.6
+      },
+      {
+        "date": "2026-10-26",
+        "value": 738,
+        "avg_cvss": 6.4,
+        "cvss_count": 728,
+        "cvss_sum": 4632.0
+      },
+      {
+        "date": "2026-10-27",
+        "value": 645,
+        "avg_cvss": 7.3,
+        "cvss_count": 645,
+        "cvss_sum": 4706.8
+      },
+      {
+        "date": "2026-10-28",
+        "value": 626,
+        "avg_cvss": 6.9,
+        "cvss_count": 538,
+        "cvss_sum": 3691.1
+      },
+      {
+        "date": "2026-10-29",
+        "value": 537,
+        "avg_cvss": 7.0,
+        "cvss_count": 537,
+        "cvss_sum": 3776.3
+      },
+      {
+        "date": "2026-10-30",
+        "value": 669,
+        "avg_cvss": 6.7,
+        "cvss_count": 669,
+        "cvss_sum": 4487.2
+      },
+      {
+        "date": "2026-10-31",
+        "value": 112,
+        "avg_cvss": 6.9,
+        "cvss_count": 112,
+        "cvss_sum": 773.9
+      },
+      {
+        "date": "2026-11-01",
+        "value": 98,
+        "avg_cvss": 6.4,
+        "cvss_count": 98,
+        "cvss_sum": 624.2
+      },
+      {
+        "date": "2026-11-02",
+        "value": 476,
+        "avg_cvss": 6.9,
+        "cvss_count": 461,
+        "cvss_sum": 3188.2
+      },
+      {
+        "date": "2026-11-03",
+        "value": 721,
         "avg_cvss": 6.8,
-        "cvss_count": 32
+        "cvss_count": 705,
+        "cvss_sum": 4810.5
+      },
+      {
+        "date": "2026-11-04",
+        "value": 415,
+        "avg_cvss": 6.9,
+        "cvss_count": 415,
+        "cvss_sum": 2872.0
+      },
+      {
+        "date": "2026-11-05",
+        "value": 448,
+        "avg_cvss": 7.0,
+        "cvss_count": 448,
+        "cvss_sum": 3154.4
+      },
+      {
+        "date": "2026-11-06",
+        "value": 444,
+        "avg_cvss": 6.4,
+        "cvss_count": 442,
+        "cvss_sum": 2846.6
+      },
+      {
+        "date": "2026-11-07",
+        "value": 474,
+        "avg_cvss": 6.9,
+        "cvss_count": 462,
+        "cvss_sum": 3168.5
+      },
+      {
+        "date": "2026-11-08",
+        "value": 320,
+        "avg_cvss": 6.7,
+        "cvss_count": 320,
+        "cvss_sum": 2130.1
+      },
+      {
+        "date": "2026-11-09",
+        "value": 470,
+        "avg_cvss": 6.4,
+        "cvss_count": 470,
+        "cvss_sum": 3022.2
+      },
+      {
+        "date": "2026-11-10",
+        "value": 2114,
+        "avg_cvss": 7.2,
+        "cvss_count": 2110,
+        "cvss_sum": 15262.9
+      },
+      {
+        "date": "2026-11-11",
+        "value": 663,
+        "avg_cvss": 6.8,
+        "cvss_count": 663,
+        "cvss_sum": 4540.5
+      },
+      {
+        "date": "2026-11-12",
+        "value": 358,
+        "avg_cvss": 6.9,
+        "cvss_count": 358,
+        "cvss_sum": 2487.0
+      },
+      {
+        "date": "2026-11-13",
+        "value": 792,
+        "avg_cvss": 6.8,
+        "cvss_count": 792,
+        "cvss_sum": 5380.4
+      },
+      {
+        "date": "2026-11-14",
+        "value": 64,
+        "avg_cvss": 6.6,
+        "cvss_count": 64,
+        "cvss_sum": 424.7
+      },
+      {
+        "date": "2026-11-15",
+        "value": 112,
+        "avg_cvss": 6.6,
+        "cvss_count": 112,
+        "cvss_sum": 744.8
+      },
+      {
+        "date": "2026-11-16",
+        "value": 354,
+        "avg_cvss": 6.6,
+        "cvss_count": 343,
+        "cvss_sum": 2262.4
+      },
+      {
+        "date": "2026-11-17",
+        "value": 1228,
+        "avg_cvss": 6.7,
+        "cvss_count": 1228,
+        "cvss_sum": 8205.2
+      },
+      {
+        "date": "2026-11-18",
+        "value": 714,
+        "avg_cvss": 7.1,
+        "cvss_count": 710,
+        "cvss_sum": 5061.1
+      },
+      {
+        "date": "2026-11-19",
+        "value": 1065,
+        "avg_cvss": 6.7,
+        "cvss_count": 883,
+        "cvss_sum": 5889.6
+      },
+      {
+        "date": "2026-11-20",
+        "value": 754,
+        "avg_cvss": 6.5,
+        "cvss_count": 578,
+        "cvss_sum": 3757.2
+      },
+      {
+        "date": "2026-11-21",
+        "value": 354,
+        "avg_cvss": 6.5,
+        "cvss_count": 354,
+        "cvss_sum": 2308.5
+      },
+      {
+        "date": "2026-11-22",
+        "value": 197,
+        "avg_cvss": 6.4,
+        "cvss_count": 197,
+        "cvss_sum": 1260.7
+      },
+      {
+        "date": "2026-11-23",
+        "value": 381,
+        "avg_cvss": 6.6,
+        "cvss_count": 381,
+        "cvss_sum": 2521.3
+      },
+      {
+        "date": "2026-11-24",
+        "value": 889,
+        "avg_cvss": 6.8,
+        "cvss_count": 889,
+        "cvss_sum": 6008.2
+      },
+      {
+        "date": "2026-11-25",
+        "value": 607,
+        "avg_cvss": 6.4,
+        "cvss_count": 601,
+        "cvss_sum": 3852.8
+      },
+      {
+        "date": "2026-11-26",
+        "value": 526,
+        "avg_cvss": 6.7,
+        "cvss_count": 526,
+        "cvss_sum": 3500.2
+      },
+      {
+        "date": "2026-11-27",
+        "value": 345,
+        "avg_cvss": 6.7,
+        "cvss_count": 345,
+        "cvss_sum": 2313.0
+      },
+      {
+        "date": "2026-11-28",
+        "value": 71,
+        "avg_cvss": 6.1,
+        "cvss_count": 71,
+        "cvss_sum": 430.6
+      },
+      {
+        "date": "2026-11-29",
+        "value": 138,
+        "avg_cvss": 5.5,
+        "cvss_count": 138,
+        "cvss_sum": 752.8
+      },
+      {
+        "date": "2026-11-30",
+        "value": 1636,
+        "avg_cvss": 6.9,
+        "cvss_count": 573,
+        "cvss_sum": 3970.3
+      },
+      {
+        "date": "2026-12-01",
+        "value": 638,
+        "avg_cvss": 6.4,
+        "cvss_count": 638,
+        "cvss_sum": 4110.6
+      },
+      {
+        "date": "2026-12-02",
+        "value": 753,
+        "avg_cvss": 6.4,
+        "cvss_count": 753,
+        "cvss_sum": 4834.5
+      },
+      {
+        "date": "2026-12-03",
+        "value": 1230,
+        "avg_cvss": 6.7,
+        "cvss_count": 706,
+        "cvss_sum": 4713.8
+      },
+      {
+        "date": "2026-12-04",
+        "value": 680,
+        "avg_cvss": 6.5,
+        "cvss_count": 680,
+        "cvss_sum": 4401.8
+      },
+      {
+        "date": "2026-12-05",
+        "value": 541,
+        "avg_cvss": 6.3,
+        "cvss_count": 487,
+        "cvss_sum": 3057.2
+      },
+      {
+        "date": "2026-12-06",
+        "value": 188,
+        "avg_cvss": 7.0,
+        "cvss_count": 188,
+        "cvss_sum": 1312.5
+      },
+      {
+        "date": "2026-12-07",
+        "value": 826,
+        "avg_cvss": 6.8,
+        "cvss_count": 546,
+        "cvss_sum": 3711.7
+      },
+      {
+        "date": "2026-12-08",
+        "value": 2436,
+        "avg_cvss": 7.2,
+        "cvss_count": 2436,
+        "cvss_sum": 17554.9
+      },
+      {
+        "date": "2026-12-09",
+        "value": 1398,
+        "avg_cvss": 6.9,
+        "cvss_count": 1398,
+        "cvss_sum": 9619.9
+      },
+      {
+        "date": "2026-12-10",
+        "value": 851,
+        "avg_cvss": 6.8,
+        "cvss_count": 849,
+        "cvss_sum": 5761.5
+      },
+      {
+        "date": "2026-12-11",
+        "value": 444,
+        "avg_cvss": 7.0,
+        "cvss_count": 444,
+        "cvss_sum": 3112.2
+      },
+      {
+        "date": "2026-12-12",
+        "value": 181,
+        "avg_cvss": 6.5,
+        "cvss_count": 181,
+        "cvss_sum": 1168.4
+      },
+      {
+        "date": "2026-12-13",
+        "value": 182,
+        "avg_cvss": 5.5,
+        "cvss_count": 182,
+        "cvss_sum": 1009.1
+      },
+      {
+        "date": "2026-12-14",
+        "value": 829,
+        "avg_cvss": 6.7,
+        "cvss_count": 770,
+        "cvss_sum": 5158.9
+      },
+      {
+        "date": "2026-12-15",
+        "value": 849,
+        "avg_cvss": 6.6,
+        "cvss_count": 849,
+        "cvss_sum": 5636.5
+      },
+      {
+        "date": "2026-12-16",
+        "value": 1272,
+        "avg_cvss": 6.8,
+        "cvss_count": 1031,
+        "cvss_sum": 7035.1
+      },
+      {
+        "date": "2026-12-17",
+        "value": 825,
+        "avg_cvss": 6.9,
+        "cvss_count": 798,
+        "cvss_sum": 5473.8
+      },
+      {
+        "date": "2026-12-18",
+        "value": 593,
+        "avg_cvss": 6.9,
+        "cvss_count": 577,
+        "cvss_sum": 3986.9
+      },
+      {
+        "date": "2026-12-19",
+        "value": 8,
+        "avg_cvss": 7.5,
+        "cvss_count": 8,
+        "cvss_sum": 59.9
+      },
+      {
+        "date": "2026-12-20",
+        "value": 493,
+        "avg_cvss": 6.5,
+        "cvss_count": 393,
+        "cvss_sum": 2567.7
       }
     ]
   }

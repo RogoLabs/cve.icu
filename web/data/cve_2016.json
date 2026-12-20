@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 288,
-      "avg_per_day": 22.39,
+      "avg_per_day": 17.62,
+      "avg_per_active_day": 22.39,
       "highest_day": {
         "date": "2016-01-21",
         "count": 216
@@ -466,28 +467,28 @@
       }
     },
     "v3.0": {
-      "total": 5474,
+      "total": 5473,
       "severity_distribution": {
-        "HIGH": 2415,
+        "HIGH": 2414,
         "MEDIUM": 2086,
         "CRITICAL": 794,
         "LOW": 179
       },
       "score_distribution": {
-        "7.5": 678,
+        "7.5": 677,
         "5.9": 147,
         "5.5": 354,
         "4.3": 163,
         "9.8": 694,
         "6.2": 29,
         "6.5": 316,
-        "7.8": 712,
+        "7.8": 715,
         "7.6": 19,
         "3.3": 55,
         "6.8": 36,
-        "8.1": 111,
+        "8.1": 110,
         "6.1": 360,
-        "8.8": 495,
+        "8.8": 493,
         "7.3": 71,
         "5.3": 223,
         "9.1": 52,
@@ -550,18 +551,18 @@
       }
     },
     "v3.1": {
-      "total": 791,
+      "total": 795,
       "severity_distribution": {
-        "MEDIUM": 207,
-        "CRITICAL": 97,
-        "HIGH": 480,
+        "MEDIUM": 208,
+        "CRITICAL": 98,
+        "HIGH": 482,
         "LOW": 7
       },
       "score_distribution": {
         "5.9": 12,
         "10.0": 1,
         "7.8": 107,
-        "9.8": 87,
+        "9.8": 88,
         "9.1": 7,
         "9.0": 1,
         "8.6": 5,
@@ -569,9 +570,9 @@
         "7.3": 12,
         "7.7": 2,
         "6.5": 51,
-        "7.5": 71,
+        "7.5": 72,
         "6.2": 1,
-        "5.3": 13,
+        "5.3": 14,
         "8.8": 241,
         "5.5": 25,
         "6.0": 28,
@@ -582,7 +583,7 @@
         "9.6": 1,
         "8.0": 2,
         "7.6": 2,
-        "8.1": 14,
+        "8.1": 15,
         "7.0": 14,
         "7.1": 1,
         "6.1": 20,
@@ -604,13 +605,13 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 737,
+      "epss_gt_0_1": 740,
       "epss_gt_0_5": 133,
-      "epss_gt_0_9": 20
+      "epss_gt_0_9": 22
     }
   },
   "kev": {
-    "kev_count": 53
+    "kev_count": 54
   },
   "vendors": {
     "cna_assigners": [],
@@ -689,7 +690,7 @@
       },
       {
         "name": "Huawei",
-        "count": 100
+        "count": 101
       },
       {
         "name": "Wireshark",
@@ -701,83 +702,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-119",
-        "count": 1039
+        "count": 1039,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-200",
-        "count": 690
+        "count": 690,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-264",
-        "count": 619
+        "count": 619,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-20",
-        "count": 528
+        "count": 529,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-79",
-        "count": 473
+        "count": 473,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-284",
-        "count": 399
+        "count": 400,
+        "name": "Improper Access Control"
       },
       {
         "cwe": "CWE-787",
-        "count": 179
+        "count": 179,
+        "name": "Out-of-bounds Write"
       },
       {
         "cwe": "CWE-399",
-        "count": 173
+        "count": 173,
+        "name": "Resource Management Errors"
       },
       {
         "cwe": "CWE-254",
-        "count": 170
+        "count": 170,
+        "name": null
       },
       {
         "cwe": "CWE-416",
-        "count": 162
+        "count": 162,
+        "name": "Use After Free"
       },
       {
         "cwe": "CWE-89",
-        "count": 96
+        "count": 96,
+        "name": "SQL Injection"
       },
       {
         "cwe": "CWE-125",
-        "count": 94
+        "count": 94,
+        "name": "Out-of-bounds Read"
       },
       {
         "cwe": "CWE-476",
-        "count": 84
+        "count": 84,
+        "name": "NULL Pointer Dereference"
       },
       {
         "cwe": "CWE-352",
-        "count": 82
+        "count": 83,
+        "name": "Cross-Site Request Forgery (CSRF)"
       },
       {
         "cwe": "CWE-22",
-        "count": 81
+        "count": 82,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-190",
-        "count": 71
+        "count": 71,
+        "name": "Integer Overflow"
       },
       {
         "cwe": "CWE-310",
-        "count": 61
+        "count": 61,
+        "name": "Cryptographic Issues"
       },
       {
         "cwe": "CWE-19",
-        "count": 58
+        "count": 58,
+        "name": "Data Processing Errors"
       },
       {
         "cwe": "CWE-287",
-        "count": 51
+        "count": 51,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-255",
-        "count": 48
+        "count": 48,
+        "name": "Credentials Management Errors"
       }
     ]
   },
@@ -785,26 +806,26 @@
     "vulnerability_status": [
       {
         "status": "Modified",
-        "count": 6395
+        "count": 6394
       },
       {
         "status": "Analyzed",
-        "count": 54
+        "count": 55
       }
     ],
     "cve_tags": [],
     "reference_tags": [
       {
         "tag": "Third Party Advisory",
-        "count": 20026
+        "count": 20052
       },
       {
         "tag": "Vendor Advisory",
-        "count": 13312
+        "count": 13310
       },
       {
         "tag": "VDB Entry",
-        "count": 6581
+        "count": 6585
       },
       {
         "tag": "Patch",
@@ -812,7 +833,7 @@
       },
       {
         "tag": "Mailing List",
-        "count": 4649
+        "count": 4665
       },
       {
         "tag": "Issue Tracking",
@@ -820,11 +841,11 @@
       },
       {
         "tag": "Broken Link",
-        "count": 2150
+        "count": 2152
       },
       {
         "tag": "Exploit",
-        "count": 1662
+        "count": 1664
       },
       {
         "tag": "Release Notes",
@@ -832,7 +853,7 @@
       },
       {
         "tag": "US Government Resource",
-        "count": 643
+        "count": 644
       },
       {
         "tag": "Mitigation",
@@ -865,7 +886,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:57.215759",
+    "processed_at": "2026-12-20T16:23:37.505153",
     "data_source": "data/cache/nvd.json"
   }
 }

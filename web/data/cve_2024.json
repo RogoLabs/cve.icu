@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 357,
-      "avg_per_day": 111.91,
+      "avg_per_day": 109.16,
+      "avg_per_active_day": 111.91,
       "highest_day": {
         "date": "2024-05-03",
         "count": 845
@@ -423,7 +424,6 @@
         "10.0": 15,
         "6.8": 29,
         "7.3": 2,
-        "1.4": 5,
         "5.5": 16,
         "9.0": 283,
         "3.2": 2,
@@ -436,6 +436,7 @@
         "1.0": 4,
         "3.7": 1,
         "4.7": 3,
+        "1.4": 5,
         "0.8": 1,
         "6.1": 3,
         "6.3": 2,
@@ -533,121 +534,118 @@
     "v3.1": {
       "total": 39097,
       "severity_distribution": {
-        "MEDIUM": 19788,
-        "LOW": 1582,
-        "CRITICAL": 3751,
-        "HIGH": 13969,
-        "NONE": 7
+        "CRITICAL": 4874,
+        "HIGH": 14020,
+        "MEDIUM": 19434,
+        "LOW": 768,
+        "NONE": 1
       },
       "score_distribution": {
-        "5.6": 44,
-        "4.3": 1937,
-        "6.3": 1371,
-        "3.5": 552,
-        "9.1": 453,
-        "8.3": 162,
-        "9.8": 2466,
-        "3.7": 155,
-        "5.3": 1731,
-        "8.8": 2639,
-        "2.4": 135,
-        "6.5": 2700,
-        "8.4": 281,
-        "7.2": 685,
-        "2.6": 25,
-        "5.5": 3281,
-        "4.7": 478,
-        "7.8": 3273,
-        "6.7": 388,
-        "7.5": 2499,
-        "5.4": 1606,
-        "7.3": 771,
-        "6.4": 1326,
-        "7.1": 1262,
-        "4.4": 328,
-        "5.7": 174,
-        "9.6": 150,
-        "4.9": 281,
-        "4.6": 163,
-        "6.2": 208,
-        "3.8": 71,
-        "6.1": 1437,
-        "8.2": 328,
-        "7.4": 190,
-        "8.6": 197,
-        "5.9": 685,
-        "8.0": 307,
-        "8.1": 542,
-        "5.1": 86,
-        "9.3": 117,
-        "7.6": 226,
-        "8.7": 61,
-        "5.0": 117,
-        "9.9": 169,
-        "7.0": 177,
-        "3.3": 241,
-        "6.8": 347,
-        "4.8": 425,
-        "10.0": 234,
-        "7.7": 142,
-        "6.0": 84,
-        "4.0": 113,
-        "9.4": 45,
-        "6.6": 122,
-        "2.3": 18,
-        "4.1": 69,
-        "3.9": 32,
-        "5.2": 29,
-        "5.8": 94,
-        "7.9": 30,
-        "4.5": 40,
-        "2.2": 26,
-        "2.7": 82,
-        "2.9": 24,
-        "3.1": 100,
-        "6.9": 35,
-        "9.0": 115,
-        "8.5": 187,
-        "4.2": 89,
+        "9.8": 3937,
+        "7.5": 2944,
+        "8.8": 3596,
+        "6.1": 2292,
+        "9.1": 432,
+        "8.3": 76,
+        "3.5": 97,
+        "5.9": 466,
+        "4.3": 1594,
+        "6.5": 2478,
+        "8.4": 154,
+        "6.3": 308,
+        "7.8": 3352,
+        "4.7": 363,
+        "5.5": 4116,
+        "5.3": 1512,
+        "6.7": 313,
+        "7.0": 175,
+        "5.4": 3170,
+        "7.3": 291,
+        "6.4": 492,
+        "7.1": 948,
+        "4.4": 242,
+        "5.6": 14,
+        "5.7": 129,
+        "9.6": 104,
+        "4.9": 288,
+        "4.6": 126,
+        "6.2": 120,
+        "3.8": 46,
+        "8.2": 202,
+        "7.2": 861,
+        "8.0": 277,
+        "8.1": 540,
+        "7.6": 115,
+        "9.9": 104,
+        "7.4": 148,
+        "8.6": 130,
+        "3.3": 228,
+        "6.8": 278,
+        "4.8": 651,
+        "6.0": 69,
+        "7.7": 85,
+        "4.0": 34,
+        "9.4": 31,
+        "6.6": 84,
+        "5.1": 34,
+        "2.3": 15,
+        "4.1": 40,
+        "3.9": 22,
+        "5.2": 20,
+        "9.0": 75,
+        "5.0": 73,
+        "5.8": 56,
+        "7.9": 12,
+        "4.5": 18,
+        "2.7": 74,
+        "6.9": 9,
+        "3.1": 44,
+        "2.4": 46,
+        "4.2": 45,
+        "8.7": 27,
         "3.2": 2,
-        "3.4": 15,
-        "1.7": 1,
-        "2.0": 15,
-        "2.5": 21,
-        "1.8": 7,
-        "3.0": 21,
-        "2.8": 19,
-        "3.6": 12,
-        "8.9": 10,
-        "1.9": 6,
-        "0.0": 7,
-        "1.6": 1,
+        "2.0": 7,
+        "2.5": 15,
+        "3.7": 85,
+        "2.2": 14,
+        "10.0": 124,
+        "9.3": 67,
+        "3.0": 7,
+        "2.8": 17,
+        "3.6": 7,
+        "3.4": 19,
+        "8.9": 5,
+        "1.9": 4,
+        "8.5": 82,
+        "2.6": 9,
+        "1.8": 2,
         "2.1": 1,
-        "9.2": 2
+        "2.9": 7,
+        "0.0": 1
       }
     },
     "v4.0": {
-      "total": 3576,
+      "total": 3577,
       "severity_distribution": {
-        "MEDIUM": 2246,
-        "CRITICAL": 275,
-        "HIGH": 934,
+        "MEDIUM": 2243,
+        "CRITICAL": 276,
+        "HIGH": 937,
         "LOW": 121
       },
       "score_distribution": {
         "6.3": 52,
-        "5.3": 1089,
+        "5.3": 1086,
         "5.1": 252,
         "10.0": 39,
         "9.0": 5,
-        "8.7": 344,
+        "8.7": 347,
         "4.8": 53,
         "1.0": 8,
         "8.6": 70,
-        "8.5": 79,
+        "8.5": 78,
         "7.3": 88,
         "2.0": 23,
-        "7.1": 94,
+        "7.1": 95,
         "2.3": 32,
         "6.9": 518,
         "7.5": 11,
@@ -658,18 +656,18 @@
         "9.2": 43,
         "7.0": 42,
         "7.7": 24,
-        "9.3": 138,
+        "9.3": 139,
         "6.7": 7,
         "5.9": 24,
         "6.8": 56,
         "5.4": 67,
         "4.6": 18,
         "8.1": 4,
-        "2.1": 34,
         "1.8": 8,
         "8.4": 35,
         "9.4": 32,
         "6.4": 3,
+        "2.1": 34,
         "1.3": 1,
         "8.8": 37,
         "6.0": 27,
@@ -710,13 +708,13 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 951,
-      "epss_gt_0_5": 333,
-      "epss_gt_0_9": 86
+      "epss_gt_0_1": 954,
+      "epss_gt_0_5": 340,
+      "epss_gt_0_9": 89
     }
   },
   "kev": {
-    "kev_count": 160
+    "kev_count": 165
   },
   "vendors": {
     "cna_assigners": [],
@@ -731,7 +729,7 @@
       },
       {
         "name": "Apple",
-        "count": 959
+        "count": 960
       },
       {
         "name": "Google",
@@ -742,11 +740,11 @@
         "count": 760
       },
       {
-        "name": "Ibm",
-        "count": 509
+        "name": "Debian",
+        "count": 517
       },
       {
-        "name": "Debian",
+        "name": "Ibm",
         "count": 509
       },
       {
@@ -771,7 +769,7 @@
       },
       {
         "name": "Cisco",
-        "count": 324
+        "count": 328
       },
       {
         "name": "Samsung",
@@ -794,12 +792,12 @@
         "count": 257
       },
       {
-        "name": "Campcodes",
-        "count": 223
+        "name": "Siemens",
+        "count": 225
       },
       {
-        "name": "Huawei",
-        "count": 220
+        "name": "Campcodes",
+        "count": 223
       }
     ]
   },
@@ -807,83 +805,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-79",
-        "count": 9391
+        "count": 9392,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-89",
-        "count": 3364
+        "count": 3361,
+        "name": "SQL Injection"
       },
       {
         "cwe": "CWE-787",
-        "count": 2467
+        "count": 2468,
+        "name": "Out-of-bounds Write"
       },
       {
         "cwe": "CWE-862",
-        "count": 2234
+        "count": 2234,
+        "name": "Missing Authorization"
       },
       {
         "cwe": "CWE-352",
-        "count": 1729
+        "count": 1729,
+        "name": "Cross-Site Request Forgery (CSRF)"
       },
       {
         "cwe": "CWE-416",
-        "count": 1699
+        "count": 1700,
+        "name": "Use After Free"
       },
       {
         "cwe": "CWE-125",
-        "count": 1559
+        "count": 1559,
+        "name": "Out-of-bounds Read"
       },
       {
         "cwe": "CWE-476",
-        "count": 1359
+        "count": 1359,
+        "name": "NULL Pointer Dereference"
       },
       {
         "cwe": "CWE-22",
-        "count": 1311
+        "count": 1312,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-78",
-        "count": 1034
+        "count": 1035,
+        "name": "OS Command Injection"
       },
       {
         "cwe": "CWE-434",
-        "count": 935
+        "count": 934,
+        "name": "Unrestricted Upload of File with Dangerous Type"
       },
       {
         "cwe": "CWE-121",
-        "count": 903
+        "count": 903,
+        "name": "Stack-based Buffer Overflow"
       },
       {
         "cwe": "CWE-94",
-        "count": 870
+        "count": 871,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-200",
-        "count": 837
+        "count": 837,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-120",
-        "count": 822
+        "count": 822,
+        "name": "Classic Buffer Overflow"
       },
       {
         "cwe": "CWE-284",
-        "count": 784
+        "count": 784,
+        "name": "Improper Access Control"
       },
       {
         "cwe": "CWE-20",
-        "count": 721
+        "count": 721,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-77",
-        "count": 617
+        "count": 617,
+        "name": "Command Injection"
       },
       {
         "cwe": "CWE-502",
-        "count": 543
+        "count": 544,
+        "name": "Deserialization of Untrusted Data"
       },
       {
         "cwe": "CWE-122",
-        "count": 532
+        "count": 532,
+        "name": "Heap-based Buffer Overflow"
       }
     ]
   },
@@ -891,46 +909,46 @@
     "vulnerability_status": [
       {
         "status": "Analyzed",
-        "count": 17746
+        "count": 17657
       },
       {
         "status": "Modified",
-        "count": 14432
+        "count": 14529
       },
       {
         "status": "Deferred",
-        "count": 7769
+        "count": 7757
       },
       {
         "status": "Undergoing Analysis",
-        "count": 6
+        "count": 10
       }
     ],
     "cve_tags": [],
     "reference_tags": [
       {
         "tag": "Patch",
-        "count": 44102
+        "count": 44142
       },
       {
         "tag": "Third Party Advisory",
-        "count": 34380
+        "count": 34460
       },
       {
         "tag": "Vendor Advisory",
-        "count": 23331
+        "count": 23382
       },
       {
         "tag": "Exploit",
-        "count": 14039
+        "count": 14044
       },
       {
         "tag": "VDB Entry",
-        "count": 8190
+        "count": 8194
       },
       {
         "tag": "Permissions Required",
-        "count": 6451
+        "count": 6459
       },
       {
         "tag": "Product",
@@ -938,27 +956,27 @@
       },
       {
         "tag": "Mailing List",
-        "count": 5454
+        "count": 5485
       },
       {
         "tag": "Issue Tracking",
-        "count": 4132
+        "count": 4135
       },
       {
         "tag": "Release Notes",
-        "count": 3871
+        "count": 3887
       },
       {
         "tag": "Broken Link",
-        "count": 2042
+        "count": 2043
       },
       {
         "tag": "Mitigation",
-        "count": 537
+        "count": 539
       },
       {
         "tag": "US Government Resource",
-        "count": 528
+        "count": 533
       },
       {
         "tag": "Not Applicable",
@@ -987,7 +1005,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:55:01.928441",
+    "processed_at": "2026-12-20T16:23:39.276929",
     "data_source": "data/cache/nvd.json"
   }
 }

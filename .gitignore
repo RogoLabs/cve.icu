@@ -192,10 +192,14 @@ $RECYCLE.BIN/
 *.bak
 .cache/
 temp/
-data/cache/nvd.json
-data/cache/cvelistV5/
-.DS_Store
-data/cache/nvd.jsonl
+# Downloaded data. Never commit it: a checkout stamps files with the current
+# time, and the downloader's mtime-based cache check then treats a months-old
+# snapshot as fresh (this is how a January KEV catalog ended up in a December build).
+data/cache/
 
 # Claude Code local state
 .claude/
+
+# Build staging (build.py stages output here and swaps it into web/)
+.web_build_*/
+.web_backup/

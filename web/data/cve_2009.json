@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 263,
-      "avg_per_day": 21.79,
+      "avg_per_day": 15.7,
+      "avg_per_active_day": 21.79,
       "highest_day": {
         "date": "2009-02-10",
         "count": 75
@@ -489,8 +490,8 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 524,
-      "epss_gt_0_5": 86,
+      "epss_gt_0_1": 530,
+      "epss_gt_0_5": 89,
       "epss_gt_0_9": 8
     }
   },
@@ -586,83 +587,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-89",
-        "count": 948
+        "count": 948,
+        "name": "SQL Injection"
       },
       {
         "cwe": "CWE-79",
-        "count": 822
+        "count": 822,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-119",
-        "count": 549
+        "count": 549,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-264",
-        "count": 412
+        "count": 412,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-94",
-        "count": 326
+        "count": 326,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-22",
-        "count": 322
+        "count": 322,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-20",
-        "count": 302
+        "count": 302,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-399",
-        "count": 215
+        "count": 215,
+        "name": "Resource Management Errors"
       },
       {
         "cwe": "CWE-287",
-        "count": 209
+        "count": 209,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-200",
-        "count": 161
+        "count": 161,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-189",
-        "count": 149
+        "count": 149,
+        "name": "Numeric Errors"
       },
       {
         "cwe": "CWE-352",
-        "count": 114
+        "count": 114,
+        "name": "Cross-Site Request Forgery (CSRF)"
       },
       {
         "cwe": "CWE-310",
-        "count": 79
+        "count": 79,
+        "name": "Cryptographic Issues"
       },
       {
         "cwe": "CWE-255",
-        "count": 64
+        "count": 64,
+        "name": "Credentials Management Errors"
       },
       {
         "cwe": "CWE-16",
-        "count": 49
+        "count": 49,
+        "name": "Configuration"
       },
       {
         "cwe": "CWE-362",
-        "count": 33
+        "count": 33,
+        "name": "Race Condition"
       },
       {
         "cwe": "CWE-59",
-        "count": 32
+        "count": 32,
+        "name": "Link Following"
       },
       {
         "cwe": "CWE-134",
-        "count": 28
+        "count": 28,
+        "name": "Format String"
       },
       {
         "cwe": "CWE-78",
-        "count": 18
+        "count": 18,
+        "name": "OS Command Injection"
       },
       {
         "cwe": "CWE-787",
-        "count": 18
+        "count": 18,
+        "name": "Out-of-bounds Write"
       }
     ]
   },
@@ -750,7 +771,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:55.933498",
+    "processed_at": "2026-12-20T16:23:36.986065",
     "data_source": "data/cache/nvd.json"
   }
 }
