@@ -32,8 +32,9 @@ except ImportError:  # pragma: no cover - depends on how the module is imported
     from data.cwe_names import cwe_name
 
 
-# orjson parses the 1.8 GB feed several times faster than the stdlib. It is in
-# requirements.txt, but stay importable without it.
+# orjson parses the 1.8 GB feed several times faster than the stdlib. It is an
+# optional speedup, not a dependency: pip-audit flags orjson 3.13.0 with
+# advisories that have no fixed release yet. Install it locally if you want it.
 try:
     import orjson
 except ImportError:  # pragma: no cover - optional speedup
