@@ -177,8 +177,16 @@ tbody td{padding:6px 12px;border-bottom:1px solid var(--line);white-space:nowrap
 tbody td.num{text-align:right;font-family:var(--num)}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover td{background:var(--panel-2)}
-td .g{height:3px;border-radius:2px;background:var(--panel-2);overflow:hidden;min-width:54px}
+td .g{display:inline-block;width:54px;margin-left:9px;vertical-align:middle;
+  height:3px;border-radius:2px;background:var(--panel-2);overflow:hidden}
 td .g i{display:block;height:100%;background:var(--accent);opacity:.7}
+/* table() adds these when a table is wider than its panel: tighten first,
+   then drop the in-cell bars so the numbers fit without side-scrolling */
+.tw.tight thead th,.tw.tight tbody td{padding-left:7px;padding-right:7px}
+.tw.tight td .g{width:26px;margin-left:6px}
+.tw.nobar td .g{display:none}
+.tw.tiny table{font-size:12px}
+.tw.tiny thead th,.tw.tiny tbody td{padding-left:4px;padding-right:4px}
 
 /* ------------------------------------------------- charts (inline SVG) */
 .chart-svg{display:block;width:100%;height:auto;overflow:visible}
