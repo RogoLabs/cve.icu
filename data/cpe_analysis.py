@@ -24,6 +24,11 @@ try:
 except ImportError:  # pragma: no cover - depends on how the module is imported
     from data.record_source import RecordSource, default_record_source
 
+try:
+    from vendor_names import vendor_display_name
+except ImportError:  # pragma: no cover - depends on how the module is imported
+    from data.vendor_names import vendor_display_name
+
 logger = get_logger(__name__)
 
 
@@ -103,14 +108,26 @@ class CPEAnalyzer:
             product = self.extract_cpe_product(cpe)
             cpe_type = self.extract_cpe_type(cpe)
 
-            top_cpes.append({"cpe": cpe, "count": count, "vendor": vendor, "product": product, "type": cpe_type})
+            top_cpes.append(
+                {
+                    "cpe": cpe,
+                    "count": count,
+                    "vendor": vendor,
+                    "vendor_name": vendor_display_name(vendor),
+                    "product": product,
+                    "type": cpe_type,
+                }
+            )
 
         # Get top vendors
-        top_vendors = [{"vendor": vendor, "count": count} for vendor, count in vendor_counts.most_common(20)]
+        top_vendors = [
+            {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "count": count}
+            for vendor, count in vendor_counts.most_common(20)
+        ]
 
         # Get top products
         top_products = [
-            {"vendor": vendor, "product": product, "count": count}
+            {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "product": product, "count": count}
             for (vendor, product), count in product_counts.most_common(20)
         ]
 
@@ -179,14 +196,26 @@ class CPEAnalyzer:
             product = self.extract_cpe_product(cpe)
             cpe_type = self.extract_cpe_type(cpe)
 
-            top_cpes.append({"cpe": cpe, "count": count, "vendor": vendor, "product": product, "type": cpe_type})
+            top_cpes.append(
+                {
+                    "cpe": cpe,
+                    "count": count,
+                    "vendor": vendor,
+                    "vendor_name": vendor_display_name(vendor),
+                    "product": product,
+                    "type": cpe_type,
+                }
+            )
 
         # Get top vendors for current year
-        top_vendors = [{"vendor": vendor, "count": count} for vendor, count in vendor_counts.most_common(15)]
+        top_vendors = [
+            {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "count": count}
+            for vendor, count in vendor_counts.most_common(15)
+        ]
 
         # Get top products for current year
         top_products = [
-            {"vendor": vendor, "product": product, "count": count}
+            {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "product": product, "count": count}
             for (vendor, product), count in product_counts.most_common(15)
         ]
 

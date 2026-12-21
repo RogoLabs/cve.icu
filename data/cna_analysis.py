@@ -19,6 +19,11 @@ try:
 except ImportError:  # pragma: no cover - depends on how the module is imported
     from logging_config import get_logger  # type: ignore[no-redef]
 
+try:
+    from nvd_stream import stream_records
+except ImportError:  # pragma: no cover - depends on how the module is imported
+    from data.nvd_stream import stream_records
+
 logger = get_logger(__name__)
 
 
@@ -218,12 +223,8 @@ class CNAAnalyzer:
         if nvd_file.exists():
             if not self.quiet:
                 logger.info(f"    📂 Loading CVE data from {nvd_file}...")
-            with open(nvd_file) as f:
-                cve_data = json.load(f)
-
-            logger.info(f"    📊 Processing {len(cve_data)} CVEs for comprehensive CNA analysis...")
-
-            for i, cve_entry in enumerate(cve_data):
+            # Streamed: loading the 2 GB feed whole took about 7.7 GB of memory.
+            for i, cve_entry in enumerate(stream_records(nvd_file)):
                 if i % 50000 == 0 and i > 0 and not self.quiet:
                     logger.debug(f"    📊 Processed {i:,} CVEs...")
 
@@ -500,14 +501,11 @@ class CNAAnalyzer:
         if nvd_file.exists() and len(current_year_cnas) > 0:
             logger.info(f"    📊 Calculating actual CVE counts for {self.current_year}...")
             try:
-                with open(nvd_file) as f:
-                    cve_data = json.load(f)
-
                 # Count current year CVEs by CNA
                 mappings = self.load_cna_name_mappings()
                 actual_counts: dict[str, int] = {}
 
-                for cve_entry in cve_data:
+                for cve_entry in stream_records(nvd_file):
                     try:
                         cve_section = cve_entry.get("cve", {})
                         cve_id = cve_section.get("id", "")
@@ -530,7 +528,7 @@ class CNAAnalyzer:
 
                 logger.info(f"    ✅ Updated actual CVE counts for {len(actual_counts)} CNAs")
 
-            except (FileNotFoundError, json.JSONDecodeError, OSError) as e:
+            except (FileNotFoundError, ValueError, OSError) as e:
                 logger.warning(f"    ⚠️ Could not calculate actual counts: {e}")
 
         # Sort by count (descending)

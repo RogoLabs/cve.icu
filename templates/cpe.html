@@ -43,9 +43,9 @@ CVE.page(async () => {
       <div class="v">${t.v}</div><div class="sub">${t.sub}</div></div>`).join('');
 
   chart.rank('#vendors', (d.top_vendors || []).slice(0, 12)
-    .map(v => ({ label: v.vendor || v.name, value: v.count })), { compact: true , name: 'cve-icu-top-vendors' });
+    .map(v => ({ label: v.vendor_name || v.vendor || v.name, value: v.count })), { compact: true , name: 'cve-icu-top-vendors' });
   chart.rank('#products', (d.top_products || []).slice(0, 12)
-    .map(p => ({ label: p.product || p.name, sub: p.vendor, value: p.count })), { compact: true , name: 'cve-icu-top-products' });
+    .map(p => ({ label: p.product || p.name, sub: p.vendor_name || p.vendor, value: p.count })), { compact: true , name: 'cve-icu-top-products' });
 
   chart.hbars('#types', (d.cpe_type_distribution || [])
     .map(t => ({ label: t.type || t.name, value: t.count })), { name: 'cve-icu-platform-types' });
@@ -58,7 +58,7 @@ CVE.page(async () => {
     return !v || v === '*' || v === '-' ? '' : v;
   };
   table('#cpe-table', (d.top_cpes || []).map(c => ({
-    vendor: c.vendor,
+    vendor: c.vendor_name || c.vendor,
     product: c.product,
     version: cpePart(c.cpe, 5) || '—',
     edition: [cpePart(c.cpe, 6), cpePart(c.cpe, 8), cpePart(c.cpe, 11)].filter(Boolean).join(' ') || '—',

@@ -5,7 +5,8 @@ Processes CVE data from JSONL file and generates yearly analysis data
 Handles historical data (1999-2016) and individual years (2017-present)
 
 Performance Optimizations (2026-01-10):
-- Optimized JSON loading with orjson (when available)
+- Streams the feed one record at a time and keeps only the fields analyses read
+  (see nvd_stream.py): about 1.4 GB in memory instead of 7.7 GB
 - Cached date parsing for repeated date strings
 - Pre-computed lookup tables for severity normalization
 - Reduced memory allocations in hot loops
@@ -28,17 +29,16 @@ from download_cve_data import CVEDataDownloader
 
 try:
     from cwe_names import cwe_name
+    from vendor_names import vendor_display_name
 except ImportError:  # pragma: no cover - depends on how the module is imported
     from data.cwe_names import cwe_name
+    from data.vendor_names import vendor_display_name
 
 
-# orjson parses the 1.8 GB feed several times faster than the stdlib. It is an
-# optional speedup, not a dependency: pip-audit flags orjson 3.13.0 with
-# advisories that have no fixed release yet. Install it locally if you want it.
 try:
-    import orjson
-except ImportError:  # pragma: no cover - optional speedup
-    orjson = None  # type: ignore[assignment]
+    from nvd_stream import slim_record, stream_records
+except ImportError:  # pragma: no cover - depends on how the module is imported
+    from data.nvd_stream import slim_record, stream_records
 
 try:
     from data.logging_config import get_logger
@@ -130,7 +130,6 @@ class CVEYearsAnalyzer:
     year_data_cache: dict[int, dict[str, Any]] = field(default_factory=dict)
     cna_list: dict[str, Any] = field(default_factory=dict)
     cna_name_map: dict[str, str] = field(default_factory=dict)
-    all_cves_cache: list[dict[str, Any]] | None = None
     year_cve_buckets: dict[int, list[tuple[dict[str, Any], datetime]]] = field(default_factory=dict)
     year_buckets_built: bool = False
     epss_mapping: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -323,64 +322,45 @@ class CVEYearsAnalyzer:
             if not self.quiet:
                 logger.info(f"✅ Data loaded from: {self.data_file}")
 
-    def _load_all_cves(self) -> list[dict[str, Any]]:
-        """Load all CVE records once and cache for reuse across year processing."""
-        if self.all_cves_cache is not None:
-            return self.all_cves_cache
-
-        self.ensure_data_loaded()
-        if not self.quiet:
-            logger.debug("  📊 Reading JSON array format...")
-
-        if self.data_file is None:
-            self.all_cves_cache = []
-            return self.all_cves_cache
-
-        try:
-            if orjson is not None:
-                self.all_cves_cache = orjson.loads(self.data_file.read_bytes())
-            else:
-                with open(self.data_file, encoding="utf-8") as f:
-                    self.all_cves_cache = json.load(f)
-            if not self.quiet:
-                logger.debug(f"  📊 Loaded {len(self.all_cves_cache or []):,} CVE records")
-        except (json.JSONDecodeError, ValueError, OSError) as e:
-            logger.error(f"  ❌ Failed to parse JSON: {e}")
-            self.all_cves_cache = []
-
-        return self.all_cves_cache
-
     def _ensure_year_buckets(self) -> None:
-        """Bucket CVEs by publication year in a single pass."""
+        """Stream the feed once and bucket counted records by publication year.
+
+        Records are slimmed as they are read (nvd_stream.slim_record) and only
+        CVE- identifiers that are not rejected and have a publication date are
+        kept, so the full feed is never in memory at once.
+        """
         if self.year_buckets_built:
             return
 
-        all_cves = self._load_all_cves()
+        self.ensure_data_loaded()
         buckets: defaultdict[int, list[tuple[dict[str, Any], datetime]]] = defaultdict(list)
+        if self.data_file is None:
+            self.year_cve_buckets = {}
+            self.year_buckets_built = True
+            return
 
-        for cve_idx, cve_data in enumerate(all_cves):
-            if cve_idx % 10000 == 0 and cve_idx > 0 and not self.quiet:
-                logger.debug(f"  📊 Indexed {cve_idx:,} CVEs by publication year...")
+        seen = 0
+        for raw in stream_records(self.data_file):
+            seen += 1
+            if seen % 100000 == 0 and not self.quiet:
+                logger.debug(f"  📊 Read {seen:,} records...")
 
-            cve_id = cve_data.get("cve", {}).get("id", "")
-            if not cve_id.startswith("CVE-"):
+            cve = raw.get("cve", {})
+            if not cve.get("id", "").startswith("CVE-"):
                 continue
-
-            vuln_status = cve_data.get("cve", {}).get("vulnStatus", "")
-            if "Rejected" in vuln_status:
+            if "Rejected" in cve.get("vulnStatus", ""):
                 continue
-
-            pub_date = self.parse_cve_date(cve_data)
+            pub_date = self.parse_cve_date(raw)
             if pub_date is None:
                 continue
 
-            buckets[pub_date.year].append((cve_data, pub_date))
+            buckets[pub_date.year].append((slim_record(raw), pub_date))
 
         self.year_cve_buckets = dict(buckets)
         self.year_buckets_built = True
-
-        # Buckets now hold references to CVE records; drop list container overhead.
-        self.all_cves_cache = None
+        if not self.quiet:
+            kept = sum(len(b) for b in self.year_cve_buckets.values())
+            logger.info(f"  📊 Read {seen:,} NVD records, kept {kept:,} for counting")
 
     def _ensure_threat_mappings_loaded(self) -> None:
         """Load EPSS and KEV mappings once for all year analyses."""
@@ -761,11 +741,13 @@ class CVEYearsAnalyzer:
                             # Parse CPE format: cpe:2.3:part:vendor:product:version:...
                             parts = cpe_uri.split(":")
                             if len(parts) > 3:
-                                vendor = parts[3].replace("_", " ").title()
-                                if vendor and vendor.lower() not in ["*", "n/a", "unknown", "-", ""]:
-                                    vendors.append(vendor)
+                                slug = parts[3]
+                                if slug and slug.lower() not in ["*", "n/a", "unknown", "-", ""]:
+                                    vendors.append(vendor_display_name(slug))
 
-            return list(set(vendors))  # Remove duplicates
+            # Deduplicated in a fixed order, so ties in the vendor ranking do not
+            # change between runs with Python's hash seed.
+            return sorted(set(vendors))
 
         except (KeyError, TypeError, AttributeError):
             return []

@@ -91,7 +91,8 @@ Downloaded data lives in `data/cache/` and is never committed: a checkout gives 
 build.py                   Build orchestrator and data guards
 data/
   download_cve_data.py     Downloads and verifies the NVD snapshot
-  cve_years.py             Parses the feed once; per-year data and the shared record set
+  nvd_stream.py            Streams the feed and keeps only the fields analyses read
+  cve_years.py             Reads the feed once; per-year data and the shared record set
   record_source.py         The record population every analysis reads
   *_analysis.py            Calendar, CNA, CPE, CVSS, CWE, growth and scoring analyses
   cve_v5_processor.py      Publisher attribution from cvelistV5

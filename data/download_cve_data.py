@@ -32,6 +32,11 @@ try:
 except ImportError:  # pragma: no cover - depends on how the module is imported
     from logging_config import get_logger  # type: ignore[no-redef]
 
+try:
+    from nvd_stream import stream_records
+except ImportError:  # pragma: no cover - depends on how the module is imported
+    from data.nvd_stream import stream_records
+
 logger = get_logger(__name__)
 
 
@@ -610,101 +615,77 @@ class CVEDataDownloader:
         return hash_sha256.hexdigest()
 
     def calculate_file_hash(self, file_path: Path) -> str:
-        """Calculate SHA256 hash of file for integrity checking"""
-        hash_sha256 = hashlib.sha256()
-        content = self._data_reader.read_bytes(file_path)
-        hash_sha256.update(content)
-        return hash_sha256.hexdigest()
+        """SHA-256 of a file, read in chunks (the feed is about 2 GB)."""
+        return self.calculate_file_hash_streaming(file_path)
+
+    def scan_feed(self, file_path: Path) -> dict[str, Any]:
+        """One streaming pass over the feed: record count, CVE- records, and
+        records per CVE ID year.
+
+        Validation and the statistics both need this; the result is kept for the
+        file as it is now (path, size, mtime), so a build reads it once. Loading
+        the feed whole for these took 7.7 GB of memory, twice per build.
+
+        Raises:
+            ValueError: the file is not a JSON array or is cut off mid-record.
+        """
+        stat = file_path.stat()
+        key = (str(file_path), stat.st_size, stat.st_mtime_ns)
+        cached = getattr(self, "_feed_scan", None)
+        if cached is not None and cached[0] == key:
+            return cached[1]  # type: ignore[no-any-return]
+
+        total = 0
+        cve_records = 0
+        year_counts: dict[int, int] = {}
+        for record in stream_records(file_path):
+            total += 1
+            cve_id = record.get("cve", {}).get("id", "") if isinstance(record, dict) else ""
+            if not cve_id.startswith("CVE-"):
+                continue
+            cve_records += 1
+            try:
+                year = int(cve_id.split("-")[1])
+            except (IndexError, ValueError):
+                continue
+            year_counts[year] = year_counts.get(year, 0) + 1
+
+        scan = {"total_records": total, "cve_records": cve_records, "year_counts": year_counts}
+        self._feed_scan = (key, scan)
+        return scan
 
     def validate_json_format(self, file_path: Path) -> bool:
-        """Validate that the downloaded file contains valid CVE data (JSON array format)"""
+        """Check the feed is a complete JSON array of CVE records, streaming it."""
+        logger.info("🔍 Validating JSON format...")
         try:
-            logger.info("🔍 Validating JSON format...")
-
-            try:
-                # Try to load as JSON array using data reader
-                cve_data = self._data_reader.read_json(file_path)
-
-                if not isinstance(cve_data, list):
-                    raise ValueError("Expected JSON array format")
-
-                total_records = len(cve_data)
-                valid_cve_count = 0
-
-                logger.debug(f"  📊 Found {total_records:,} records in JSON array")
-
-                # Validate a sample of records
-                sample_size = min(1000, total_records)
-                for i in range(0, total_records, max(1, total_records // sample_size)):
-                    if i >= total_records:
-                        break
-
-                    record = cve_data[i]
-                    if isinstance(record, dict) and "cve" in record:
-                        cve_id = record.get("cve", {}).get("id", "")
-                        if cve_id.startswith("CVE-"):
-                            valid_cve_count += 1
-
-                logger.info("✅ Validation complete:")
-                logger.info(f"  📊 Total records: {total_records:,}")
-                logger.debug(f"  ✅ Valid CVEs (sampled): {valid_cve_count}/{sample_size}")
-                logger.debug(f"  📈 Success rate: {(valid_cve_count / sample_size) * 100:.1f}%")
-
-                if valid_cve_count == 0:
-                    raise ValueError("No valid CVE records found in downloaded data")
-
-                return True
-
-            except json.JSONDecodeError as e:
-                logger.error(f"❌ Failed to parse JSON: {e}")
-                return False
-
-        except (json.JSONDecodeError, KeyError, ValueError, OSError) as e:
+            scan = self.scan_feed(file_path)
+        except (ValueError, OSError) as e:
             logger.error(f"❌ Validation failed: {e}")
             return False
 
+        logger.info("✅ Validation complete:")
+        logger.info(f"  📊 Total records: {scan['total_records']:,}")
+        logger.debug(f"  ✅ CVE records: {scan['cve_records']:,}")
+        if scan["cve_records"] == 0:
+            logger.error("❌ Validation failed: no CVE records found in downloaded data")
+            return False
+        return True
+
     def get_data_stats(self) -> dict[str, Any] | None:
-        """Get statistics about the cached data (JSON array format)"""
+        """Statistics about the cached feed, from the same streaming scan."""
         if not self._data_reader.exists(self.cache_file):
             return None
 
         try:
             cache_info = self._data_reader.read_json(self.cache_info_file)
-
-            # Load and process JSON array
-            with open(self.cache_file, encoding="utf-8") as f:
-                cve_data_array = json.load(f)
-
-            # Quick scan for year distribution
-            year_counts: dict[int, int] = {}
-            total_cves = 0
-
-            # Sample every 100th record for performance (still gives accurate stats)
-            sample_size = max(1, len(cve_data_array) // 100)
-            for i in range(0, len(cve_data_array), sample_size):
-                try:
-                    cve_record = cve_data_array[i]
-                    cve_id = cve_record.get("cve", {}).get("id", "")
-
-                    if cve_id.startswith("CVE-"):
-                        # Extract year from CVE-YYYY-NNNN format
-                        year = int(cve_id.split("-")[1])
-                        year_counts[year] = year_counts.get(year, 0) + sample_size
-                        total_cves += sample_size
-
-                except (KeyError, ValueError, IndexError):
-                    continue
-
-            # Adjust for sampling
-            actual_total = len(cve_data_array)
-
+            scan = self.scan_feed(self.cache_file)
+            year_counts = scan["year_counts"]
             return {
                 "cache_info": cache_info,
-                "total_cves": actual_total,
-                "year_range": (min(year_counts.keys()), max(year_counts.keys())) if year_counts else (None, None),
+                "total_cves": scan["total_records"],
+                "year_range": (min(year_counts), max(year_counts)) if year_counts else (None, None),
                 "year_counts": dict(sorted(year_counts.items())),
             }
-
         except (json.JSONDecodeError, KeyError, ValueError, OSError) as e:
             logger.warning(f"⚠️  Could not get data stats: {e}")
             return None

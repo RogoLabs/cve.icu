@@ -107,7 +107,7 @@ CVE.page(async (S) => {
   // times (windows_server_2012 r2 vs -, debian_linux 8/9/10/11). Rank the
   // aggregated product list instead.
   chart.rank('#top-cpe', (S.cpe_analysis.top_products || []).slice(0, 8)
-    .map(c => ({ label: c.product, sub: c.vendor, value: c.count })), { compact: true, name: 'cve-icu-top-products' });
+    .map(c => ({ label: c.product, sub: c.vendor_name || c.vendor, value: c.count })), { compact: true, name: 'cve-icu-top-products' });
 
   chart.bars('#chart-years', years.map(y => ({
     label: String(y.year), value: y.count, current: y.year === YR
