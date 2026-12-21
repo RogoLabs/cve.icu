@@ -29,8 +29,10 @@ from download_cve_data import CVEDataDownloader
 
 try:
     from cwe_names import cwe_name
+    from vendor_names import vendor_display_name
 except ImportError:  # pragma: no cover - depends on how the module is imported
     from data.cwe_names import cwe_name
+    from data.vendor_names import vendor_display_name
 
 
 try:
@@ -739,9 +741,9 @@ class CVEYearsAnalyzer:
                             # Parse CPE format: cpe:2.3:part:vendor:product:version:...
                             parts = cpe_uri.split(":")
                             if len(parts) > 3:
-                                vendor = parts[3].replace("_", " ").title()
-                                if vendor and vendor.lower() not in ["*", "n/a", "unknown", "-", ""]:
-                                    vendors.append(vendor)
+                                slug = parts[3]
+                                if slug and slug.lower() not in ["*", "n/a", "unknown", "-", ""]:
+                                    vendors.append(vendor_display_name(slug))
 
             # Deduplicated in a fixed order, so ties in the vendor ranking do not
             # change between runs with Python's hash seed.
