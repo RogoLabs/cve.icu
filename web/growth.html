@@ -14,14 +14,15 @@
 <meta property="og:title" content="CVE.ICU">
 <meta property="og:description" content="Counts and statistics for every CVE published from 1999 to 2026.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cve.icu">
+<meta property="og:url" content="https://cve.icu/growth.html">
+<link rel="canonical" href="https://cve.icu/growth.html">
 <meta property="og:image" content="https://cve.icu/static/images/logo.png">
 
 <link rel="icon" type="image/png" href="static/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=6ef77805">
+<link rel="stylesheet" href="static/css/style.css?v=bc802b2d">
 
 <!-- Page-specific head content (styles, preloads) -->
 
@@ -78,20 +79,21 @@
 </div>
 <p class="lede">The same counts as <a href="years.html" style="color:var(--accent)">Years</a>,
 expressed as change. 2026 is partial, so it is shown against both the same point
-last year and last year's completed total &mdash; those answer different questions.</p>
+last year (through the last full day) and last year's completed total. Those answer different questions.</p>
 
 <div class="grid" id="tiles"></div>
 
 <h2>Change per year</h2>
 <div class="panel">
-  <div class="panel-h">Percent change against the prior year
-    <span class="side">bars above the line are increases</span></div>
+  <div class="panel-h">Size of the change against the prior year
+    <span class="side">blue: increase &middot; gold: decrease</span></div>
   <div class="panel-b"><div id="chart-growth"></div></div>
 </div>
 
 <h2>Absolute counts</h2>
 <div class="panel">
-  <div class="panel-h">CVEs added compared with the year before</div>
+  <div class="panel-h">CVEs added or lost compared with the year before
+    <span class="side">blue: more &middot; gold: fewer</span></div>
   <div class="panel-b"><div id="chart-abs"></div></div>
 </div>
 
@@ -145,7 +147,7 @@ last year and last year's completed total &mdash; those answer different questio
   </div>
 </footer>
 
-<script src="static/js/app.js?v=6ef77805"></script>
+<script src="static/js/app.js?v=bc802b2d"></script>
 
 <script>
 CVE.page(async (S) => {
@@ -156,15 +158,20 @@ CVE.page(async (S) => {
   const cur = data.find(d => d.is_ytd) || data[data.length - 1] || {};
   const prevFull = (data.find(d => d.year === YR - 1) || {}).cves;
 
+  const thru = cur.ytd_through ? ` through ${fmt.day(cur.ytd_through)}` : '';
   el('#tiles').innerHTML = [
     { lead: 1, lbl: `${YR} so far`, v: fmt.n(cur.cves),
-      sub: `projected full year <b>${fmt.compact(cur.projected_full_year)}</b>` },
+      sub: cur.projected_full_year
+        ? `projected full year <b>${fmt.compact(cur.projected_full_year)}</b>`
+        : 'projection available after the first full day' },
     { lbl: `vs same point in ${YR - 1}`, v: fmt.pct(cur.ytd_vs_prev_ytd),
-      sub: `against <b>${fmt.n(cur.prev_year_ytd_actual)}</b> by this date` },
+      sub: cur.prev_year_ytd_actual != null
+        ? `<b>${fmt.n(cur.ytd_cves_through)}</b> against <b>${fmt.n(cur.prev_year_ytd_actual)}</b>${thru}`
+        : 'compared through the last full day' },
     { lbl: `vs all of ${YR - 1}`, v: fmt.pct(cur.ytd_vs_prev_full),
       sub: `against <b>${fmt.n(prevFull)}</b> for the full year` },
     { lbl: 'Average annual change', v: fmt.pct(g.avg_annual_growth),
-      sub: 'across all years on record' }
+      sub: 'mean of completed years on record' }
   ].map(t => `<div class="c ${t.lead ? 'lead' : ''}">
       <div class="lbl">${t.lbl}</div><div class="v">${t.v}</div>
       <div class="sub">${t.sub}</div></div>`).join('');
@@ -172,12 +179,14 @@ CVE.page(async (S) => {
   const withPrev = data.filter(d => d.year > 1999);
   chart.bars('#chart-growth', withPrev.map(d => ({
     label: String(d.year), value: Math.abs(d.growth_rate || 0),
-    current: d.year === YR, alt: (d.growth_rate || 0) < 0
+    current: d.year === YR, alt: (d.growth_rate || 0) < 0,
+    tip: `${d.year}: ${fmt.pct(d.growth_rate)}${d.is_ytd ? ' (same span)' : ''}`
   })), { tall: true, ticks: ['2000', String(YR)] , name: 'cve-icu-yearly-change' });
 
   chart.bars('#chart-abs', withPrev.map(d => ({
     label: String(d.year), value: Math.abs(d.growth_absolute || 0),
-    current: d.year === YR, alt: (d.growth_absolute || 0) < 0
+    current: d.year === YR, alt: (d.growth_absolute || 0) < 0,
+    tip: `${d.year}: ${(d.growth_absolute || 0) > 0 ? '+' : ''}${fmt.n(d.growth_absolute)} CVEs`
   })), { ticks: ['2000', String(YR)] , name: 'cve-icu-yearly-change-absolute' });
 
   table('#growth-table', data.slice().reverse().map(d => ({

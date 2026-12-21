@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 194,
-      "avg_per_day": 8.64,
+      "avg_per_day": 4.59,
+      "avg_per_active_day": 8.64,
       "highest_day": {
         "date": "2001-01-09",
         "count": 111
@@ -447,7 +448,7 @@
     },
     "epss_summary": {
       "epss_gt_0_1": 191,
-      "epss_gt_0_5": 27,
+      "epss_gt_0_5": 28,
       "epss_gt_0_9": 4
     }
   },
@@ -543,83 +544,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-119",
-        "count": 9
+        "count": 9,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-59",
-        "count": 7
+        "count": 7,
+        "name": "Link Following"
       },
       {
         "cwe": "CWE-120",
-        "count": 5
+        "count": 5,
+        "name": "Classic Buffer Overflow"
       },
       {
         "cwe": "CWE-22",
-        "count": 5
+        "count": 5,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-20",
-        "count": 5
+        "count": 5,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-203",
-        "count": 4
+        "count": 4,
+        "name": "Observable Discrepancy"
       },
       {
         "cwe": "CWE-310",
-        "count": 4
+        "count": 4,
+        "name": "Cryptographic Issues"
       },
       {
         "cwe": "CWE-88",
-        "count": 4
+        "count": 4,
+        "name": "Argument Injection"
       },
       {
         "cwe": "CWE-193",
-        "count": 3
+        "count": 3,
+        "name": "Off-by-one Error"
       },
       {
         "cwe": "CWE-307",
-        "count": 3
+        "count": 3,
+        "name": "Excessive Authentication Attempts"
       },
       {
         "cwe": "CWE-131",
-        "count": 3
+        "count": 3,
+        "name": "Incorrect Calculation of Buffer Size"
       },
       {
         "cwe": "CWE-178",
-        "count": 3
+        "count": 3,
+        "name": null
       },
       {
         "cwe": "CWE-434",
-        "count": 3
+        "count": 3,
+        "name": "Unrestricted Upload of File with Dangerous Type"
       },
       {
         "cwe": "CWE-264",
-        "count": 3
+        "count": 3,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-312",
-        "count": 3
+        "count": 3,
+        "name": "Cleartext Storage of Sensitive Information"
       },
       {
         "cwe": "CWE-401",
-        "count": 2
+        "count": 2,
+        "name": "Memory Leak"
       },
       {
         "cwe": "CWE-281",
-        "count": 2
+        "count": 2,
+        "name": null
       },
       {
         "cwe": "CWE-94",
-        "count": 2
+        "count": 2,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-287",
-        "count": 2
+        "count": 2,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-667",
-        "count": 2
+        "count": 2,
+        "name": "Improper Locking"
       }
     ]
   },
@@ -683,7 +704,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:55.073284",
+    "processed_at": "2026-12-20T16:23:36.667238",
     "data_source": "data/cache/nvd.json"
   }
 }

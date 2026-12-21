@@ -51,7 +51,7 @@ CVE.page(async () => {
       <div class="v">${t.v}</div><div class="sub">${t.sub}</div></div>`).join('');
 
   chart.rank('#top', list.slice().sort((a, b) => b.count - a.count).slice(0, 12)
-    .map(c => ({ label: c.name, sub: `since ${c.first_cve_year || '?'}`, value: c.count })),
+    .map(c => ({ label: CVE.cnaName(c), sub: `since ${c.first_cve_year || '?'}`, value: c.count })),
     { compact: true, name: 'cve-icu-largest-publishers' });
 });
 </script>

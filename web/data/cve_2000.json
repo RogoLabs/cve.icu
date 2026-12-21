@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 197,
-      "avg_per_day": 5.17,
+      "avg_per_day": 2.78,
+      "avg_per_active_day": 5.17,
       "highest_day": {
         "date": "2000-10-20",
         "count": 130
@@ -447,8 +448,8 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 148,
-      "epss_gt_0_5": 20,
+      "epss_gt_0_1": 146,
+      "epss_gt_0_5": 21,
       "epss_gt_0_9": 2
     }
   },
@@ -544,75 +545,93 @@
     "top_cwes": [
       {
         "cwe": "CWE-120",
-        "count": 4
+        "count": 4,
+        "name": "Classic Buffer Overflow"
       },
       {
         "cwe": "CWE-200",
-        "count": 4
+        "count": 4,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-20",
-        "count": 3
+        "count": 3,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-59",
-        "count": 3
+        "count": 3,
+        "name": "Link Following"
       },
       {
         "cwe": "CWE-178",
-        "count": 3
+        "count": 3,
+        "name": null
       },
       {
         "cwe": "CWE-264",
-        "count": 2
+        "count": 2,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-119",
-        "count": 1
+        "count": 1,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-79",
-        "count": 1
+        "count": 1,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-94",
-        "count": 1
+        "count": 1,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-254",
-        "count": 1
+        "count": 1,
+        "name": null
       },
       {
         "cwe": "CWE-16",
-        "count": 1
+        "count": 1,
+        "name": "Configuration"
       },
       {
         "cwe": "CWE-346",
-        "count": 1
+        "count": 1,
+        "name": null
       },
       {
         "cwe": "CWE-667",
-        "count": 1
+        "count": 1,
+        "name": "Improper Locking"
       },
       {
         "cwe": "CWE-399",
-        "count": 1
+        "count": 1,
+        "name": "Resource Management Errors"
       },
       {
         "cwe": "CWE-459",
-        "count": 1
+        "count": 1,
+        "name": "Incomplete Cleanup"
       },
       {
         "cwe": "CWE-310",
-        "count": 1
+        "count": 1,
+        "name": "Cryptographic Issues"
       },
       {
         "cwe": "CWE-362",
-        "count": 1
+        "count": 1,
+        "name": "Race Condition"
       },
       {
         "cwe": "CWE-522",
-        "count": 1
+        "count": 1,
+        "name": "Insufficiently Protected Credentials"
       }
     ]
   },
@@ -668,7 +687,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:55.039086",
+    "processed_at": "2026-12-20T16:23:36.654818",
     "data_source": "data/cache/nvd.json"
   }
 }

@@ -6,6 +6,7 @@ Fixed build system that works with existing code structure
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 import os
@@ -107,7 +108,7 @@ class CVESiteBuilder:
 
     def __init__(self, quiet: bool = False) -> None:
         self.quiet: bool = quiet or os.getenv("CVE_BUILD_QUIET", "").lower() in ("1", "true", "yes")
-        self.current_year: int = datetime.now().year
+        self.current_year: int = datetime.now(UTC).year
         self.available_years: list[int] = list(range(1999, self.current_year + 1))
 
         # Regression guard configuration. See verify_no_regression() for how
@@ -118,6 +119,9 @@ class CVESiteBuilder:
         # year-data pass and emitted into cve_all.json so validation can subtract
         # a real number instead of guessing. See docs/COUNTING.md.
         self.excluded_pre_1999: int | None = None
+        # The CVEYearsAnalyzer from the year pass, reused by later analyses so the
+        # NVD feed is parsed once. None until generate_year_data_json() runs.
+        self.year_analyzer: Any = None
         self.regression_allowance: int = 10
         # Measured from the producer's last run (source_age_hours), not from
         # our download. The producer moved to an hourly cron on 2026-09-22, but
@@ -125,6 +129,13 @@ class CVESiteBuilder:
         # 5-7h. A day is comfortably clear of that spread while still catching
         # a feed that has genuinely stopped.
         self.max_source_age_hours: float = 24.0
+        # cvelistV5 is updated every few minutes, so a checkout two days old
+        # means the fetch has been failing, not that nothing was published.
+        self.max_v5_age_hours: float = 48.0
+        # Measured from the dates inside the feeds, not file times. CISA
+        # releases KEV several times a week (allowing for holidays); EPSS daily.
+        self.max_kev_age_days: float = 14.0
+        self.max_epss_age_days: float = 3.0
         self.accept_baseline: bool = False
         # These guards exist to stop bad data being *published*. A local build
         # publishes nothing, so blocking a developer working from a deliberately
@@ -456,8 +467,9 @@ class CVESiteBuilder:
                         self.print_verbose(f"    ⚠️  Skipped {year} - no data available")
 
                 except (KeyError, json.JSONDecodeError, OSError) as e:
-                    self.print_always(f"  ❌ Failed to process {year}: {e}")
-                    continue
+                    # A missing year is not a gap to paper over: it would publish
+                    # totals short by that year. Fail with the cause instead.
+                    raise RuntimeError(f"Failed to process {year}: {e}") from e
 
             # The buckets are populated by now, so this is a cheap lookup rather
             # than a second pass over the feed.
@@ -466,48 +478,18 @@ class CVESiteBuilder:
                 f"  📅 {self.excluded_pre_1999:,} non-rejected CVEs published pre-1999 (excluded from year files)"
             )
 
+            # Hand the already-parsed records to the other analyses, so the
+            # 1.8 GB feed is decoded once per build rather than once per module.
+            self.year_analyzer = analyzer
+
             self.print_always(f"✅ Generated {len(all_year_data)} year data files")
             return all_year_data
 
         except ImportError as e:
-            logger.error(f"❌ Failed to import CVE years analyzer: {e}")
-            logger.info("📝 Creating minimal data as fallback...")
-            return self.create_minimal_year_data()
-        except (json.JSONDecodeError, OSError, KeyError) as e:
-            logger.error(f"❌ Error generating year data: {e}")
-            self.print_verbose("📝 Creating minimal data as fallback...")
-            return self.create_minimal_year_data()
-
-    def create_minimal_year_data(self) -> list[dict[str, Any]]:
-        """Create minimal year data for basic functionality"""
-        self.print_verbose("📝 Creating minimal year data for basic functionality...")
-        all_year_data: list[dict[str, Any]] = []
-
-        for year in self.available_years:
-            year_data = {
-                "year": year,
-                "total_cves": max(100, (year - 1999) * 500),
-                "date_data": {
-                    "monthly_distribution": {str(i): max(10, (year - 1999) * 5) for i in range(1, 13)},
-                    "daily_analysis": {
-                        "total_days": 365,
-                        "days_with_cves": min(365, max(50, (year - 1999) * 10)),
-                        "avg_cves_per_day": max(1, (year - 1999) * 1.5),
-                        "max_cves_in_day": max(5, (year - 1999) * 3),
-                        "daily_counts": {},
-                    },
-                },
-            }
-
-            # Save individual year file
-            year_file = self.data_dir / f"cve_{year}.json"
-            with open(year_file, "w") as f:
-                json.dump(year_data, f, indent=2)
-
-            all_year_data.append(year_data)
-
-        logger.info(f"✅ Generated {len(all_year_data)} minimal year data files")
-        return all_year_data
+            # Never substitute placeholder numbers: an earlier fallback here wrote
+            # invented year totals, which the regression guard only caught when
+            # the live site happened to be reachable.
+            raise RuntimeError(f"Failed to import CVE years analyzer: {e}") from e
 
     def generate_combined_analysis_json(self, all_year_data: list[dict[str, Any]]) -> dict[str, str]:
         """Generate combined analysis JSON files"""
@@ -574,7 +556,9 @@ class CVESiteBuilder:
 
             if not self.quiet:
                 logger.info("  🔍 Generating comprehensive CPE analysis...")
-            cpe_analyzer = CPEAnalyzer(self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet)
+            cpe_analyzer = CPEAnalyzer(
+                self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet, source=self.year_analyzer
+            )
             cpe_analysis = cpe_analyzer.generate_cpe_analysis(all_year_data)
 
             if cpe_analysis:
@@ -598,8 +582,10 @@ class CVESiteBuilder:
 
             if not self.quiet:
                 logger.info("  📅 Generating current year CPE analysis...")
-            cpe_analyzer = CPEAnalyzer(self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet)
-            current_year_data = next((data for data in all_year_data if data["year"] == datetime.now().year), {})
+            cpe_analyzer = CPEAnalyzer(
+                self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet, source=self.year_analyzer
+            )
+            current_year_data = next((data for data in all_year_data if data["year"] == datetime.now(UTC).year), {})
             current_cpe_analysis = cpe_analyzer.generate_current_year_cpe_analysis(current_year_data)
 
             if current_cpe_analysis:
@@ -670,7 +656,9 @@ class CVESiteBuilder:
 
             if not self.quiet:
                 logger.info("  🔍 Generating comprehensive CWE analysis...")
-            cwe_analyzer = CWEAnalyzer(self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet)
+            cwe_analyzer = CWEAnalyzer(
+                self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet, source=self.year_analyzer
+            )
             cwe_analysis = cwe_analyzer.generate_cwe_analysis(all_year_data)
 
             if cwe_analysis:
@@ -719,7 +707,9 @@ class CVESiteBuilder:
 
             if not self.quiet:
                 logger.info("  📅 Generating comprehensive calendar analysis...")
-            calendar_analyzer = CalendarAnalyzer(self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet)
+            calendar_analyzer = CalendarAnalyzer(
+                self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet, source=self.year_analyzer
+            )
             calendar_analysis = calendar_analyzer.generate_calendar_analysis()
 
             if calendar_analysis:
@@ -780,7 +770,7 @@ class CVESiteBuilder:
             from scoring_analysis import ScoringAnalyzer
 
             logger.info("  🎯 Generating scoring analysis (EPSS, KEV, Risk Matrix)...")
-            scoring_analyzer = ScoringAnalyzer(self.base_dir, self.cache_dir, self.data_dir)
+            scoring_analyzer = ScoringAnalyzer(self.base_dir, self.cache_dir, self.data_dir, source=self.year_analyzer)
             scoring_results = scoring_analyzer.generate_all_scoring_analysis()
 
             if scoring_results:
@@ -818,14 +808,14 @@ class CVESiteBuilder:
         """Read a JSON file from the output data directory with graceful fallback."""
         file_path = self.data_dir / file_name
         if not file_path.exists():
-            logger.warning(f"  ⚠️  Missing {file_name}, using defaults for homepage summary")
+            logger.warning(f"  ⚠️  Missing {file_name}, using defaults")
             return default
 
         try:
             with open(file_path, encoding="utf-8") as f:
                 return json.load(f)
         except (json.JSONDecodeError, OSError) as e:
-            logger.warning(f"  ⚠️  Could not read {file_name} ({e}), using defaults for homepage summary")
+            logger.warning(f"  ⚠️  Could not read {file_name} ({e}), using defaults")
             return default
 
     def generate_source_reconciliation_json(self, all_year_data: list[dict[str, Any]]) -> None:
@@ -866,6 +856,7 @@ class CVESiteBuilder:
                     "label": "CVE Program cvelistV5",
                     "used_for": "publisher attribution",
                     "file": "cna_analysis.json",
+                    "head_commit_time": self.v5_head_commit_time(),
                 },
             },
             "thresholds": {
@@ -928,6 +919,7 @@ class CVESiteBuilder:
         cna_analysis_raw = self._read_json_file("cna_analysis.json", {})
         cpe_analysis_raw = self._read_json_file("cpe_analysis.json", {})
         calendar_current_year_raw = self._read_json_file("calendar_analysis_current_year.json", {})
+        cna_current_year_raw = self._read_json_file("cna_analysis_current_year.json", {})
 
         homepage_summary = {
             "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
@@ -969,6 +961,19 @@ class CVESiteBuilder:
                 "total_cnas": cna_analysis_raw.get("total_cnas", 0),
                 "active_cnas": cna_analysis_raw.get("active_cnas", 0),
             },
+            # Ranked by this year's count. Ranking the all-time top 25 by this
+            # year's count instead would hide a publisher that is new or growing
+            # fast but not (yet) an all-time leader.
+            "cna_analysis_current_year": {
+                "year": cna_current_year_raw.get("year", self.current_year),
+                "total_cnas": cna_current_year_raw.get("total_cnas", 0),
+                "cna_list": [
+                    {"name": c.get("name"), "display_name": c.get("display_name"), "count": c.get("count", 0)}
+                    for c in sorted(
+                        cna_current_year_raw.get("cna_list", []), key=lambda c: c.get("count", 0), reverse=True
+                    )[:25]
+                ],
+            },
             "cpe_analysis": {
                 "top_cpes": cpe_analysis_raw.get("top_cpes", [])[:25],
                 # Aggregated by product and by vendor. top_cpes is a list of CPE
@@ -991,33 +996,32 @@ class CVESiteBuilder:
         logger.info("  ✅ Generated homepage_summary.json")
 
     def generate_cna_analysis_fallback(self, all_year_data: list[dict[str, Any]]) -> None:
-        """Fallback CNA generation using cached NVD data when CVE V5 data is unavailable."""
-        logger.warning("  ⚠️  Falling back to NVD-based CNA analysis")
+        """Fill in whichever CNA file CVE V5 could not produce, using the NVD feed.
+
+        Only the missing file is written. The V5 all-time analysis is the better
+        source, and an earlier version replaced it whenever the current-year file
+        alone was missing, which is exactly what happens in the first hours of
+        a new year.
+        """
+        comprehensive_file = self.data_dir / "cna_analysis.json"
+        current_file = self.data_dir / "cna_analysis_current_year.json"
         try:
             from cna_analysis import CNAAnalyzer
 
             cna_analyzer = CNAAnalyzer(self.base_dir, self.cache_dir, self.data_dir, quiet=self.quiet)
-            comprehensive = cna_analyzer.generate_comprehensive_cna_analysis(all_year_data)
-            cna_list = comprehensive.get("cna_list", [])
-            fallback_total = sum(cna.get("count", 0) for cna in cna_list)
-            comprehensive["repository_stats"] = {
-                "total_cves": fallback_total,
-                "source": "nvd_fallback",
-            }
 
-            # Persist normalized fallback metadata for downstream validation.
-            with open(self.data_dir / "cna_analysis.json", "w", encoding="utf-8") as f:
-                json.dump(comprehensive, f, indent=2)
+            if not comprehensive_file.exists():
+                logger.warning("  ⚠️  Falling back to NVD-based all-time CNA analysis")
+                comprehensive = cna_analyzer.generate_comprehensive_cna_analysis(all_year_data)
+                fallback_total = sum(cna.get("count", 0) for cna in comprehensive.get("cna_list", []))
+                comprehensive["repository_stats"] = {"total_cves": fallback_total, "source": "nvd_fallback"}
+                with open(comprehensive_file, "w", encoding="utf-8") as f:
+                    json.dump(comprehensive, f, indent=2)
 
-            current_year_data = next((data for data in all_year_data if data.get("year") == self.current_year), {})
-            current_year = cna_analyzer.generate_current_year_cna_analysis(current_year_data)
-
-            logger.info(
-                "  ✅ Fallback CNA analysis generated: "
-                f"{comprehensive.get('total_cnas', 0)} total CNAs, "
-                f"{current_year.get('total_cnas', 0)} current-year CNAs, "
-                f"{fallback_total:,} total CVEs"
-            )
+            if not current_file.exists():
+                logger.warning("  ⚠️  Falling back to NVD-based current-year CNA analysis")
+                current_year_data = next((d for d in all_year_data if d.get("year") == self.current_year), {})
+                cna_analyzer.generate_current_year_cna_analysis(current_year_data)
         except (ImportError, json.JSONDecodeError, OSError, KeyError, TypeError) as e:
             logger.error(f"  ❌ Fallback CNA analysis failed: {e}")
 
@@ -1072,16 +1076,13 @@ class CVESiteBuilder:
         peak_year = peak_year_data.get("year", self.current_year)
         peak_count = peak_year_data.get("total_cves", 0)
 
-        # Calculate YOY growth (current vs previous year)
         current_year_data = next((d for d in all_year_data if d.get("year") == self.current_year), None)
-        prev_year_data = next((d for d in all_year_data if d.get("year") == self.current_year - 1), None)
 
-        yoy_growth = 0
-        if current_year_data and prev_year_data:
-            current_count = current_year_data.get("total_cves", 0)
-            prev_count = prev_year_data.get("total_cves", 0)
-            if prev_count > 0:
-                yoy_growth = ((current_count - prev_count) / prev_count) * 100
+        # Year-over-year growth comes from growth_analysis.json, which compares
+        # the same span of both years. Computing it here as well once published
+        # two different "YoY" figures for the same year (51% vs 105%).
+        ytd = self._read_json_file("growth_analysis.json", {}).get("current_year_ytd") or {}
+        yoy_growth = ytd.get("ytd_vs_prev_ytd")
 
         # Create yearly trend data using list comprehension
         yearly_data = [
@@ -1098,7 +1099,9 @@ class CVESiteBuilder:
             "current_year_cves": current_year_data.get("total_cves", 0) if current_year_data else 0,
             "peak_year": peak_year,
             "peak_count": peak_count,
-            "yoy_growth_rate": round(yoy_growth, 1),
+            # Same-span comparison; null on 1 January, when no full day exists yet.
+            "yoy_growth_rate": yoy_growth,
+            "yoy_through": ytd.get("ytd_through"),
             # Records this file deliberately omits, so downstream consumers can
             # reconcile against V5-sourced totals without a magic number.
             "excluded_pre_1999": self.excluded_pre_1999,
@@ -1148,6 +1151,9 @@ class CVESiteBuilder:
                     "daily_analysis": {
                         "total_days": year_data.get("date_data", {}).get("daily_analysis", {}).get("total_days", 0),
                         "avg_per_day": year_data.get("date_data", {}).get("daily_analysis", {}).get("avg_per_day", 0),
+                        "avg_per_active_day": year_data.get("date_data", {})
+                        .get("daily_analysis", {})
+                        .get("avg_per_active_day", 0),
                         "highest_day": year_data.get("date_data", {}).get("daily_analysis", {}).get("highest_day", {}),
                         "lowest_day": year_data.get("date_data", {}).get("daily_analysis", {}).get("lowest_day", {}),
                         # Note: daily_counts omitted to save ~300KB
@@ -1265,7 +1271,7 @@ class CVESiteBuilder:
         # a browser keeps serving the previous CSS/JS against the new markup.
         asset_version = self._static_asset_version()
 
-        # Generate each page
+        failures: list[str] = []
         for page in pages:
             try:
                 template = self.jinja_env.get_template(page["template"])
@@ -1275,19 +1281,24 @@ class CVESiteBuilder:
                     "current_year": self.current_year,
                     "available_years": self.available_years,
                     "asset_version": asset_version,
+                    "canonical_url": "https://cve.icu/" + ("" if page["output"] == "index.html" else page["output"]),
                 }
 
                 html_content = template.render(**context)
 
-                with open(self.web_dir / page["output"], "w") as f:
+                with open(self.web_dir / page["output"], "w", encoding="utf-8") as f:
                     f.write(html_content)
 
                 self.print_verbose(f"  📄 Generated {page['output']}")
 
             except (jinja2.TemplateError, OSError) as e:
                 self.print_always(f"  ❌ Error generating {page['output']}: {e}")
+                failures.append(f"{page['output']}: {e}")
 
-        self.print_always("✅ HTML pages generated successfully")
+        if failures:
+            # A broken template used to be logged and then reported as success.
+            raise RuntimeError("Template rendering failed: " + "; ".join(failures))
+        self.print_always(f"✅ Generated {len(pages)} HTML pages")
 
     def build_site(
         self,
@@ -1351,10 +1362,12 @@ class CVESiteBuilder:
             # independent of the producer-side manifest checks: they catch our
             # own analysis regressions, which the producer cannot see.
             self.verify_data_freshness()
+            self.verify_threat_feed_freshness()
             self.verify_no_regression(all_year_data)
 
             # Step 4: Generate combined analysis JSON files
             combined_analysis = self.generate_combined_analysis_json(all_year_data)
+            self.verify_v5_freshness()
 
             # Step 5: Generate current year analysis files
             current_year_analysis = self.generate_current_year_analysis_json(all_year_data)
@@ -1535,7 +1548,7 @@ class CVESiteBuilder:
                 "Counts regressed against the published site.",
                 "  " + "\n  ".join(problems),
                 "This usually means a bad upstream snapshot, an analysis regression, "
-                "or a stale local cache. Refresh with 'python build.py refresh --force', "
+                "or a stale local cache. Refresh with 'python build.py --refresh-data --force-refresh'. "
                 "or re-run with --accept-baseline if the decrease is confirmed as real.",
             )
             return
@@ -1569,10 +1582,77 @@ class CVESiteBuilder:
                 f"Source snapshot is {age_hours:.1f}h old, over the {self.max_source_age_hours}h limit.",
                 f"  produced {info.get('source_last_run')}, downloaded {info.get('data_as_of')}",
                 "Stale data must not be published under a fresh timestamp. "
-                "Refresh with 'python build.py refresh --force'.",
+                "Refresh with 'python build.py --refresh-data --force-refresh'.",
             )
             return
         logger.info(f"    ✅ Source snapshot is {age_hours:.1f}h old")
+
+    def threat_feed_dates(self) -> dict[str, str | None]:
+        """Release dates recorded inside the KEV catalog and the EPSS score file."""
+        dates: dict[str, str | None] = {"kev": None, "epss": None}
+        try:
+            with open(self.cache_dir / "known_exploited_vulnerabilities.json", encoding="utf-8") as f:
+                dates["kev"] = json.load(f).get("dateReleased")
+        except (OSError, json.JSONDecodeError, AttributeError):
+            pass
+        try:
+            with gzip.open(self.cache_dir / "epss_scores-current.csv.gz", "rt", encoding="utf-8") as f:
+                header = f.readline()
+            # e.g. "#model_version:v2025.03.14,score_date:2026-01-08T12:55:00Z"
+            for part in header.lstrip("#").strip().split(","):
+                key, _, value = part.partition(":")
+                if key == "score_date":
+                    dates["epss"] = value
+        except (OSError, EOFError, UnicodeDecodeError):
+            pass
+        return dates
+
+    def verify_threat_feed_freshness(self) -> None:
+        """Refuse KEV and EPSS figures from stale feeds.
+
+        Judged by the release dates inside the files. File times are no guide:
+        the downloader skips a file whose mtime is recent, and a git checkout
+        or copy makes any file look recent.
+        """
+        limits = {"kev": self.max_kev_age_days, "epss": self.max_epss_age_days}
+        names = {"kev": "CISA KEV catalog", "epss": "EPSS scores"}
+        for feed, value in self.threat_feed_dates().items():
+            stamp = self._parse_cache_timestamp(value.replace("Z", "+00:00"), feed) if value else None
+            if stamp is None:
+                logger.warning(f"  ⚠️  Could not determine the {names[feed]} release date")
+                continue
+            age_days = (datetime.now(UTC) - stamp).total_seconds() / 86400
+            if age_days > limits[feed]:
+                self.enforce_data_guard(
+                    f"{names[feed]} is {age_days:.0f} days old, over the {limits[feed]:.0f}-day limit.",
+                    f"  released {value}",
+                    "Refresh with 'python build.py --refresh-data --force-refresh'.",
+                )
+            else:
+                logger.info(f"    ✅ {names[feed]} released {age_days:.1f} days ago")
+
+    def v5_head_commit_time(self) -> str | None:
+        """Commit time of the cvelistV5 checkout behind cna_analysis.json, if recorded."""
+        stats = self._read_json_file("cna_analysis.json", {}).get("repository_stats") or {}
+        value = stats.get("head_commit_time")
+        return value if isinstance(value, str) else None
+
+    def verify_v5_freshness(self) -> None:
+        """Refuse publisher attribution built from a stale cvelistV5 checkout."""
+        stamp_text = self.v5_head_commit_time()
+        stamp = self._parse_cache_timestamp(stamp_text, "head_commit_time") if stamp_text else None
+        if stamp is None:
+            logger.warning("  ⚠️  Could not determine cvelistV5 checkout age")
+            return
+        age_hours = (datetime.now(UTC) - stamp).total_seconds() / 3600
+        if age_hours > self.max_v5_age_hours:
+            self.enforce_data_guard(
+                f"cvelistV5 checkout is {age_hours:.1f}h old, over the {self.max_v5_age_hours}h limit.",
+                f"  HEAD committed {stamp_text}",
+                "Publisher counts would lag the rest of the site. Delete data/cache/cvelistV5 to force a fresh clone.",
+            )
+            return
+        logger.info(f"    ✅ cvelistV5 checkout is {age_hours:.1f}h old")
 
     @cache  # noqa: B019 - per-build instance, process is short-lived
     def source_provenance(self) -> dict[str, Any]:

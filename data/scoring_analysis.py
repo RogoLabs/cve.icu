@@ -19,6 +19,13 @@ try:
 except ImportError:  # pragma: no cover - depends on how the module is imported
     from logging_config import get_logger  # type: ignore[no-redef]
 
+try:
+    from cve_years import best_cvss_score
+    from record_source import RecordSource, default_record_source
+except ImportError:  # pragma: no cover - depends on how the module is imported
+    from data.cve_years import best_cvss_score
+    from data.record_source import RecordSource, default_record_source
+
 logger = get_logger(__name__)
 
 
@@ -31,10 +38,11 @@ class ScoringAnalyzer:
     output_dir: Path | None = None
     epss_file: Path = field(init=False)
     kev_file: Path = field(init=False)
-    nvd_file: Path = field(init=False)
     # CVE ID -> publication year. Populated on first use, or as a side effect of
     # the risk matrix pass, so nvd.json is read once per build.
     _pub_years: dict[str, int] = field(init=False, default_factory=dict)
+    # Shared record source (see record_source.py); built lazily when absent.
+    source: RecordSource | None = None
 
     def __post_init__(self) -> None:
         """Set up paths with defaults if not provided."""
@@ -56,48 +64,19 @@ class ScoringAnalyzer:
         # Source files
         self.epss_file = self.cache_dir / "epss_scores-current.json"
         self.kev_file = self.cache_dir / "known_exploited_vulnerabilities.json"
-        self.nvd_file = self.cache_dir / "nvd.json"
 
-    @staticmethod
-    def _published_year(cve_info: dict[str, Any]) -> int | None:
-        """Publication year for one NVD record, or None if the site does not count it.
-
-        Mirrors the filter in cve_years.py so EPSS coverage lands on exactly the
-        same population as the yearly totals: a CVE- identifier, not rejected, a
-        parseable published date, and 1999 or later. Anything else returns None
-        rather than being attributed to a year it does not belong in.
-        """
-        cve_id = cve_info.get("id", "")
-        if not cve_id.startswith("CVE-"):
-            return None
-        if "Rejected" in (cve_info.get("vulnStatus") or ""):
-            return None
-
-        published = cve_info.get("published")
-        if isinstance(published, str) and len(published) >= 4:
-            try:
-                year = int(published[:4])
-            except ValueError:
-                return None
-            return year if year >= 1999 else None
-        return None
+    def _source(self) -> RecordSource:
+        if self.source is None:
+            self.source = default_record_source(quiet=True)
+        return self.source
 
     def published_year_map(self) -> dict[str, int]:
-        """CVE ID -> publication year, read from NVD once and cached."""
-        if self._pub_years:
-            return self._pub_years
-        if not self.nvd_file.exists():
-            logger.warning("  ⚠️  NVD file not found; EPSS coverage falls back to CVE ID year")
-            return {}
-        logger.info("  📂 Indexing CVE publication dates...")
-        with open(self.nvd_file) as f:
-            for record in json.load(f):
-                cve_info = record.get("cve", {})
-                cve_id = cve_info.get("id", "")
-                year = self._published_year(cve_info)
-                if cve_id and year:
-                    self._pub_years[cve_id] = year
-        logger.info(f"     Indexed {len(self._pub_years):,} publication dates")
+        """CVE ID -> publication year for every counted CVE, built once."""
+        if not self._pub_years:
+            for record, pub_date in self._source().counted_records():
+                if cve_id := record.get("cve", {}).get("id"):
+                    self._pub_years[cve_id] = pub_date.year
+            logger.info(f"     Indexed {len(self._pub_years):,} publication dates")
         return self._pub_years
 
     def load_epss_data(self) -> dict[str, dict[str, float]]:
@@ -110,42 +89,8 @@ class ScoringAnalyzer:
             return json.load(f)
 
     def load_nvd_publication_dates(self) -> dict[str, str]:
-        """Load CVE publication dates from NVD data.
-
-        Returns a dict mapping CVE ID -> publication year (e.g., "2024")
-        """
-        if not self.nvd_file.exists():
-            logger.warning(f"⚠️  NVD file not found: {self.nvd_file}")
-            return {}
-
-        logger.debug("  📂 Loading NVD publication dates...")
-        pub_dates: dict[str, str] = {}
-
-        try:
-            with open(self.nvd_file) as f:
-                nvd_data = json.load(f)
-
-            # NVD data is a list of items with 'cve' key
-            if isinstance(nvd_data, list):
-                for item in nvd_data:
-                    cve = item.get("cve", {})
-                    cve_id = cve.get("id", "")
-                    published = cve.get("published", "")
-                    if cve_id and published:
-                        # Extract year from ISO date like "2024-01-15T04:00:00.000"
-                        try:
-                            pub_year = published[:4]
-                            if pub_year.isdigit():
-                                pub_dates[cve_id] = pub_year
-                        except (IndexError, ValueError):
-                            pass
-
-            logger.debug(f"  ✅ Loaded publication dates for {len(pub_dates):,} CVEs")
-            return pub_dates
-
-        except (json.JSONDecodeError, OSError) as e:
-            logger.warning(f"⚠️  Error loading NVD data: {e}")
-            return {}
+        """CVE ID -> publication year as a string (e.g. "2024")."""
+        return {cve_id: str(year) for cve_id, year in self.published_year_map().items()}
 
     def load_kev_data(self) -> dict[str, Any]:
         """Load KEV data from CISA JSON"""
@@ -163,36 +108,10 @@ class ScoringAnalyzer:
             with open(cvss_file) as f:
                 return json.load(f)
 
-        # Fallback: count CVSS from NVD data directly
-        logger.warning(f"⚠️  CVSS analysis file not found: {cvss_file}")
-        logger.info("    📂 Counting CVSS from NVD data directly...")
-
-        if not self.nvd_file.exists():
-            return {"total_cves_with_cvss": 0}
-
-        try:
-            with open(self.nvd_file) as f:
-                nvd_data = json.load(f)
-
-            count = 0
-            # NVD data is a list of items with 'cve' key
-            if isinstance(nvd_data, list):
-                for item in nvd_data:
-                    cve = item.get("cve", {})
-                    metrics = cve.get("metrics", {})
-                    if metrics.get("cvssMetricV31") or metrics.get("cvssMetricV30") or metrics.get("cvssMetricV2"):
-                        count += 1
-            else:
-                # Old format: dict keyed by CVE ID
-                for cve_data in nvd_data.values():
-                    if cve_data.get("cvss_v3") or cve_data.get("cvss_v2"):
-                        count += 1
-
-            logger.info(f"    ✅ Found {count:,} CVEs with CVSS scores")
-            return {"total_cves_with_cvss": count}
-        except (FileNotFoundError, json.JSONDecodeError, KeyError, OSError) as e:
-            logger.error(f"    ❌ Error loading NVD data: {e}")
-            return {"total_cves_with_cvss": 0}
+        # Fallback: count CVEs with any CVSS score from the shared records.
+        logger.warning(f"⚠️  CVSS analysis file not found: {cvss_file}; counting from records")
+        count = sum(1 for record, _ in self._source().counted_records() if best_cvss_score(record) is not None)
+        return {"total_cves_with_cvss": count}
 
     def generate_epss_analysis(self) -> dict[str, Any] | None:
         """Generate EPSS-focused analysis JSON"""
@@ -443,7 +362,6 @@ class ScoringAnalyzer:
         logger.info("📊 Generating risk matrix...")
 
         epss_data = self.load_epss_data()
-        self.load_cvss_data()
         kev_data = self.load_kev_data()
 
         # Build KEV set for quick lookup using set comprehension with walrus
@@ -488,57 +406,23 @@ class ScoringAnalyzer:
                 key = f"{severity}_{epss_bucket}"
                 matrix[key] = {"severity": severity, "epss_bucket": epss_bucket, "count": 0, "kev_count": 0}
 
-        # We need to correlate EPSS with CVSS scores
-        # Load yearly files to get CVSS scores per CVE
-        # For now, use the severity distribution from cvss_analysis
-        # This is a simplified approach - in production we'd scan nvd.json
+        # One score per CVE, chosen the same way as everywhere else on the site
+        # (newest CVSS version, NVD's own entry preferred).
+        for record, pub_date in self._source().counted_records():
+            cve_id = record.get("cve", {}).get("id", "")
+            if cve_id:
+                self._pub_years[cve_id] = pub_date.year
+            if cve_id not in epss_data:
+                continue
 
-        # For the matrix, we'll estimate based on overall distributions
-        # and the EPSS data we have
+            cvss_score = best_cvss_score(record)
+            if cvss_score is None:
+                continue
 
-        # Actually, let's load the NVD data to get proper CVSS scores
-        if self.nvd_file.exists():
-            logger.info("  📂 Loading NVD data for CVSS correlation...")
-            with open(self.nvd_file) as f:
-                nvd_data = json.load(f)
-
-            for record in nvd_data:
-                cve_info = record.get("cve", {})
-                cve_id = cve_info.get("id", "")
-
-                # Populate the shared publication-year map while we are here.
-                year = self._published_year(cve_info)
-                if cve_id and year:
-                    self._pub_years[cve_id] = year
-
-                if cve_id not in epss_data:
-                    continue
-
-                epss_score = epss_data[cve_id].get("epss_score", 0)
-                epss_bucket = get_epss_bucket(epss_score)
-
-                # Get CVSS score - try v3.1, v3.0, v2.0, v4.0
-                cvss_score = None
-                metrics = cve_info.get("metrics", {})
-
-                for version in ["cvssMetricV31", "cvssMetricV30", "cvssMetricV40", "cvssMetricV2"]:
-                    if version in metrics and metrics[version]:
-                        metric = metrics[version][0]
-                        cvss_data_inner = metric.get("cvssData", {})
-                        if cvss_score := cvss_data_inner.get("baseScore"):
-                            break
-
-                if cvss_score is None:
-                    continue
-
-                severity = get_severity_from_score(cvss_score)
-                key = f"{severity}_{epss_bucket}"
-
-                matrix[key]["count"] += 1
-                if cve_id in kev_set:
-                    matrix[key]["kev_count"] += 1
-        else:
-            logger.warning("  ⚠️  NVD file not found, using estimated data")
+            key = f"{get_severity_from_score(cvss_score)}_{get_epss_bucket(epss_data[cve_id].get('epss_score', 0))}"
+            matrix[key]["count"] += 1
+            if cve_id in kev_set:
+                matrix[key]["kev_count"] += 1
 
         # Convert to list format for easier charting
         matrix_list = list(matrix.values())

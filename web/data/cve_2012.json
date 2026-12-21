@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 283,
-      "avg_per_day": 18.69,
+      "avg_per_day": 14.45,
+      "avg_per_active_day": 18.69,
       "highest_day": {
         "date": "2012-07-25",
         "count": 113
@@ -405,7 +406,7 @@
       },
       "score_distribution": {
         "5.0": 632,
-        "7.5": 496,
+        "7.5": 498,
         "4.3": 959,
         "2.1": 161,
         "6.8": 472,
@@ -422,12 +423,12 @@
         "4.6": 29,
         "5.8": 144,
         "6.4": 93,
-        "10.0": 426,
+        "10.0": 427,
         "8.5": 14,
         "3.6": 30,
         "6.9": 140,
         "5.1": 21,
-        "7.8": 109,
+        "7.8": 107,
         "4.4": 20,
         "6.1": 10,
         "5.5": 41,
@@ -458,7 +459,7 @@
         "2.8": 1,
         "5.7": 1,
         "8.8": 1,
-        "9.4": 2,
+        "9.4": 1,
         "0.0": 2,
         "1.5": 1,
         "5.3": 1,
@@ -475,9 +476,9 @@
       }
     },
     "v3.1": {
-      "total": 115,
+      "total": 116,
       "severity_distribution": {
-        "MEDIUM": 43,
+        "MEDIUM": 44,
         "HIGH": 51,
         "CRITICAL": 21
       },
@@ -494,7 +495,7 @@
         "7.5": 11,
         "6.0": 1,
         "9.1": 4,
-        "6.5": 8,
+        "6.5": 9,
         "8.1": 5,
         "6.1": 3,
         "8.4": 2,
@@ -512,7 +513,7 @@
     },
     "epss_summary": {
       "epss_gt_0_1": 482,
-      "epss_gt_0_5": 132,
+      "epss_gt_0_5": 130,
       "epss_gt_0_9": 32
     }
   },
@@ -608,83 +609,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-79",
-        "count": 731
+        "count": 731,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-119",
-        "count": 683
+        "count": 683,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-264",
-        "count": 573
+        "count": 573,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-20",
-        "count": 353
+        "count": 353,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-89",
-        "count": 238
+        "count": 238,
+        "name": "SQL Injection"
       },
       {
         "cwe": "CWE-399",
-        "count": 232
+        "count": 232,
+        "name": "Resource Management Errors"
       },
       {
         "cwe": "CWE-200",
-        "count": 222
+        "count": 222,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-352",
-        "count": 154
+        "count": 154,
+        "name": "Cross-Site Request Forgery (CSRF)"
       },
       {
         "cwe": "CWE-94",
-        "count": 143
+        "count": 143,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-189",
-        "count": 132
+        "count": 132,
+        "name": "Numeric Errors"
       },
       {
         "cwe": "CWE-22",
-        "count": 120
+        "count": 120,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-287",
-        "count": 100
+        "count": 100,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-310",
-        "count": 92
+        "count": 92,
+        "name": "Cryptographic Issues"
       },
       {
         "cwe": "CWE-416",
-        "count": 83
+        "count": 83,
+        "name": "Use After Free"
       },
       {
         "cwe": "CWE-362",
-        "count": 74
+        "count": 74,
+        "name": "Race Condition"
       },
       {
         "cwe": "CWE-255",
-        "count": 50
+        "count": 50,
+        "name": "Credentials Management Errors"
       },
       {
         "cwe": "CWE-787",
-        "count": 35
+        "count": 35,
+        "name": "Out-of-bounds Write"
       },
       {
         "cwe": "CWE-16",
-        "count": 19
+        "count": 19,
+        "name": "Configuration"
       },
       {
         "cwe": "CWE-190",
-        "count": 19
+        "count": 19,
+        "name": "Integer Overflow"
       },
       {
         "cwe": "CWE-59",
-        "count": 17
+        "count": 17,
+        "name": "Link Following"
       }
     ]
   },
@@ -692,22 +713,22 @@
     "vulnerability_status": [
       {
         "status": "Modified",
-        "count": 5256
+        "count": 5255
       },
       {
         "status": "Analyzed",
-        "count": 32
+        "count": 33
       }
     ],
     "cve_tags": [],
     "reference_tags": [
       {
         "tag": "Vendor Advisory",
-        "count": 9377
+        "count": 9379
       },
       {
         "tag": "Third Party Advisory",
-        "count": 7308
+        "count": 7316
       },
       {
         "tag": "Exploit",
@@ -719,7 +740,7 @@
       },
       {
         "tag": "Mailing List",
-        "count": 1765
+        "count": 1771
       },
       {
         "tag": "VDB Entry",
@@ -727,7 +748,7 @@
       },
       {
         "tag": "Broken Link",
-        "count": 1372
+        "count": 1374
       },
       {
         "tag": "US Government Resource",
@@ -735,11 +756,11 @@
       },
       {
         "tag": "Issue Tracking",
-        "count": 525
+        "count": 527
       },
       {
         "tag": "Not Applicable",
-        "count": 436
+        "count": 438
       },
       {
         "tag": "Release Notes",
@@ -776,7 +797,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:56.448420",
+    "processed_at": "2026-12-20T16:23:37.203826",
     "data_source": "data/cache/nvd.json"
   }
 }

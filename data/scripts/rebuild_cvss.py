@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 
@@ -53,7 +53,7 @@ def main() -> bool:
         cvss_analysis = cvss_analyzer.generate_cvss_analysis(all_year_data)
 
         # Generate current year CVSS analysis
-        current_year = datetime.now().year
+        current_year = datetime.now(UTC).year
         current_year_data = next((year for year in all_year_data if year["year"] == current_year), {})
 
         if current_year_data:

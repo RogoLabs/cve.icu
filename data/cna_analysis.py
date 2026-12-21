@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from collections import defaultdict
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -30,7 +30,7 @@ class CNAAnalyzer:
     cache_dir: Path
     data_dir: Path
     quiet: bool = False
-    current_year: int = field(default_factory=lambda: datetime.now().year)
+    current_year: int = field(default_factory=lambda: datetime.now(UTC).year)
     kev_cve_set: set[str] = field(default_factory=set, init=False)
     epss_data: dict[str, dict[str, float]] = field(default_factory=dict, init=False)
 

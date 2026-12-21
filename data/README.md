@@ -7,7 +7,7 @@ This directory contains all data processing modules, cache files, and utility sc
 ```
 data/
 ├── cache/                          # Downloaded CVE data cache
-│   ├── nvd.jsonl                   # NVD vulnerability data (~1.4GB)
+│   ├── nvd.json                    # NVD vulnerability data (~1.8GB)
 │   ├── cvelistV5/                  # CVE V5 Git repository clone
 │   ├── epss_scores-current.json    # EPSS scores
 │   ├── known_exploited_*.json      # KEV catalog
@@ -47,7 +47,7 @@ CNA Registry      ──>  scoring_analysis.py   ──>  scoring_analysis.json
 
 The `cache/` directory stores downloaded external data:
 
-- **nvd.jsonl**: NVD vulnerability database (JSONL format, ~1.4GB compressed)
+- **nvd.json**: NVD vulnerability database (JSON array, ~1.8GB)
 - **cvelistV5/**: Git clone of the CVE List V5 repository
 - **epss_scores-current.json**: Current EPSS probability scores
 - **known_exploited_vulnerabilities.json**: CISA KEV catalog
@@ -97,9 +97,9 @@ Utility scripts for rebuilding specific analyses:
 - `rebuild_cvss.py` - Rebuild CVSS analysis only
 - `rebuild_cwe.py` - Rebuild CWE analysis only
 - `rebuild_cpe.py` - Rebuild CPE analysis only
-- `rebuild_growth.py` - Rebuild growth analysis only
-- `rebuild_templates.py` - Rebuild HTML templates only
-- `quick_build.py` - Fast development build
+- `rebuild_growth.py` - Rebuild growth analysis from existing year files
+- `rebuild_data_quality.py` - Rebuild the CNA name-matching report
+- `quick_build.py` - Re-render HTML templates only (`make quick`)
 
 ## Testing
 

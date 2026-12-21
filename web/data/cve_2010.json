@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 208,
-      "avg_per_day": 22.3,
+      "avg_per_day": 12.71,
+      "avg_per_active_day": 22.3,
       "highest_day": {
         "date": "2010-10-14",
         "count": 91
@@ -496,7 +497,7 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 564,
+      "epss_gt_0_1": 567,
       "epss_gt_0_5": 98,
       "epss_gt_0_9": 12
     }
@@ -568,11 +569,11 @@
         "count": 90
       },
       {
-        "name": "Opensuse",
+        "name": "Suse",
         "count": 72
       },
       {
-        "name": "Suse",
+        "name": "Opensuse",
         "count": 72
       },
       {
@@ -593,83 +594,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-79",
-        "count": 595
+        "count": 595,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-89",
-        "count": 515
+        "count": 515,
+        "name": "SQL Injection"
       },
       {
         "cwe": "CWE-119",
-        "count": 506
+        "count": 506,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-264",
-        "count": 333
+        "count": 333,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-20",
-        "count": 284
+        "count": 284,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-22",
-        "count": 276
+        "count": 276,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-94",
-        "count": 253
+        "count": 253,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-399",
-        "count": 194
+        "count": 194,
+        "name": "Resource Management Errors"
       },
       {
         "cwe": "CWE-200",
-        "count": 158
+        "count": 158,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-189",
-        "count": 132
+        "count": 132,
+        "name": "Numeric Errors"
       },
       {
         "cwe": "CWE-287",
-        "count": 76
+        "count": 76,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-352",
-        "count": 75
+        "count": 75,
+        "name": "Cross-Site Request Forgery (CSRF)"
       },
       {
         "cwe": "CWE-310",
-        "count": 67
+        "count": 67,
+        "name": "Cryptographic Issues"
       },
       {
         "cwe": "CWE-255",
-        "count": 50
+        "count": 50,
+        "name": "Credentials Management Errors"
       },
       {
         "cwe": "CWE-787",
-        "count": 33
+        "count": 33,
+        "name": "Out-of-bounds Write"
       },
       {
         "cwe": "CWE-362",
-        "count": 33
+        "count": 33,
+        "name": "Race Condition"
       },
       {
         "cwe": "CWE-416",
-        "count": 31
+        "count": 31,
+        "name": "Use After Free"
       },
       {
         "cwe": "CWE-59",
-        "count": 25
+        "count": 25,
+        "name": "Link Following"
       },
       {
         "cwe": "CWE-16",
-        "count": 24
+        "count": 24,
+        "name": "Configuration"
       },
       {
         "cwe": "CWE-190",
-        "count": 19
+        "count": 19,
+        "name": "Integer Overflow"
       }
     ]
   },
@@ -757,7 +778,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:56.091519",
+    "processed_at": "2026-12-20T16:23:37.052773",
     "data_source": "data/cache/nvd.json"
   }
 }

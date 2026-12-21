@@ -23,7 +23,7 @@ CVE.ICU is a static site generator that processes CVE (Common Vulnerabilities an
 ┌─────────────────────────────────────────────────────────────────────┐
 │                          Cache Layer                                 │
 │                        (data/cache/)                                 │
-│  nvd.jsonl  │  cvelistV5/  │  epss.json  │  kev.json  │  cna.json   │
+│  nvd.json   │  cvelistV5/  │  epss.json  │  kev.json  │  cna.json   │
 └─────────────────────────────────────────────────────────────────────┘
                                │
                                ▼
@@ -56,7 +56,7 @@ CVE.ICU is a static site generator that processes CVE (Common Vulnerabilities an
 
 `download_cve_data.py` fetches data from external sources:
 
-- **NVD**: Downloads all CVE records via NVD 2.0 API into `nvd.jsonl`
+- **NVD**: Downloads all CVE records from the nvd-scrapper mirror into `nvd.json` (parsed once per build by `cve_years.py`)
 - **CVE V5**: Clones/updates the CVEProject/cvelistV5 Git repository
 - **EPSS**: Fetches current exploit probability scores
 - **KEV**: Downloads CISA Known Exploited Vulnerabilities catalog
@@ -90,7 +90,7 @@ Each analysis module processes cached data for specific insights:
 
 Generated files in `web/`:
 
-- HTML pages with embedded Chart.js visualizations
+- HTML pages with inline SVG charts (no third-party JavaScript)
 - JSON data files for client-side interactivity
 - Static CSS/JS assets
 

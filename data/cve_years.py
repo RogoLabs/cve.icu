@@ -15,8 +15,9 @@ from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict
+from collections.abc import Iterator
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -25,21 +26,19 @@ from urllib.parse import urlparse
 from download_cve_data import CVEDataDownloader
 
 
-# Import optimized utilities if available
 try:
-    from data.fast_json import load_json_fast, normalize_severity, parse_iso_date_cached
+    from cwe_names import cwe_name
+except ImportError:  # pragma: no cover - depends on how the module is imported
+    from data.cwe_names import cwe_name
 
-    FAST_JSON_AVAILABLE = True
-except ImportError:
-    try:
-        from fast_json import load_json_fast, normalize_severity, parse_iso_date_cached
 
-        FAST_JSON_AVAILABLE = True
-    except ImportError:
-        FAST_JSON_AVAILABLE = False
-        load_json_fast = None
-        normalize_severity = None
-        parse_iso_date_cached = None
+# orjson parses the 1.8 GB feed several times faster than the stdlib. It is an
+# optional speedup, not a dependency: pip-audit flags orjson 3.13.0 with
+# advisories that have no fixed release yet. Install it locally if you want it.
+try:
+    import orjson
+except ImportError:  # pragma: no cover - optional speedup
+    orjson = None  # type: ignore[assignment]
 
 try:
     from data.logging_config import get_logger
@@ -77,6 +76,41 @@ def _fast_parse_date(date_str: str) -> datetime | None:
         return None
 
 
+def primary_metric(entries: list[dict[str, Any]]) -> dict[str, Any]:
+    """The NVD-assessed ("Primary") entry from a metrics list, else the first.
+
+    A record can carry both NVD's own score and a CNA's ("Secondary"), in either
+    order. Taking entries[0] blindly mixed the two sources between records.
+    """
+    for entry in entries:
+        if entry.get("type") == "Primary":
+            return entry
+    return entries[0]
+
+
+# Version preference when one score must represent a CVE: newest first.
+CVSS_METRIC_KEYS: tuple[tuple[str, str], ...] = (
+    ("cvssMetricV40", "v4.0"),
+    ("cvssMetricV31", "v3.1"),
+    ("cvssMetricV30", "v3.0"),
+    ("cvssMetricV2", "v2.0"),
+)
+
+
+def best_cvss_score(cve_data: dict[str, Any]) -> float | None:
+    """One base score per CVE: the newest CVSS version, NVD's own entry preferred."""
+    metrics = cve_data.get("cve", {}).get("metrics", {})
+    for key, _label in CVSS_METRIC_KEYS:
+        entries = metrics.get(key)
+        if entries:
+            score = (primary_metric(entries).get("cvssData") or {}).get("baseScore")
+            try:
+                return float(score)
+            except (TypeError, ValueError):
+                continue
+    return None
+
+
 def _normalize_severity_fast(severity: str | None) -> str:
     """Normalize severity using pre-computed lookup table."""
     if not severity:
@@ -108,7 +142,7 @@ class CVEYearsAnalyzer:
         self.downloader = CVEDataDownloader(quiet=self.quiet)
         if not self.quiet:
             logger.info("📊 CVE Years Analyzer Initialized")
-            logger.info(f"📅 Target coverage: 1999-{datetime.now().year}")
+            logger.info(f"📅 Target coverage: 1999-{datetime.now(UTC).year}")
 
     def extract_severity_info(self, cve_data: dict[str, Any]) -> dict[str, Any]:
         """Extract normalized CVSS severity and score from a CVE record.
@@ -127,8 +161,7 @@ class CVEYearsAnalyzer:
             entries = metrics.get(key)
             if not entries:
                 return None
-            # Take the first entry as representative
-            metric = entries[0].get("cvssData") or {}
+            metric = primary_metric(entries).get("cvssData") or {}
             score = metric.get("baseScore")
             severity = metric.get("baseSeverity")
             try:
@@ -188,7 +221,7 @@ class CVEYearsAnalyzer:
             entries = metrics.get(key)
             if not entries:
                 continue
-            metric = entries[0].get("cvssData") or {}
+            metric = primary_metric(entries).get("cvssData") or {}
             score = metric.get("baseScore")
             severity = metric.get("baseSeverity")
             try:
@@ -304,16 +337,14 @@ class CVEYearsAnalyzer:
             return self.all_cves_cache
 
         try:
-            if FAST_JSON_AVAILABLE and load_json_fast:
-                self.all_cves_cache = load_json_fast(self.data_file)
-                if not self.quiet:
-                    logger.debug(f"  📊 Loaded {len(self.all_cves_cache)} CVE records (using fast_json)")
+            if orjson is not None:
+                self.all_cves_cache = orjson.loads(self.data_file.read_bytes())
             else:
                 with open(self.data_file, encoding="utf-8") as f:
                     self.all_cves_cache = json.load(f)
-                if not self.quiet:
-                    logger.debug(f"  📊 Loaded {len(self.all_cves_cache)} CVE records")
-        except (json.JSONDecodeError, OSError) as e:
+            if not self.quiet:
+                logger.debug(f"  📊 Loaded {len(self.all_cves_cache or []):,} CVE records")
+        except (json.JSONDecodeError, ValueError, OSError) as e:
             logger.error(f"  ❌ Failed to parse JSON: {e}")
             self.all_cves_cache = []
 
@@ -541,7 +572,11 @@ class CVEYearsAnalyzer:
                 daily_values = list(non_zero_days.values())
                 daily_analysis = {
                     "total_days": len(non_zero_days),
-                    "avg_per_day": round(sum(daily_values) / len(daily_values), 2),
+                    # Over every day in range (to today for the current year).
+                    "avg_per_day": round(sum(daily_values) / len(complete_daily_counts), 2),
+                    # Over days with at least one publication; this was what
+                    # avg_per_day used to hold, which overstated it.
+                    "avg_per_active_day": round(sum(daily_values) / len(daily_values), 2),
                     "highest_day": {"date": max(non_zero_days, key=non_zero_days.get), "count": max(daily_values)},
                     "lowest_day": {"date": min(non_zero_days, key=non_zero_days.get), "count": min(daily_values)},
                     "daily_counts": complete_daily_counts,
@@ -550,6 +585,7 @@ class CVEYearsAnalyzer:
                 daily_analysis = {
                     "total_days": 0,
                     "avg_per_day": 0,
+                    "avg_per_active_day": 0,
                     "highest_day": {"date": "", "count": 0},
                     "lowest_day": {"date": "", "count": 0},
                     "daily_counts": complete_daily_counts,
@@ -558,6 +594,7 @@ class CVEYearsAnalyzer:
             daily_analysis = {
                 "total_days": 0,
                 "avg_per_day": 0,
+                "avg_per_active_day": 0,
                 "highest_day": {"date": "", "count": 0},
                 "lowest_day": {"date": "", "count": 0},
                 "daily_counts": {},
@@ -589,7 +626,12 @@ class CVEYearsAnalyzer:
                     {"name": vendor, "count": count} for vendor, count in cpe_vendor_counts.most_common(20)
                 ],
             },
-            "cwe": {"top_cwes": [{"cwe": cwe, "count": count} for cwe, count in cwe_counts.most_common(20)]},
+            "cwe": {
+                "top_cwes": [
+                    {"cwe": cwe, "count": count, "name": cwe_name(cwe.removeprefix("CWE-"))}
+                    for cwe, count in cwe_counts.most_common(20)
+                ]
+            },
             "metadata": {
                 "vulnerability_status": [
                     {"status": status, "count": count} for status, count in status_counts.most_common(10)
@@ -611,9 +653,9 @@ class CVEYearsAnalyzer:
         try:
             # Create date range for the entire year
             start_date = datetime(year, 1, 1)
-            if year == datetime.now().year:
+            if year == datetime.now(UTC).year:
                 # For current year, only go up to today
-                end_date = datetime.now().date()
+                end_date = datetime.now(UTC).date()
             else:
                 # For past years, include the entire year
                 end_date = datetime(year, 12, 31).date()
@@ -763,6 +805,23 @@ class CVEYearsAnalyzer:
 
         return list(vendors)
 
+    def counted_records(self, year: int | None = None) -> Iterator[tuple[dict[str, Any], datetime]]:
+        """Every record the site counts, with its publication date.
+
+        The one population all analyses share: a CVE- identifier, not rejected,
+        a usable publication date, and published 1999 through the current year.
+        Reusing it means the feed is parsed once per build and no page can count
+        a different set of CVEs from the yearly totals.
+
+        Args:
+            year: limit to one publication year.
+        """
+        self._ensure_year_buckets()
+        last = datetime.now(UTC).year
+        years = [year] if year is not None else sorted(y for y in self.year_cve_buckets if 1999 <= y <= last)
+        for y in years:
+            yield from self.year_cve_buckets.get(y, [])
+
     def count_excluded_pre_1999(self) -> int:
         """Count non-rejected CVEs whose publication date predates the CVE program.
 
@@ -778,7 +837,7 @@ class CVEYearsAnalyzer:
 
     def get_year_data(self, year: int) -> dict[str, Any]:
         """Main method to get processed data for a specific year"""
-        current_year = datetime.now().year
+        current_year = datetime.now(UTC).year
 
         if year < 1999 or year > current_year:
             raise ValueError(f"Year {year} is outside valid range (1999-{current_year})")
@@ -787,7 +846,7 @@ class CVEYearsAnalyzer:
 
     def get_all_years_data(self) -> dict[int, dict[str, Any]]:
         """Get data for all available years"""
-        current_year = datetime.now().year
+        current_year = datetime.now(UTC).year
         all_data: dict[int, dict[str, Any]] = {}
 
         logger.info(f"📊 Processing all years (1999-{current_year})...")

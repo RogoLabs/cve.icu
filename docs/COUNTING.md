@@ -56,6 +56,26 @@ Total NVD records:     319,436
 = Final count:        ~302,569
 ```
 
+### One population for every NVD-based analysis
+
+The filters above are applied once, in `CVEYearsAnalyzer`, which parses
+`nvd.json` a single time per build and buckets the result by publication year.
+Every other NVD-based analysis (calendar, CPE, EPSS coverage, KEV by year, the
+risk matrix) iterates `CVEYearsAnalyzer.counted_records()` through the
+`RecordSource` interface in `data/record_source.py` instead of reading the feed
+itself. Before this, each module re-parsed the 1.8 GB file and applied its own
+filters; the calendar, for example, kept the 679 pre-1999 records and so
+disagreed with the yearly totals by exactly that amount.
+
+The population also stops at the current year, so a record with a future
+publication date cannot appear on one page and not another.
+
+### Dates and the current year
+
+"Current year" and "today" are UTC everywhere, matching NVD's publication
+timestamps. Year-to-date comparisons run through the last complete UTC day,
+because the snapshot always holds a partial today.
+
 ### CNA Analysis (`cna_analysis.json`)
 
 **Source**: CVE V5 Repository (Git)  

@@ -14,14 +14,15 @@
 <meta property="og:title" content="CVE.ICU">
 <meta property="og:description" content="Counts and statistics for every CVE published from 1999 to 2026.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cve.icu">
+<meta property="og:url" content="https://cve.icu/">
+<link rel="canonical" href="https://cve.icu/">
 <meta property="og:image" content="https://cve.icu/static/images/logo.png">
 
 <link rel="icon" type="image/png" href="static/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=6ef77805">
+<link rel="stylesheet" href="static/css/style.css?v=bc802b2d">
 
 <!-- Page-specific head content (styles, preloads) -->
 
@@ -88,7 +89,7 @@
   <div class="panel-b"><div id="chart-years"></div></div>
 </div>
 
-<h2>Recent days <span class="side">most recent 90 days with data</span></h2>
+<h2>Recent days <span class="side">last 90 days</span></h2>
 <div class="panel">
   <div class="panel-h">CVEs published per day <span class="side" id="days-side"></span></div>
   <div class="panel-b"><div id="chart-days"></div></div>
@@ -163,7 +164,7 @@
   </div>
 </footer>
 
-<script src="static/js/app.js?v=6ef77805"></script>
+<script src="static/js/app.js?v=bc802b2d"></script>
 
 <script>
 CVE.page(async (S) => {
@@ -178,23 +179,28 @@ CVE.page(async (S) => {
   const daily = (S.calendar_analysis_current_year.daily_data || [])
     .slice().sort((a, b) => a.date.localeCompare(b.date));
   const last = daily[daily.length - 1] || {};
-  const dayNo = Math.max(1, Math.round((Date.now() - new Date(YR, 0, 1)) / 864e5));
 
+  // Every figure is taken through the last *complete* day in the data, so a
+  // partial today never drags the averages or the comparison down, and the
+  // numbers do not depend on the visitor's clock or time zone.
   const ytdRow = ((S.growth_analysis || {}).growth_data || []).find(r => r.is_ytd) || {};
+  const through = ytdRow.ytd_through;
+  const doy = iso => Math.round((Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10))
+    - Date.UTC(+iso.slice(0, 4), 0, 1)) / 864e5) + 1;
+  const fullDays = through ? doy(through) : 0;
   const pace = ytdRow.projected_full_year;
 
-  // Three numbers, one line of context each: how many, how fast, how that is
-  // changing. Everything else lives in the charts below or on its own page.
   const TILES = [
     { lbl: 'Published to date', v: fmt.n(ytd),
       sub: pace ? `on pace for <b>~${fmt.n(Math.round(pace / 1000) * 1000)}</b> this year`
-                : `day <b>${dayNo}</b> of ${YR}` },
-    { lbl: 'Average per day', v: fmt.n(Math.round(ytd / dayNo)),
-      sub: `across <b>${fmt.n(dayNo)}</b> days of ${YR}` },
+                : `the first full day of ${YR} is still in progress` },
+    { lbl: 'Average per day', v: fullDays ? fmt.n(Math.round(ytdRow.ytd_cves_through / fullDays)) : '—',
+      sub: fullDays ? `across <b>${fmt.n(fullDays)}</b> full days, through ${fmt.day(through)}`
+                    : 'available after the first full day' },
     { lbl: 'Year-over-year growth', v: fmt.pct(ytdRow.ytd_vs_prev_ytd),
-      sub: ytdRow.prev_year_ytd_actual
-        ? `vs <b>${fmt.n(ytdRow.prev_year_ytd_actual)}</b> by this date in ${YR - 1}`
-        : `no ${YR - 1} comparison available` }
+      sub: ytdRow.prev_year_ytd_actual != null
+        ? `vs <b>${fmt.n(ytdRow.prev_year_ytd_actual)}</b> by ${fmt.day(through)}, ${YR - 1}`
+        : (through ? `no ${YR - 1} comparison available` : 'available after the first full day') }
   ];
 
   el('#tiles').innerHTML = TILES.map(t => `
@@ -205,9 +211,9 @@ CVE.page(async (S) => {
     </div>`).join('');
   el('#asof').textContent = last.date ? `through ${fmt.day(last.date)}` : `${YR} to date`;
 
-  const cnas = (S.cna_analysis.cna_list || []).map(c => ({
-    label: c.name, value: (c.cves_by_year || {})[YR] || 0
-  })).sort((a, b) => b.value - a.value).slice(0, 8);
+  // Ranked from this year's own list, not the all-time leaders re-sorted.
+  const cnas = ((S.cna_analysis_current_year || {}).cna_list || [])
+    .map(c => ({ label: CVE.cnaName(c), value: c.count || 0 })).filter(c => c.value > 0).slice(0, 8);
   chart.rank('#top-cna', cnas, { compact: true, name: 'cve-icu-top-publishers' });
 
   chart.rank('#top-cwe', (S.cwe_analysis.top_cwes || []).slice(0, 8)
@@ -218,7 +224,7 @@ CVE.page(async (S) => {
   // times (windows_server_2012 r2 vs -, debian_linux 8/9/10/11). Rank the
   // aggregated product list instead.
   chart.rank('#top-cpe', (S.cpe_analysis.top_products || []).slice(0, 8)
-    .map(c => ({ label: c.product, value: c.count })), { compact: true, name: 'cve-icu-top-products' });
+    .map(c => ({ label: c.product, sub: c.vendor, value: c.count })), { compact: true, name: 'cve-icu-top-products' });
 
   chart.bars('#chart-years', years.map(y => ({
     label: String(y.year), value: y.count, current: y.year === YR

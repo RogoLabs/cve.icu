@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-10-01T10:00:49.661257Z",
-  "catalog_version": "2026.09.30",
-  "total_kev_cves": 1730,
+  "generated_at": "2026-12-20T22:25:50.714563Z",
+  "catalog_version": "2026.12.18",
+  "total_kev_cves": 1861,
   "statistics": {
-    "added_last_30_days": 43,
-    "added_last_90_days": 99,
-    "ransomware_associated": 361
+    "added_last_30_days": 75,
+    "added_last_90_days": 145,
+    "ransomware_associated": 366
   },
   "by_year_added": {
     "2021": 311,
@@ -13,7 +13,7 @@
     "2023": 187,
     "2024": 186,
     "2025": 245,
-    "2026": 246
+    "2026": 377
   },
   "by_year_cve": {
     "2002": 1,
@@ -28,18 +28,18 @@
     "2012": 22,
     "2013": 38,
     "2014": 34,
-    "2015": 46,
-    "2016": 59,
+    "2015": 48,
+    "2016": 60,
     "2017": 86,
     "2018": 89,
     "2019": 119,
     "2020": 146,
-    "2021": 215,
-    "2022": 132,
-    "2023": 165,
-    "2024": 164,
-    "2025": 188,
-    "2026": 165
+    "2021": 216,
+    "2022": 135,
+    "2023": 169,
+    "2024": 170,
+    "2025": 197,
+    "2026": 270
   },
   "by_year_published": {
     "2002": 1,
@@ -54,18 +54,18 @@
     "2012": 22,
     "2013": 35,
     "2014": 34,
-    "2015": 45,
-    "2016": 53,
+    "2015": 47,
+    "2016": 54,
     "2017": 89,
     "2018": 76,
     "2019": 129,
     "2020": 146,
-    "2021": 214,
-    "2022": 131,
-    "2023": 165,
-    "2024": 160,
-    "2025": 197,
-    "2026": 174
+    "2021": 215,
+    "2022": 134,
+    "2023": 169,
+    "2024": 165,
+    "2025": 206,
+    "2026": 280
   },
   "timeline": {
     "2021-11": 291,
@@ -126,28 +126,31 @@
     "2026-06": 23,
     "2026-07": 26,
     "2026-08": 31,
-    "2026-09": 43
+    "2026-09": 43,
+    "2026-10": 36,
+    "2026-11": 44,
+    "2026-12": 51
   },
   "top_vendors": [
     [
       "Microsoft",
-      389
+      396
     ],
     [
       "Cisco",
-      100
+      106
     ],
     [
       "Apple",
-      95
+      98
     ],
     [
       "Adobe",
-      82
+      84
     ],
     [
       "Google",
-      75
+      78
     ],
     [
       "Oracle",
@@ -155,23 +158,23 @@
     ],
     [
       "Apache",
-      40
+      45
     ],
     [
       "Ivanti",
-      35
-    ],
-    [
-      "Linux",
-      31
+      38
     ],
     [
       "Fortinet",
-      30
+      34
+    ],
+    [
+      "Linux",
+      33
     ],
     [
       "Citrix",
-      26
+      27
     ],
     [
       "D-Link",
@@ -182,42 +185,42 @@
       26
     ],
     [
+      "Mitel",
+      20
+    ],
+    [
       "SonicWall",
-      19
+      20
     ],
     [
       "Synacor",
       19
     ],
     [
+      "Palo Alto Networks",
+      17
+    ],
+    [
       "Android",
       17
     ],
     [
-      "Palo Alto Networks",
-      15
+      "SAP",
+      16
     ],
     [
       "Samsung",
       15
-    ],
-    [
-      "SAP",
-      14
-    ],
-    [
-      "Zyxel",
-      13
     ]
   ],
   "top_products": [
     [
       "Microsoft - Windows",
-      172
+      177
     ],
     [
       "Apple - Multiple Products",
-      54
+      57
     ],
     [
       "Google - Chromium V8",
@@ -228,16 +231,16 @@
       36
     ],
     [
+      "Linux - Kernel",
+      33
+    ],
+    [
       "Adobe - Flash Player",
       33
     ],
     [
-      "Linux - Kernel",
-      31
-    ],
-    [
       "Microsoft - Office",
-      29
+      30
     ],
     [
       "Microsoft - Win32k",
@@ -245,15 +248,23 @@
     ],
     [
       "Microsoft - Exchange Server",
-      17
+      18
     ],
     [
       "Synacor - Zimbra Collaboration Suite (ZCS)",
-      16
+      17
     ],
     [
       "Adobe - ColdFusion",
       16
+    ],
+    [
+      "Mitel - MiCollab",
+      14
+    ],
+    [
+      "Palo Alto Networks - PAN-OS",
+      14
     ],
     [
       "Cisco - IOS and IOS XE Software",
@@ -272,267 +283,259 @@
       12
     ],
     [
-      "Palo Alto Networks - PAN-OS",
-      12
+      "SAP - NetWeaver",
+      11
+    ],
+    [
+      "Qualcomm - Multiple Chipsets",
+      11
     ],
     [
       "Apple - iOS, iPadOS, and macOS",
       11
-    ],
-    [
-      "Microsoft - SharePoint",
-      10
-    ],
-    [
-      "Qualcomm - Multiple Chipsets",
-      10
-    ],
-    [
-      "SAP - NetWeaver",
-      10
     ]
   ],
   "top_cwes": [
     [
-      "CWE-20",
-      119
+      "CWE-78",
+      122
     ],
     [
-      "CWE-78",
-      110
+      "CWE-20",
+      122
     ],
     [
       "CWE-787",
-      105
+      109
     ],
     [
       "CWE-416",
-      93
+      96
     ],
     [
       "CWE-119",
-      87
+      88
     ],
     [
       "CWE-22",
-      79
-    ],
-    [
-      "CWE-94",
-      71
+      85
     ],
     [
       "CWE-502",
-      71
+      75
+    ],
+    [
+      "CWE-94",
+      75
     ],
     [
       "CWE-287",
-      47
+      55
     ],
     [
       "CWE-306",
-      42
+      45
     ],
     [
       "CWE-843",
       38
     ],
     [
-      "CWE-284",
-      36
-    ],
-    [
-      "CWE-122",
-      33
-    ],
-    [
       "CWE-79",
-      33
+      37
+    ],
+    [
+      "CWE-284",
+      37
     ],
     [
       "CWE-89",
-      32
+      35
+    ],
+    [
+      "CWE-122",
+      34
+    ],
+    [
+      "CWE-77",
+      34
     ],
     [
       "CWE-264",
       31
     ],
     [
-      "CWE-77",
-      30
+      "CWE-918",
+      28
+    ],
+    [
+      "CWE-434",
+      26
     ],
     [
       "CWE-200",
       25
-    ],
-    [
-      "CWE-434",
-      23
-    ],
-    [
-      "CWE-918",
-      22
     ]
   ],
   "recent_additions": [
     {
-      "cve_id": "CVE-2026-76504",
-      "vendor": "Cisco",
-      "product": "Catalyst SD-WAN Manager",
-      "date_added": "2026-09-30",
-      "due_date": "2026-10-03",
+      "cve_id": "CVE-2026-152070",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "date_added": "2026-12-18",
+      "due_date": "2027-01-01",
       "ransomware": "Unknown"
     },
     {
-      "cve_id": "CVE-2026-86950",
+      "cve_id": "CVE-2026-152079",
+      "vendor": "Acronis",
+      "product": "Acronis Backup",
+      "date_added": "2026-12-18",
+      "due_date": "2027-01-01",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-146888",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "date_added": "2026-12-18",
+      "due_date": "2026-12-21",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-146879",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "date_added": "2026-12-18",
+      "due_date": "2026-12-21",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-146868",
+      "vendor": "Mitel",
+      "product": "MiCollab and MiVoice",
+      "date_added": "2026-12-18",
+      "due_date": "2026-12-21",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-146859",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "date_added": "2026-12-18",
+      "due_date": "2026-12-21",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-146857",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "date_added": "2026-12-18",
+      "due_date": "2026-12-21",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-155117",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "date_added": "2026-12-18",
+      "due_date": "2026-12-21",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-155111",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "date_added": "2026-12-18",
+      "due_date": "2026-12-21",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-155112",
+      "vendor": "Mitel",
+      "product": "MiCollab",
+      "date_added": "2026-12-18",
+      "due_date": "2026-12-21",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-151754",
+      "vendor": "Barracuda Networks",
+      "product": "Email Security Gateway (ESG)",
+      "date_added": "2026-12-17",
+      "due_date": "2026-12-20",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-154269",
+      "vendor": "Drupal",
+      "product": "Core",
+      "date_added": "2026-12-17",
+      "due_date": "2026-12-20",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-133146",
+      "vendor": "Ping Identity",
+      "product": "PingAM",
+      "date_added": "2026-12-17",
+      "due_date": "2026-12-20",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2022-32793",
       "vendor": "Apple",
       "product": "Multiple Products",
-      "date_added": "2026-09-29",
-      "due_date": "2026-10-02",
+      "date_added": "2026-12-16",
+      "due_date": "2026-12-19",
       "ransomware": "Unknown"
     },
     {
-      "cve_id": "CVE-2026-88772",
-      "vendor": "Citrix",
-      "product": "NetScaler",
-      "date_added": "2026-09-27",
-      "due_date": "2026-09-30",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-88771",
-      "vendor": "Citrix",
-      "product": "NetScaler",
-      "date_added": "2026-09-27",
-      "due_date": "2026-09-30",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-67279",
-      "vendor": "MikroTik",
-      "product": "RouterOS",
-      "date_added": "2026-09-25",
-      "due_date": "2026-09-28",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-65660",
-      "vendor": "Microsoft",
-      "product": "SharePoint",
-      "date_added": "2026-09-25",
-      "due_date": "2026-09-28",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-87902",
-      "vendor": "WordPress",
-      "product": "Core",
-      "date_added": "2026-09-25",
-      "due_date": "2026-09-28",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-5430",
-      "vendor": "WSO2",
+      "cve_id": "CVE-2022-26771",
+      "vendor": "Apple",
       "product": "Multiple Products",
-      "date_added": "2026-09-24",
-      "due_date": "2026-09-27",
+      "date_added": "2026-12-16",
+      "due_date": "2026-12-19",
       "ransomware": "Unknown"
     },
     {
-      "cve_id": "CVE-2026-71362",
-      "vendor": "Adobe",
-      "product": "Commerce and Magento ",
-      "date_added": "2026-09-24",
-      "due_date": "2026-09-27",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-93952",
-      "vendor": "Arista",
-      "product": "VeloCloud Orchestrator",
-      "date_added": "2026-09-22",
-      "due_date": "2026-09-25",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-94127",
-      "vendor": "F5",
-      "product": "BIG-IP APM",
-      "date_added": "2026-09-22",
-      "due_date": "2026-09-25",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-93616",
-      "vendor": "Check Point",
-      "product": "Multiple Products",
-      "date_added": "2026-09-22",
-      "due_date": "2026-09-25",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-85102",
-      "vendor": "Check Point",
-      "product": "Multiple Products",
-      "date_added": "2026-09-22",
-      "due_date": "2026-09-25",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-7273",
-      "vendor": "Zyxel",
-      "product": "GS1900 Series Switches",
-      "date_added": "2026-09-21",
-      "due_date": "2026-09-24",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2025-39964",
-      "vendor": "Linux",
-      "product": "Kernel",
-      "date_added": "2026-09-18",
-      "due_date": "2026-09-21",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-53266",
-      "vendor": "Linux",
-      "product": "Kernel",
-      "date_added": "2026-09-18",
-      "due_date": "2026-09-21",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2025-39682",
-      "vendor": "Linux",
-      "product": "Kernel",
-      "date_added": "2026-09-18",
-      "due_date": "2026-09-21",
-      "ransomware": "Unknown"
-    },
-    {
-      "cve_id": "CVE-2026-58704",
+      "cve_id": "CVE-2024-3157",
       "vendor": "Google",
-      "product": "Pixel",
-      "date_added": "2026-09-16",
-      "due_date": "2026-09-19",
+      "product": "Chromium",
+      "date_added": "2026-12-16",
+      "due_date": "2026-12-30",
       "ransomware": "Unknown"
     },
     {
-      "cve_id": "CVE-2026-76460",
-      "vendor": "Cisco",
-      "product": "Identity Services Engine",
-      "date_added": "2026-09-16",
-      "due_date": "2026-09-19",
+      "cve_id": "CVE-2026-120017",
+      "vendor": "SAP",
+      "product": "NetWeaver AS ABAP and ABAP Platform",
+      "date_added": "2026-12-16",
+      "due_date": "2026-12-19",
       "ransomware": "Unknown"
     },
     {
-      "cve_id": "CVE-2026-87886",
-      "vendor": "Acronis",
-      "product": "Backup",
-      "date_added": "2026-09-16",
-      "due_date": "2026-09-19",
+      "cve_id": "CVE-2025-29927",
+      "vendor": "Vercel",
+      "product": "Next.js",
+      "date_added": "2026-12-16",
+      "due_date": "2026-12-19",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-86934",
+      "vendor": "Claris",
+      "product": "FileMaker Server",
+      "date_added": "2026-12-16",
+      "due_date": "2026-12-19",
+      "ransomware": "Unknown"
+    },
+    {
+      "cve_id": "CVE-2026-58072",
+      "vendor": "Veeam",
+      "product": "Service Provider Console",
+      "date_added": "2026-12-16",
+      "due_date": "2026-12-19",
       "ransomware": "Unknown"
     }
   ]

@@ -91,7 +91,10 @@
     if (!rows || !rows.length) return '';
     const cols = Object.keys(rows[0]);
     const cell = v => {
-      const s = v == null ? '' : String(v);
+      let s = v == null ? '' : String(v);
+      // Names come from upstream data. A text cell starting with = + - @ would
+      // run as a formula when the CSV is opened in a spreadsheet, so prefix it.
+      if (typeof v !== 'number' && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
       return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
     };
     return [cols.join(','), ...rows.map(r => cols.map(c => cell(r[c])).join(','))].join('\n');
@@ -247,7 +250,7 @@
       </svg>`;
     },
 
-    /** Vertical bars. items: [{label, value, current?, alt?}] */
+    /** Vertical bars. items: [{label, value, current?, alt?, tip?}] */
     bars(node, items, opt = {}) {
       const host = el(node);
       if (!host) return;
@@ -275,7 +278,7 @@
         const cls = 'cbar' + (d.current ? ' cur' : '') + (d.alt ? ' alt' : '');
         parts.push(`<rect class="${cls}" x="${(cx - bw / 2).toFixed(1)}" y="${(mT + ih - hgt).toFixed(1)}"
           width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" rx="1.5"
-          data-tip="${esc(d.label)}: ${fmt.n(d.value)}" data-key="${esc(d.label)}"/>`);
+          data-tip="${esc(d.tip || `${d.label}: ${fmt.n(d.value)}`)}" data-key="${esc(d.label)}"/>`);
       });
       (opt.ticks || [items[0].label, items[items.length - 1].label]).forEach((t, i, arr) => {
         const x = mL + (arr.length === 1 ? iw / 2 : (i / (arr.length - 1)) * iw);
@@ -307,7 +310,15 @@
       host.innerHTML = '';
       if (!items.length) { host.innerHTML = '<div class="empty">No data</div>'; return; }
 
-      const rowH = 22, W = 1000, mL = 190, mR = 92, mT = 6;
+      // Drawn at the container's own width so text stays at its CSS size in a
+      // half-width panel, with a label column sized to the longest label.
+      const CH = 6.8; // approximate px per label character at the axis font size
+      const rowH = 22, mR = 80, mT = 6;
+      const W = Math.max(360, Math.round(host.clientWidth) || 1000);
+      const maxLabel = Math.max(...items.map(i => String(i.label).length));
+      const mL = Math.round(Math.min(W * 0.42, Math.max(56, maxLabel * CH + 16)));
+      const fit = t => { t = String(t); const n = Math.floor((mL - 16) / CH);
+        return t.length > n ? t.slice(0, Math.max(1, n - 1)) + '…' : t; };
       const H = mT * 2 + items.length * rowH;
       const iw = W - mL - mR;
       const max = Math.max(...items.map(i => i.value)) || 1;
@@ -317,7 +328,7 @@
       items.forEach((d, i) => {
         const y = mT + i * rowH;
         const w = Math.max(1, (d.value / max) * iw);
-        parts.push(`<text class="ax hb-k" x="${mL - 10}" y="${y + rowH / 2 + 4}" text-anchor="end">${esc(d.label)}</text>`);
+        parts.push(`<text class="ax hb-k" x="${mL - 10}" y="${y + rowH / 2 + 4}" text-anchor="end">${esc(fit(d.label))}<title>${esc(d.label)}</title></text>`);
         parts.push(`<rect class="track" x="${mL}" y="${y + 4}" width="${iw}" height="${rowH - 9}" rx="2.5"/>`);
         parts.push(`<rect class="cbar" x="${mL}" y="${y + 4}" width="${w.toFixed(1)}" height="${rowH - 9}" rx="2.5"
           data-tip="${esc(d.label)}: ${fmt.n(d.value)}"/>`);
@@ -558,6 +569,9 @@
     }
   }
 
-  window.CVE = { json, fmt, chart, table, el, all, esc, theme, freshness, fail, page,
+  /** A publisher's registry organization name, falling back to its short name. */
+  const cnaName = c => (c && (c.display_name || c.name)) || '';
+
+  window.CVE = { json, fmt, chart, table, el, all, esc, theme, freshness, fail, page, cnaName,
                  exportData, attachExports, download, toCSV, url };
 })();

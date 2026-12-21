@@ -14,14 +14,15 @@
 <meta property="og:title" content="CVE.ICU">
 <meta property="og:description" content="Counts and statistics for every CVE published from 1999 to 2026.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cve.icu">
+<meta property="og:url" content="https://cve.icu/cna.html">
+<link rel="canonical" href="https://cve.icu/cna.html">
 <meta property="og:image" content="https://cve.icu/static/images/logo.png">
 
 <link rel="icon" type="image/png" href="static/images/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=6ef77805">
+<link rel="stylesheet" href="static/css/style.css?v=bc802b2d">
 
 <!-- Page-specific head content (styles, preloads) -->
 
@@ -160,7 +161,7 @@ names line up with the official registry.</p>
   </div>
 </footer>
 
-<script src="static/js/app.js?v=6ef77805"></script>
+<script src="static/js/app.js?v=bc802b2d"></script>
 
 <script>
 CVE.page(async () => {
@@ -185,14 +186,14 @@ CVE.page(async () => {
       { lbl: 'Publishers on record', v: fmt.n(d.total_cnas),
         sub: `<b>${fmt.n(d.active_cnas)}</b> currently active` },
       { lbl: 'Largest publisher', v: fmt.compact(val(ranked[0] || {})),
-        sub: `<b>${CVE.esc((ranked[0] || {}).name || '')}</b>` },
+        sub: `<b>${CVE.esc(CVE.cnaName(ranked[0] || {}))}</b>` },
       { lbl: 'Top 5 share', v: fmt.share(top5, totalScope, 0),
         sub: 'of the CVEs in this view' }
     ].map(t => `<div class="c ${t.lead ? 'lead' : ''}"><div class="lbl">${t.lbl}</div>
         <div class="v">${t.v}</div><div class="sub">${t.sub}</div></div>`).join('');
 
     chart.hbars('#chart-cna', ranked.slice(0, 15).filter(c => val(c) > 0)
-      .map(c => ({ label: c.name, value: val(c) })), { name: 'cve-icu-publishers' });
+      .map(c => ({ label: CVE.cnaName(c), value: val(c) })), { name: 'cve-icu-publishers' });
     el('#scope-side').textContent = scope === 'year' ? `in ${YR}` : 'all time';
 
     const byFirst = {};
@@ -225,14 +226,15 @@ CVE.page(async () => {
     const filtered = list.filter(c =>
       (!fStatus || c.activity_status === fStatus) &&
       (!fType || (c.cna_types || []).includes(fType)) &&
-      (!fName || c.name.toLowerCase().includes(fName)));
+      (!fName || `${c.name} ${c.display_name || ''}`.toLowerCase().includes(fName)));
 
     el('#filter-count').textContent = filtered.length === list.length
       ? `all ${fmt.n(list.length)}` : `${fmt.n(filtered.length)} of ${fmt.n(list.length)}`;
     el('#f-note').textContent = filtered.length === list.length ? '' : 'filtered';
 
     table('#cna-table', filtered.map(c => ({
-      name: c.name,
+      name: CVE.cnaName(c),
+      short: c.display_name && c.display_name !== c.name ? c.name : '',
       year: yearCount(c),
       all: c.count,
       kev: c.kev_count || 0,
@@ -241,6 +243,7 @@ CVE.page(async () => {
       status: c.activity_status || '—'
     })), [
       { key: 'name', label: 'Publisher' },
+      { key: 'short', label: 'Record name', fmt: v => v ? `<span class="faint">${CVE.esc(v)}</span>` : '' },
       { key: 'year', label: String(YR), num: true, bar: true },
       { key: 'all', label: 'All time', num: true, bar: true },
       { key: 'kev', label: 'In KEV', num: true },

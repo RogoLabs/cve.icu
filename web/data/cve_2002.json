@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 89,
-      "avg_per_day": 24.22,
+      "avg_per_day": 5.91,
+      "avg_per_active_day": 24.22,
       "highest_day": {
         "date": "2002-12-31",
         "count": 791
@@ -458,9 +459,9 @@
       }
     },
     "epss_summary": {
-      "epss_gt_0_1": 289,
-      "epss_gt_0_5": 34,
-      "epss_gt_0_9": 2
+      "epss_gt_0_1": 291,
+      "epss_gt_0_5": 33,
+      "epss_gt_0_9": 3
     }
   },
   "kev": {
@@ -526,11 +527,11 @@
         "count": 23
       },
       {
-        "name": "Symantec",
+        "name": "Novell",
         "count": 22
       },
       {
-        "name": "Novell",
+        "name": "Symantec",
         "count": 22
       },
       {
@@ -555,83 +556,103 @@
     "top_cwes": [
       {
         "cwe": "CWE-119",
-        "count": 41
+        "count": 41,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-79",
-        "count": 34
+        "count": 34,
+        "name": "Cross-site Scripting (XSS)"
       },
       {
         "cwe": "CWE-264",
-        "count": 31
+        "count": 31,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-20",
-        "count": 27
+        "count": 27,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-200",
-        "count": 17
+        "count": 17,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-22",
-        "count": 14
+        "count": 14,
+        "name": "Path Traversal"
       },
       {
         "cwe": "CWE-94",
-        "count": 12
+        "count": 12,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-16",
-        "count": 9
+        "count": 9,
+        "name": "Configuration"
       },
       {
         "cwe": "CWE-326",
-        "count": 8
+        "count": 8,
+        "name": "Inadequate Encryption Strength"
       },
       {
         "cwe": "CWE-255",
-        "count": 8
+        "count": 8,
+        "name": "Credentials Management Errors"
       },
       {
         "cwe": "CWE-193",
-        "count": 7
+        "count": 7,
+        "name": "Off-by-one Error"
       },
       {
         "cwe": "CWE-89",
-        "count": 7
+        "count": 7,
+        "name": "SQL Injection"
       },
       {
         "cwe": "CWE-667",
-        "count": 6
+        "count": 6,
+        "name": "Improper Locking"
       },
       {
         "cwe": "CWE-459",
-        "count": 6
+        "count": 6,
+        "name": "Incomplete Cleanup"
       },
       {
         "cwe": "CWE-59",
-        "count": 6
+        "count": 6,
+        "name": "Link Following"
       },
       {
         "cwe": "CWE-287",
-        "count": 5
+        "count": 5,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-399",
-        "count": 5
+        "count": 5,
+        "name": "Resource Management Errors"
       },
       {
         "cwe": "CWE-189",
-        "count": 5
+        "count": 5,
+        "name": "Numeric Errors"
       },
       {
         "cwe": "CWE-269",
-        "count": 4
+        "count": 4,
+        "name": "Improper Privilege Management"
       },
       {
         "cwe": "CWE-203",
-        "count": 4
+        "count": 4,
+        "name": "Observable Discrepancy"
       }
     ]
   },
@@ -703,7 +724,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:55.120958",
+    "processed_at": "2026-12-20T16:23:36.684179",
     "data_source": "data/cache/nvd.json"
   }
 }

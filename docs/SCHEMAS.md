@@ -267,96 +267,75 @@ CPE (Common Platform Enumeration) affected product analysis.
 }
 ```
 
-### calendar_analysis.json
+### calendar_analysis.json / calendar_analysis_current_year.json
 
-CVE publication timing analysis.
-
-```json
-{
-  "metadata": {
-    "generated_at": "2024-01-15T10:30:00Z",
-    "total_cves": 280000
-  },
-  "by_day_of_week": {
-    "Monday": 55000,
-    "Tuesday": 60000,
-    "Wednesday": 58000,
-    "Thursday": 55000,
-    "Friday": 40000,
-    "Saturday": 6000,
-    "Sunday": 6000
-  },
-  "by_hour": {
-    "0": 5000,
-    "1": 4000,
-    "12": 25000,
-    "17": 30000,
-    "23": 8000
-  },
-  "by_month": {
-    "January": 22000,
-    "February": 20000,
-    "March": 25000,
-    "December": 18000
-  },
-  "patch_tuesday_analysis": {
-    "patch_tuesday_cves": 15000,
-    "percentage": 5.4
-  },
-  "heatmap": {
-    "Monday_0": 800,
-    "Monday_1": 750,
-    "Tuesday_12": 5000
-  }
-}
-```
-
-### growth_analysis.json
-
-CVE growth and trend analysis.
+Daily publication counts. Every date from the first publication to today is
+present, with `value: 0` on days with no publications, so the heatmap can place
+squares by position. The current-year file holds the same entries filtered to
+the current year.
 
 ```json
 {
-  "metadata": {
-    "generated_at": "2024-01-15T10:30:00Z",
-    "start_year": 1999,
-    "end_year": 2024
+  "generated_at": "2026-12-20T15:00:00Z",
+  "statistics": {
+    "total_cves": 381069,
+    "days_in_range": 10216,
+    "total_days_with_data": 8611,
+    "average_per_active_day": 44.25,
+    "average_per_day": 37.3,
+    "peak_day": {"date": "2025-06-10", "count": 1412},
+    "average_cvss": 6.71,
+    "total_with_scores": 301234,
+    "date_range": {"start": "1999-01-01", "end": "2026-12-20"}
   },
-  "yearly_counts": {
-    "1999": 894,
-    "2000": 1020,
-    "2020": 18000,
-    "2021": 20000,
-    "2022": 25000,
-    "2023": 29000,
-    "2024": 28000
-  },
-  "cumulative_counts": {
-    "1999": 894,
-    "2000": 1914,
-    "2024": 303000
-  },
-  "growth_rates": {
-    "2020": 0.12,
-    "2021": 0.11,
-    "2022": 0.25,
-    "2023": 0.16,
-    "2024": -0.03
-  },
-  "projections": {
-    "2025": {
-      "low": 26000,
-      "mid": 30000,
-      "high": 35000
-    }
-  },
-  "milestones": [
-    {"count": 100000, "date": "2019-06-15"},
-    {"count": 200000, "date": "2022-03-20"},
-    {"count": 300000, "date": "2024-08-10"}
+  "daily_data": [
+    {"date": "2026-12-19", "value": 182, "avg_cvss": 6.8, "cvss_count": 120, "cvss_sum": 816.0},
+    {"date": "2026-12-20", "value": 0}
   ]
 }
 ```
+
+- Counts use the shared record population (see COUNTING.md), so a year here
+  sums to the same total as `cve_YYYY.json`.
+- CVSS uses one score per CVE: the newest CVSS version present, NVD's
+  `Primary` entry preferred. `average_cvss` is weighted by CVE, not by day.
+- The current-year file's statistics add `"year"` and omit `date_range`.
+
+### growth_analysis.json
+
+Year-over-year change. Completed years compare full years. The current year
+is compared through the last complete UTC day against the same calendar span of
+the previous year (29 February maps to the 28th).
+
+```json
+{
+  "generated_at": "2026-12-20T15:00:00Z",
+  "growth_data": [
+    {"year": 1999, "cves": 1541, "growth_rate": null, "growth_absolute": null,
+     "is_ytd": false, "growth_rate_3yr_avg": null},
+    {"year": 2025, "cves": 48152, "growth_rate": 20.1, "growth_absolute": 8061,
+     "is_ytd": false, "growth_rate_3yr_avg": 22.4},
+    {"year": 2026, "cves": 95210, "is_ytd": true,
+     "growth_rate": 98.2, "growth_absolute": 47003,
+     "ytd_through": "2026-12-19", "ytd_cves_through": 95028,
+     "prev_year_ytd_actual": 48025, "ytd_vs_prev_ytd": 98.2,
+     "ytd_absolute": 47003, "ytd_vs_prev_full": 97.7,
+     "projected_full_year": 96336, "growth_rate_3yr_avg": 98.2}
+  ],
+  "avg_annual_growth": 31.4,
+  "highest_growth_year": {"year": 2000, "growth_rate": 134.2},
+  "lowest_growth_year": {"year": 2010, "growth_rate": -20.5},
+  "current_year_ytd": {"...": "same object as the is_ytd row"}
+}
+```
+
+- Any figure that cannot be computed is `null`, never `0`: the first year has
+  no prior year, and on 1 January no complete day of the new year exists, so
+  `ytd_through`, the same-span comparison and the projection are all `null`.
+- `cves` for the current year includes the partial current day; `ytd_cves_through`
+  stops at `ytd_through`.
+- `cve_all.json`'s `yoy_growth_rate` is `ytd_vs_prev_ytd` from here, with
+  `yoy_through` alongside it.
 
 ### scoring_analysis.json
 

@@ -186,7 +186,7 @@ CVE.page(async (S) => {
     chart.rank('#d-vendor', ((y.vendors || {}).cpe_vendors || []).slice(0, 8)
       .map(v => ({ label: v.name, value: v.count })), { compact: true, name: `cve-icu-${yr}-vendors` });
     chart.rank('#d-cwe', ((y.cwe || {}).top_cwes || []).slice(0, 8)
-      .map(c => ({ label: c.cwe, value: c.count })), { compact: true, name: `cve-icu-${yr}-weaknesses` });
+      .map(c => ({ label: c.name || c.cwe, sub: c.name ? c.cwe : '', value: c.count })), { compact: true, name: `cve-icu-${yr}-weaknesses` });
     chart.rank('#d-status', ((y.metadata || {}).vulnerability_status || [])
       .map(s => ({ label: s.status, value: s.count })), { compact: true, name: `cve-icu-${yr}-status` });
 

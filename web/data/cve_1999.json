@@ -18,7 +18,8 @@
     },
     "daily_analysis": {
       "total_days": 256,
-      "avg_per_day": 3.49,
+      "avg_per_day": 2.45,
+      "avg_per_active_day": 3.49,
       "highest_day": {
         "date": "1999-01-01",
         "count": 112
@@ -431,12 +432,12 @@
     "v3.1": {
       "total": 9,
       "severity_distribution": {
-        "HIGH": 5,
-        "CRITICAL": 3,
-        "MEDIUM": 1
+        "MEDIUM": 2,
+        "HIGH": 4,
+        "CRITICAL": 3
       },
       "score_distribution": {
-        "7.3": 1,
+        "5.3": 1,
         "7.5": 2,
         "9.8": 3,
         "8.2": 1,
@@ -542,79 +543,98 @@
     "top_cwes": [
       {
         "cwe": "CWE-200",
-        "count": 9
+        "count": 9,
+        "name": "Information Exposure"
       },
       {
         "cwe": "CWE-20",
-        "count": 8
+        "count": 8,
+        "name": "Improper Input Validation"
       },
       {
         "cwe": "CWE-16",
-        "count": 6
+        "count": 6,
+        "name": "Configuration"
       },
       {
         "cwe": "CWE-119",
-        "count": 6
+        "count": 6,
+        "name": "Buffer Overflow"
       },
       {
         "cwe": "CWE-264",
-        "count": 6
+        "count": 6,
+        "name": "Permissions, Privileges, and Access Controls"
       },
       {
         "cwe": "CWE-287",
-        "count": 3
+        "count": 3,
+        "name": "Improper Authentication"
       },
       {
         "cwe": "CWE-94",
-        "count": 3
+        "count": 3,
+        "name": "Code Injection"
       },
       {
         "cwe": "CWE-255",
-        "count": 3
+        "count": 3,
+        "name": "Credentials Management Errors"
       },
       {
         "cwe": "CWE-59",
-        "count": 3
+        "count": 3,
+        "name": "Link Following"
       },
       {
         "cwe": "CWE-193",
-        "count": 2
+        "count": 2,
+        "name": "Off-by-one Error"
       },
       {
         "cwe": "CWE-19",
-        "count": 1
+        "count": 1,
+        "name": "Data Processing Errors"
       },
       {
         "cwe": "CWE-276",
-        "count": 1
+        "count": 1,
+        "name": "Incorrect Default Permissions"
       },
       {
         "cwe": "CWE-384",
-        "count": 1
+        "count": 1,
+        "name": "Session Fixation"
       },
       {
         "cwe": "CWE-120",
-        "count": 1
+        "count": 1,
+        "name": "Classic Buffer Overflow"
       },
       {
         "cwe": "CWE-362",
-        "count": 1
+        "count": 1,
+        "name": "Race Condition"
       },
       {
         "cwe": "CWE-346",
-        "count": 1
+        "count": 1,
+        "name": null
       },
       {
         "cwe": "CWE-665",
-        "count": 1
+        "count": 1,
+        "name": "Improper Initialization"
       },
       {
         "cwe": "CWE-772",
-        "count": 1
+        "count": 1,
+        "name": "Missing Release of Resource after Effective Lifetime"
       },
       {
         "cwe": "CWE-307",
-        "count": 1
+        "count": 1,
+        "name": "Excessive Authentication Attempts"
       }
     ]
   },
@@ -666,7 +686,7 @@
     ]
   },
   "processing_stats": {
-    "processed_at": "2026-10-01T09:54:55.017468",
+    "processed_at": "2026-12-20T16:23:36.646271",
     "data_source": "data/cache/nvd.json"
   }
 }

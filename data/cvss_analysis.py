@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -29,7 +29,7 @@ class CVSSAnalyzer:
     cache_dir: Path
     data_dir: Path
     quiet: bool = False
-    current_year: int = field(default_factory=lambda: datetime.now().year)
+    current_year: int = field(default_factory=lambda: datetime.now(UTC).year)
 
     def __post_init__(self) -> None:
         """Convert path arguments to Path objects if needed."""

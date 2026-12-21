@@ -20,7 +20,7 @@ import subprocess
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass, field
-from datetime import datetime
+from datetime import UTC, datetime
 from multiprocessing import cpu_count
 from pathlib import Path
 from typing import Any
@@ -67,10 +67,11 @@ class CVEV5Processor:
     cache_dir: Path
     data_dir: Path
     quiet: bool = False
-    current_year: int = field(default_factory=lambda: datetime.now().year)
+    current_year: int = field(default_factory=lambda: datetime.now(UTC).year)
     v5_cache_dir: Path = field(init=False)
     epss_mapping: dict[str, dict[str, float]] = field(default_factory=dict, init=False)
     kev_cve_set: set[str] = field(default_factory=set, init=False)
+    display_names: dict[str, str] = field(default_factory=dict, init=False)
 
     def __post_init__(self) -> None:
         """Convert paths and load threat intelligence data."""
@@ -78,9 +79,19 @@ class CVEV5Processor:
         self.cache_dir = Path(self.cache_dir)
         self.data_dir = Path(self.data_dir)
         self.v5_cache_dir = self.cache_dir / "cvelistV5"
+        self._load_display_names()
         # Load threat intelligence data
         self._load_epss_mapping()
         self._load_kev_set()
+
+    def _load_display_names(self) -> None:
+        """Org ID -> organization name, from the CNA registry name map."""
+        try:
+            with open(self.cache_dir / "cna_name_map.json", encoding="utf-8") as f:
+                data = json.load(f)
+            self.display_names = {k: v for k, v in data.items() if isinstance(v, str) and v.strip()}
+        except (OSError, json.JSONDecodeError, AttributeError) as e:
+            logger.debug(f"CNA name map unavailable: {e}")
 
     def _load_epss_mapping(self) -> None:
         """Load EPSS mapping from cache if available.
@@ -205,73 +216,64 @@ class CVEV5Processor:
             ],
         }
 
+    def _git(self, *args: str, timeout: int = 300) -> subprocess.CompletedProcess[str]:
+        """Run git inside the cvelistV5 checkout."""
+        return subprocess.run(
+            ["git", *args], cwd=self.v5_cache_dir, capture_output=True, text=True, timeout=timeout, check=False
+        )
+
+    def head_commit_time(self) -> str | None:
+        """ISO commit time of the checkout's HEAD: how current the publisher data is."""
+        try:
+            result = self._git("log", "-1", "--format=%cI", timeout=30)
+        except (subprocess.SubprocessError, OSError):
+            return None
+        return result.stdout.strip() or None if result.returncode == 0 else None
+
     def clone_or_update_cve_v5_repo(self) -> bool:
-        """Clone or update the CVE V5 repository with shallow clone"""
+        """Bring the shallow cvelistV5 checkout up to date with upstream main.
+
+        Fetches the new tip and resets onto it. The previous approach ran
+        ``git pull`` on a depth-1 clone, which routinely fails to merge, then
+        reset to the *stale* origin/main before trying again, and reported
+        success on a timeout, so publisher counts could silently come from an
+        old checkout. A failed fetch now keeps the existing checkout but says
+        so, and its age is recorded in repository_stats for the build to gate on.
+        """
         logger.info("  📥 Setting up CVE V5 repository...")
 
-        if self.v5_cache_dir.exists():
-            # Check if it's a valid git repository
-            git_dir = self.v5_cache_dir / ".git"
-            if not git_dir.exists():
+        if not (self.v5_cache_dir / ".git").exists():
+            if self.v5_cache_dir.exists():
                 logger.warning("    ⚠️ Invalid git repository, re-cloning...")
                 shutil.rmtree(self.v5_cache_dir)
-                return self._clone_fresh_repo()
-
-            logger.info("    🔄 Updating existing CVE V5 repository...")
-            try:
-                # First try a simple git pull (no --depth flag for existing repos)
-                result = subprocess.run(
-                    ["git", "pull", "origin", "main"],
-                    cwd=self.v5_cache_dir,
-                    capture_output=True,
-                    text=True,
-                    timeout=300,
-                )
-                if result.returncode == 0:
-                    logger.info("    ✅ Successfully updated CVE V5 repository")
-                    return True
-                else:
-                    # Try to reset and pull if there are conflicts
-                    logger.info("    🔄 Pull failed, trying reset and pull...")
-                    reset_result = subprocess.run(
-                        ["git", "reset", "--hard", "origin/main"],
-                        cwd=self.v5_cache_dir,
-                        capture_output=True,
-                        text=True,
-                        timeout=60,
-                    )
-                    if reset_result.returncode == 0:
-                        pull_result = subprocess.run(
-                            ["git", "pull", "origin", "main"],
-                            cwd=self.v5_cache_dir,
-                            capture_output=True,
-                            text=True,
-                            timeout=300,
-                        )
-                        if pull_result.returncode == 0:
-                            logger.info("    ✅ Successfully updated CVE V5 repository after reset")
-                            return True
-
-                    # Only re-clone as last resort
-                    logger.warning("    ⚠️ All update attempts failed, re-cloning as last resort...")
-                    logger.debug(f"    📝 Git pull error: {result.stderr}")
-                    shutil.rmtree(self.v5_cache_dir)
-                    return self._clone_fresh_repo()
-
-            except subprocess.TimeoutExpired:
-                logger.warning("    ⏰ Git pull timed out, repository may be up to date")
-                return True  # Don't re-clone on timeout, assume it's working
-            except (subprocess.SubprocessError, OSError) as e:
-                logger.warning(f"    ⚠️ Update failed with exception: {e}")
-                # Only re-clone if it's a critical error
-                if "not a git repository" in str(e).lower():
-                    shutil.rmtree(self.v5_cache_dir)
-                    return self._clone_fresh_repo()
-                else:
-                    logger.debug("    📝 Assuming repository is usable despite error")
-                    return True
-        else:
             return self._clone_fresh_repo()
+
+        try:
+            fetch = self._git("fetch", "--depth=1", "origin", "main")
+        except (subprocess.SubprocessError, OSError) as e:
+            logger.warning(f"    ⚠️ Fetch failed ({e}); using existing checkout from {self.head_commit_time()}")
+            return True
+
+        if fetch.returncode != 0:
+            logger.warning(
+                f"    ⚠️ Fetch failed ({fetch.stderr.strip()[:200]}); "
+                f"using existing checkout from {self.head_commit_time()}"
+            )
+            return True
+
+        try:
+            reset = self._git("reset", "--hard", "FETCH_HEAD", timeout=120)
+        except (subprocess.SubprocessError, OSError) as e:
+            reset = None
+            logger.warning(f"    ⚠️ Reset failed: {e}")
+
+        if reset is not None and reset.returncode == 0:
+            logger.info(f"    ✅ CVE V5 repository at {self.head_commit_time()}")
+            return True
+
+        logger.warning("    ⚠️ Could not reset checkout; re-cloning")
+        shutil.rmtree(self.v5_cache_dir)
+        return self._clone_fresh_repo()
 
     def _clone_fresh_repo(self) -> bool:
         """Clone fresh CVE V5 repository"""
@@ -1006,6 +1008,9 @@ class CVEV5Processor:
 
             cna_entry = {
                 "name": stats["assigner_short_name"] or org_id,
+                # The registry's organization name ("Microsoft Corporation"), for
+                # display; "name" stays the short name the CVE records carry.
+                "display_name": self.display_names.get(org_id) or stats["assigner_short_name"] or org_id,
                 "assigner_org_id": org_id,
                 "count": stats["count"],
                 "years_active": years_active_count,
@@ -1045,6 +1050,7 @@ class CVEV5Processor:
 
         # Update repo_stats with published count (not raw file count)
         repo_stats["total_cves"] = total_published_cves
+        repo_stats["head_commit_time"] = self.head_commit_time()
 
         # Create comprehensive analysis data structure
         comprehensive_data = {
@@ -1181,9 +1187,14 @@ class CVEV5Processor:
         # Process data from ALL years, filtering by publication date
         current_year_data = self.process_current_year_by_publication_date()
 
-        if not current_year_data:
-            logger.warning(f"  ⚠️ No CVEs published in {self.current_year} found")
+        if not (self.v5_cache_dir / "cves").exists():
+            logger.warning("  ⚠️ CVE V5 repository missing; cannot build current year CNA analysis")
             return None
+        if not current_year_data:
+            # Legitimate in the first hours of a year. Write an empty list rather
+            # than nothing: a missing file sends the build to the NVD fallback,
+            # which used to overwrite the V5-based all-time analysis as well.
+            logger.warning(f"  ⚠️ No CVEs published in {self.current_year} yet; writing an empty publisher list")
 
         # Load comprehensive analysis to get full CNA history for years_active calculation
         logger.info("    📊 Loading comprehensive analysis for full CNA history...")
@@ -1247,6 +1258,9 @@ class CVEV5Processor:
 
             cna_entry = {
                 "name": stats["assigner_short_name"] or org_id,
+                # The registry's organization name ("Microsoft Corporation"), for
+                # display; "name" stays the short name the CVE records carry.
+                "display_name": self.display_names.get(org_id) or stats["assigner_short_name"] or org_id,
                 "assigner_org_id": org_id,
                 "count": stats["count"],
                 "rank": 0,  # Will be set after sorting
@@ -1275,7 +1289,7 @@ class CVEV5Processor:
 
         # Create current year data structure
         current_year_analysis = {
-            "generated_at": datetime.now().isoformat(),
+            "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             "source": "CVE V5 List (Authoritative)",
             "year": self.current_year,
             "total_cnas": len(current_year_cnas),

@@ -14,7 +14,8 @@
 <meta property="og:title" content="{% block og_title %}CVE.ICU{% endblock %}">
 <meta property="og:description" content="{% block og_description %}Counts and statistics for every CVE published from 1999 to {{ current_year }}.{% endblock %}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://cve.icu">
+<meta property="og:url" content="{{ canonical_url or 'https://cve.icu/' }}">
+{% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
 <meta property="og:image" content="https://cve.icu/static/images/logo.png">
 
 <link rel="icon" type="image/png" href="static/images/logo.png">

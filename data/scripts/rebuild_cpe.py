@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 
 import jinja2
@@ -73,7 +73,7 @@ def main() -> bool:
     # Generate current year CPE analysis
     logger.info("Generating current year CPE analysis...")
     try:
-        current_year = datetime.now().year
+        current_year = datetime.now(UTC).year
         current_year_data = next((data for data in all_year_data if data.get("year") == current_year), {})
 
         current_cpe_analysis = cpe_analyzer.generate_current_year_cpe_analysis(current_year_data)
@@ -106,7 +106,7 @@ def main() -> bool:
         template = env.get_template("cpe.html")
 
         # Render CPE page
-        html_content = template.render(title="CPE Analysis - CVE.ICU", current_year=datetime.now().year)
+        html_content = template.render(title="CPE Analysis - CVE.ICU", current_year=datetime.now(UTC).year)
 
         # Save CPE page
         output_file = project_root / "web" / "cpe.html"
