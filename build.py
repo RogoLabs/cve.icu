@@ -478,6 +478,9 @@ class CVESiteBuilder:
                 f"  📅 {self.excluded_pre_1999:,} non-rejected CVEs published pre-1999 (excluded from year files)"
             )
 
+            # Only the year loop reads these; the analyzer itself lives to the end.
+            analyzer.release_threat_mappings()
+
             # Hand the already-parsed records to the other analyses, so the
             # 1.8 GB feed is decoded once per build rather than once per module.
             self.year_analyzer = analyzer
@@ -511,6 +514,8 @@ class CVESiteBuilder:
                     )
             else:
                 logger.error("  ❌ CVE V5 CNA analysis failed")
+            # Holds an EPSS lookup of its own; free it before the next one loads.
+            del v5_processor
 
         except (ImportError, json.JSONDecodeError, OSError, subprocess.SubprocessError) as e:
             logger.error(f"  ❌ Error generating CVE V5 CNA analysis: {e}")

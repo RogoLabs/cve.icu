@@ -32,6 +32,19 @@ except ImportError:  # pragma: no cover - depends on how the module is imported
 logger = get_logger(__name__)
 
 
+# How many CVEs the "most CPE entries" list names.
+LARGEST_CVES = 20
+
+
+@dataclass
+class CPETally:
+    """Vulnerable CPE matches over a set of CVEs."""
+
+    cpe_counts: Counter[str]
+    cves_with_cpes: int
+    largest_cves: list[tuple[str, int]]
+
+
 @dataclass
 class CPEAnalyzer:
     """Handles CPE-specific analysis and data processing"""
@@ -86,237 +99,135 @@ class CPEAnalyzer:
         if not self.quiet:
             logger.info("  🔍 Generating CPE analysis...")
 
-        # Process raw CVE data to extract CPE information
-        cpe_data = self._process_cpe_data_from_cache()
-
-        if not cpe_data:
+        tally = self._tally()
+        if not tally:
             logger.warning("  ⚠️  No CPE data found, generating minimal analysis")
             return self._generate_minimal_cpe_analysis()
 
-        # Analyze CPE patterns
-        cpe_counts = Counter(cpe_data["cpe_list"])
-        vendor_counts = Counter(cpe_data["vendor_list"])
-        # Keyed by vendor and product: the bare product name merges different
-        # vendors' products (Samsung's and Google's "android", Adobe's and SAP's "commerce").
-        product_counts = Counter(zip(cpe_data["vendor_list"], cpe_data["product_list"], strict=True))
-        type_counts = Counter(cpe_data["type_list"])
-
-        # Get top CPEs
-        top_cpes = []
-        for cpe, count in cpe_counts.most_common(50):
-            vendor = self.extract_cpe_vendor(cpe)
-            product = self.extract_cpe_product(cpe)
-            cpe_type = self.extract_cpe_type(cpe)
-
-            top_cpes.append(
-                {
-                    "cpe": cpe,
-                    "count": count,
-                    "vendor": vendor,
-                    "vendor_name": vendor_display_name(vendor),
-                    "product": product,
-                    "type": cpe_type,
-                }
-            )
-
-        # Get top vendors
-        top_vendors = [
-            {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "count": count}
-            for vendor, count in vendor_counts.most_common(20)
-        ]
-
-        # Get top products
-        top_products = [
-            {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "product": product, "count": count}
-            for (vendor, product), count in product_counts.most_common(20)
-        ]
-
-        # CPE type distribution
-        cpe_type_distribution = [
-            {"type": cpe_type, "count": count, "percentage": round(count / len(cpe_data["type_list"]) * 100, 1)}
-            for cpe_type, count in type_counts.most_common()
-        ]
-
-        # Calculate CVEs with most CPEs
-        cve_cpe_counts = Counter(cpe_data["cve_list"])
-        cves_with_most_cpes = []
-        for cve, cpe_count in cve_cpe_counts.most_common(20):
-            cves_with_most_cpes.append({"cve": cve, "cpe_count": cpe_count})
-
         cpe_analysis = {
             "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-            "total_unique_cpes": len(cpe_counts),
-            "total_cpe_entries": len(cpe_data["cpe_list"]),
-            "total_cves_with_cpes": len(set(cpe_data["cve_list"])),
-            "total_unique_vendors": len(vendor_counts),
-            "total_unique_products": len(product_counts),
-            "top_cpes": top_cpes,
-            "top_vendors": top_vendors,
-            "top_products": top_products,
-            "cpe_type_distribution": cpe_type_distribution,
-            "cves_with_most_cpes": cves_with_most_cpes,
-            "average_cpes_per_cve": round(len(cpe_data["cpe_list"]) / len(set(cpe_data["cve_list"])), 1)
-            if cpe_data["cve_list"]
-            else 0,
+            **self._summarize(tally, top_cpes=50, top_names=20),
         }
-
-        # Save to file
-        output_file = self.data_dir / "cpe_analysis.json"
-        with open(output_file, "w") as f:
+        with open(self.data_dir / "cpe_analysis.json", "w") as f:
             json.dump(cpe_analysis, f, indent=2)
 
-        logger.info(f"  ✅ Generated CPE analysis with {len(cpe_counts):,} unique CPEs")
+        logger.info(f"  ✅ Generated CPE analysis with {cpe_analysis['total_unique_cpes']:,} unique CPEs")
         return cpe_analysis
 
     def generate_current_year_cpe_analysis(self, current_year_data: dict[str, Any]) -> dict[str, Any]:
         """Generate current year CPE analysis"""
         logger.info("    🔍 Generating current year CPE analysis...")
 
-        # Process current year CPE data from cache
-        current_year_cpe_data = self._process_current_year_cpe_data()
-
-        if not current_year_cpe_data:
+        tally = self._tally(year=self.current_year)
+        if not tally:
             logger.warning(f"    ⚠️  No CPE data found for {self.current_year}")
             return {}
 
-        # Analyze current year CPE patterns
-        cpe_counts = Counter(current_year_cpe_data["cpe_list"])
-        vendor_counts = Counter(current_year_cpe_data["vendor_list"])
+        cpe_analysis = {
+            "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+            "year": self.current_year,
+            **self._summarize(tally, top_cpes=30, top_names=15),
+        }
+        with open(self.data_dir / "cpe_analysis_current_year.json", "w") as f:
+            json.dump(cpe_analysis, f, indent=2)
+
+        logger.info(
+            f"    ✅ Generated current year CPE analysis with {cpe_analysis['total_unique_cpes']:,} unique CPEs"
+        )
+        return cpe_analysis
+
+    def _summarize(self, tally: CPETally, top_cpes: int, top_names: int) -> dict[str, Any]:
+        """The published figures for one tally."""
+        # Vendors, products and types all follow from the CPE string, so they are
+        # added up from the unique strings rather than kept for every entry.
+        vendor_counts: Counter[str] = Counter()
         # Keyed by vendor and product: the bare product name merges different
         # vendors' products (Samsung's and Google's "android", Adobe's and SAP's "commerce").
-        product_counts = Counter(
-            zip(current_year_cpe_data["vendor_list"], current_year_cpe_data["product_list"], strict=True)
-        )
-        type_counts = Counter(current_year_cpe_data["type_list"])
-
-        # Get top CPEs for current year
-        top_cpes = []
-        for cpe, count in cpe_counts.most_common(30):
+        product_counts: Counter[tuple[str, str]] = Counter()
+        type_counts: Counter[str] = Counter()
+        for cpe, count in tally.cpe_counts.items():
             vendor = self.extract_cpe_vendor(cpe)
-            product = self.extract_cpe_product(cpe)
-            cpe_type = self.extract_cpe_type(cpe)
+            vendor_counts[vendor] += count
+            product_counts[(vendor, self.extract_cpe_product(cpe))] += count
+            type_counts[self.extract_cpe_type(cpe)] += count
+        entries = tally.cpe_counts.total()
 
-            top_cpes.append(
+        return {
+            "total_unique_cpes": len(tally.cpe_counts),
+            "total_cpe_entries": entries,
+            "total_cves_with_cpes": tally.cves_with_cpes,
+            "total_unique_vendors": len(vendor_counts),
+            "total_unique_products": len(product_counts),
+            "top_cpes": [
                 {
                     "cpe": cpe,
                     "count": count,
-                    "vendor": vendor,
+                    "vendor": (vendor := self.extract_cpe_vendor(cpe)),
                     "vendor_name": vendor_display_name(vendor),
-                    "product": product,
-                    "type": cpe_type,
+                    "product": self.extract_cpe_product(cpe),
+                    "type": self.extract_cpe_type(cpe),
                 }
-            )
-
-        # Get top vendors for current year
-        top_vendors = [
-            {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "count": count}
-            for vendor, count in vendor_counts.most_common(15)
-        ]
-
-        # Get top products for current year
-        top_products = [
-            {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "product": product, "count": count}
-            for (vendor, product), count in product_counts.most_common(15)
-        ]
-
-        # CPE type distribution for current year
-        cpe_type_distribution = [
-            {
-                "type": cpe_type,
-                "count": count,
-                "percentage": round(count / len(current_year_cpe_data["type_list"]) * 100, 1),
-            }
-            for cpe_type, count in type_counts.most_common()
-        ]
-
-        # Calculate CVEs with most CPEs for current year
-        cve_cpe_counts = Counter(current_year_cpe_data["cve_list"])
-        cves_with_most_cpes = []
-        for cve, cpe_count in cve_cpe_counts.most_common(20):
-            cves_with_most_cpes.append({"cve": cve, "cpe_count": cpe_count})
-
-        current_year_cpe_analysis = {
-            "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
-            "year": self.current_year,
-            "total_unique_cpes": len(cpe_counts),
-            "total_cpe_entries": len(current_year_cpe_data["cpe_list"]),
-            "total_cves_with_cpes": len(set(current_year_cpe_data["cve_list"])),
-            "total_unique_vendors": len(vendor_counts),
-            "total_unique_products": len(product_counts),
-            "top_cpes": top_cpes,
-            "top_vendors": top_vendors,
-            "top_products": top_products,
-            "cpe_type_distribution": cpe_type_distribution,
-            "cves_with_most_cpes": cves_with_most_cpes,
-            "average_cpes_per_cve": round(
-                len(current_year_cpe_data["cpe_list"]) / len(set(current_year_cpe_data["cve_list"])), 1
-            )
-            if current_year_cpe_data["cve_list"]
-            else 0,
+                for cpe, count in tally.cpe_counts.most_common(top_cpes)
+            ],
+            "top_vendors": [
+                {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "count": count}
+                for vendor, count in vendor_counts.most_common(top_names)
+            ],
+            "top_products": [
+                {"vendor": vendor, "vendor_name": vendor_display_name(vendor), "product": product, "count": count}
+                for (vendor, product), count in product_counts.most_common(top_names)
+            ],
+            "cpe_type_distribution": [
+                {"type": cpe_type, "count": count, "percentage": round(count / entries * 100, 1)}
+                for cpe_type, count in type_counts.most_common()
+            ],
+            "cves_with_most_cpes": [{"cve": cve, "cpe_count": count} for cve, count in tally.largest_cves],
+            "average_cpes_per_cve": round(entries / tally.cves_with_cpes, 1),
         }
 
-        # Save current year analysis
-        current_year_file = self.data_dir / "cpe_analysis_current_year.json"
-        with open(current_year_file, "w") as f:
-            json.dump(current_year_cpe_analysis, f, indent=2)
-
-        logger.info(f"    ✅ Generated current year CPE analysis with {len(cpe_counts)} unique CPEs")
-        return current_year_cpe_analysis
-
-    def _process_cpe_data_from_cache(self) -> dict[str, list[str]] | None:
-        """CPE entries across every counted CVE."""
-        return self._collect_cpe_data()
-
-    def _process_current_year_cpe_data(self) -> dict[str, list[str]] | None:
-        """CPE entries for CVEs published in the current year."""
-        return self._collect_cpe_data(year=self.current_year)
-
-    def _collect_cpe_data(self, year: int | None = None) -> dict[str, list[str]] | None:
-        """Walk vulnerable CPE matches on the site's counted records.
+    def _tally(self, year: int | None = None) -> CPETally | None:
+        """Count vulnerable CPE matches on the site's counted records.
 
         Reads the shared record source rather than re-parsing nvd.json, so
         rejected and pre-1999 records are excluded exactly as in the yearly
-        totals, and the feed is decoded once per build.
+        totals, and the feed is decoded once per build. Counts as it reads: a
+        list of all 2.7 million entries took hundreds of megabytes.
         """
         source = self.source or default_record_source(self.quiet)
-        cpe_list: list[str] = []
-        vendor_list: list[str] = []
-        product_list: list[str] = []
-        type_list: list[str] = []
-        cve_list: list[str] = []
+        cpe_counts: Counter[str] = Counter()
+        cves_with_cpes = 0
+        largest: list[tuple[str, int]] = []
 
         try:
             for cve_item, _pub in source.counted_records(year):
                 cve_data = cve_item.get("cve", cve_item)
-                cve_id = cve_data.get("id", "")
+                found = 0
                 for config in cve_data.get("configurations", []) or []:
                     for node in config.get("nodes", []) or []:
                         for cpe_match in node.get("cpeMatch", []) or []:
                             if not cpe_match.get("vulnerable", False):
                                 continue
                             if cpe_string := cpe_match.get("criteria", ""):
-                                cpe_list.append(cpe_string)
-                                cve_list.append(cve_id)
-                                vendor_list.append(self.extract_cpe_vendor(cpe_string))
-                                product_list.append(self.extract_cpe_product(cpe_string))
-                                type_list.append(self.extract_cpe_type(cpe_string))
+                                cpe_counts[cpe_string] += 1
+                                found += 1
+                if not found:
+                    continue
+                cves_with_cpes += 1
+                if len(largest) < LARGEST_CVES or found > largest[-1][1]:
+                    largest.append((cve_data.get("id", ""), found))
+                    # Stable, so equal counts stay in feed order.
+                    largest.sort(key=lambda row: row[1], reverse=True)
+                    del largest[LARGEST_CVES:]
         except (OSError, ValueError) as e:
             logger.error(f"    ❌ Could not read CVE records for CPE analysis: {e}")
             return None
 
-        if not cpe_list:
+        if not cpe_counts:
             return None
         if not self.quiet:
             scope = f" for {year}" if year else ""
-            logger.info(f"    ✅ Processed {len(cpe_list):,} CPE entries from {len(set(cve_list)):,} CVEs{scope}")
-
-        return {
-            "cpe_list": cpe_list,
-            "vendor_list": vendor_list,
-            "product_list": product_list,
-            "type_list": type_list,
-            "cve_list": cve_list,
-        }
+            logger.info(f"    ✅ Processed {cpe_counts.total():,} CPE entries from {cves_with_cpes:,} CVEs{scope}")
+        return CPETally(cpe_counts, cves_with_cpes, largest)
 
     def _generate_minimal_cpe_analysis(self) -> dict[str, Any]:
         """Generate minimal CPE analysis when no data is available"""

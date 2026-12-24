@@ -8,6 +8,8 @@ downloaded again for 2000, and carried on until the zero-year guard stopped it.
 
 from __future__ import annotations
 
+import hashlib
+import json
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -86,6 +88,24 @@ class TestNvdDownloadRetry:
             d.download_data(force=True)
         assert client.request_count == 3
         assert not d.cache_file.exists()
+
+    def test_a_failed_download_keeps_the_previous_file(self, tmp_path):
+        reset = [ResetMidStream(content=BODY) for _ in range(3)]
+        d, _ = make_downloader(tmp_path, reset)
+        d.cache_file.write_bytes(b"earlier snapshot")
+
+        assert d.download_data(force=True) == d.cache_file  # documented fallback to the old copy
+        assert d.cache_file.read_bytes() == b"earlier snapshot"
+        assert list(tmp_path.glob("*.part")) == []
+
+    def test_records_the_hash_of_what_was_written(self, tmp_path):
+        d, _ = make_downloader(tmp_path, [ok_response()])
+
+        d.download_data(force=True)
+
+        info = json.loads(d.cache_info_file.read_text())
+        assert info["file_hash"] == hashlib.sha256(BODY).hexdigest()
+        assert info["file_size"] == len(BODY)
 
     def test_does_not_retry_http_errors(self, tmp_path):
         d, client = make_downloader(tmp_path, [FakeHttpResponse(status_code=403)])

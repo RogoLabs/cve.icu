@@ -133,7 +133,6 @@ class AsyncCVEDownloader:
         cache_file: Path,
         source_name: str,
         force: bool = False,
-        is_binary: bool = False,
     ) -> DownloadResult:
         """Download a single file with caching support.
 
@@ -142,7 +141,6 @@ class AsyncCVEDownloader:
             cache_file: Path to save the file
             source_name: Human-readable name for logging
             force: Force download even if cache is valid
-            is_binary: Whether to save as binary (for gzip files)
 
         Returns:
             DownloadResult with success status and metadata
@@ -165,18 +163,23 @@ class AsyncCVEDownloader:
         if not self.quiet:
             logger.info(f"  🔽 Downloading {source_name}...")
 
+        tmp = cache_file.with_suffix(cache_file.suffix + ".part")
         try:
-            response = await self._client.get(url)
-            response.raise_for_status()
-
-            # Save content
-            if is_binary:
-                cache_file.write_bytes(response.content)
-            else:
-                cache_file.write_text(response.text, encoding="utf-8")
+            # To disk as it arrives (the feed is about 2 GB), replacing the cached
+            # copy only once complete.
+            size = 0
+            try:
+                async with self._client.stream("GET", url) as response:
+                    response.raise_for_status()
+                    with open(tmp, "wb") as f:
+                        async for chunk in response.aiter_bytes():
+                            f.write(chunk)
+                            size += len(chunk)
+                tmp.replace(cache_file)
+            finally:
+                tmp.unlink(missing_ok=True)
 
             duration = (datetime.now() - start_time).total_seconds()
-            size = len(response.content)
 
             if not self.quiet:
                 size_str = f"{size / (1024 * 1024):.2f} MB" if size > 1024 * 1024 else f"{size / 1024:.1f} KB"
@@ -241,7 +244,7 @@ class AsyncCVEDownloader:
 
     async def download_epss(self, force: bool = False) -> DownloadResult:
         """Download EPSS scores (gzipped CSV)."""
-        return await self._download_file(self.epss_url, self.epss_cache_file, "EPSS Scores", force, is_binary=True)
+        return await self._download_file(self.epss_url, self.epss_cache_file, "EPSS Scores", force)
 
     async def download_kev(self, force: bool = False) -> DownloadResult:
         """Download CISA KEV catalog."""
