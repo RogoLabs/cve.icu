@@ -72,10 +72,9 @@ publication date cannot appear on one page and not another.
 
 The feed is streamed, not loaded whole. `data/nvd_stream.py` reads one record
 at a time and keeps only the fields an analysis reads (descriptions,
-reference URLs, CPE version ranges and CVSS vectors are dropped), sharing
-identical pieces such as a CPE match across records. The kept records take
-about 1.4 GB, where loading the 2 GB file whole took 7.7 GB. A field that is
-not kept reads as missing, so a new analysis that needs one must add it to
+reference URLs, CPE version ranges and CVSS vectors are dropped). The kept
+records are held as compressed batches and unpacked a batch at a time, about
+40 MB where loading the 2 GB file whole took 7.7 GB. A field that is not kept reads as missing, so a new analysis that needs one must add it to
 `nvd_stream.py`; `tests/test_nvd_stream.py` checks that every extractor reads
 the same values from a slimmed record as from the full one.
 

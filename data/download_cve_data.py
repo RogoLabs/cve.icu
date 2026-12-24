@@ -58,6 +58,7 @@ MIN_RETAINED_FRACTION = 0.6
 # through (twice on 2026-10-30). Without a timeout a stalled read would hang
 # the job until Actions kills it; without retries one reset fails the build.
 NVD_READ_TIMEOUT = 120  # seconds, applied to connect and to each read
+NVD_PROGRESS_BYTES = 100 << 20  # how often the download logs its progress
 NVD_RETRY_DELAYS: tuple[float, ...] = (10, 30)  # sleeps between the 3 attempts
 
 
@@ -217,16 +218,9 @@ class CVEDataDownloader:
             logger.info(f"🔽 Downloading CVE data from {self.nvd_url}")
 
         try:
-            body, downloaded_size = self._fetch_nvd_with_retries()
-
-            # Write using data writer
-            self._data_writer.write_bytes(self.cache_file, body)
-            del body
-
-            # Hash once. Both the manifest check below and cache_info need the
-            # digest, and a second streaming pass over ~1.8GB is not free on a
-            # CI runner.
-            file_hash = self.calculate_file_hash_streaming(self.cache_file)
+            # Straight to disk, hashed on the way: the manifest check below and
+            # cache_info both need the digest.
+            downloaded_size, file_hash = self._fetch_nvd_with_retries()
 
             # Verify the object against the producer's manifest before we treat
             # it as usable. Returns the manifest the bytes actually match, which
@@ -267,7 +261,7 @@ class CVEDataDownloader:
             logger.error(f"❌ File or JSON error during download: {e}")
             raise
 
-    def _fetch_nvd_with_retries(self) -> tuple[bytes, int]:
+    def _fetch_nvd_with_retries(self) -> tuple[int, str]:
         """Fetch nvd.json, retrying transient network failures.
 
         Each attempt starts from byte zero rather than resuming with a Range
@@ -282,39 +276,44 @@ class CVEDataDownloader:
                 time.sleep(delay)
         return self._fetch_nvd()
 
-    def _fetch_nvd(self) -> tuple[bytes, int]:
-        """One attempt at downloading nvd.json. Returns the body and its size."""
+    def _fetch_nvd(self) -> tuple[int, str]:
+        """One attempt at downloading nvd.json. Returns its size and SHA-256.
+
+        Written to a .part file that replaces the cache only once complete, so a
+        failed attempt leaves any earlier download as it was. The body never
+        sits in memory: collecting its 2 GB there held two copies at the join.
+        """
         response = self._http_client.get(self.nvd_url, timeout=NVD_READ_TIMEOUT, stream=True)
         response.raise_for_status()
 
-        # Get file size for progress tracking
         total_size = int(response.headers.get("content-length", 0))
         downloaded_size = 0
+        next_report = NVD_PROGRESS_BYTES
+        sha256 = hashlib.sha256()
+        tmp = self.cache_file.with_suffix(self.cache_file.suffix + ".part")
 
-        # Download with progress updates - collect chunks then write
-        chunks: list[bytes] = []
-        for chunk in response.iter_content(chunk_size=8192):
-            if chunk:
-                chunks.append(chunk)
-                downloaded_size += len(chunk)
+        try:
+            with open(tmp, "wb") as f:
+                for chunk in response.iter_content(chunk_size=1 << 20):
+                    f.write(chunk)
+                    sha256.update(chunk)
+                    downloaded_size += len(chunk)
+                    if downloaded_size >= next_report:
+                        next_report += NVD_PROGRESS_BYTES
+                        logger.debug(f"  📥 Downloaded {downloaded_size >> 20}MB / {total_size >> 20}MB")
 
-                # Show progress every 10MB
-                if downloaded_size % (10 * 1024 * 1024) == 0 or downloaded_size == total_size:
-                    if total_size > 0:
-                        progress = (downloaded_size / total_size) * 100
-                        logger.debug(
-                            f"  📥 Downloaded {downloaded_size // (1024 * 1024)}MB / {total_size // (1024 * 1024)}MB ({progress:.1f}%)"
-                        )
+            # A dropped connection previously produced a short file that was
+            # written and reported as a success. content-length is advisory,
+            # but when the server sends one, a mismatch means truncation.
+            if total_size and downloaded_size != total_size:
+                raise TruncatedDownloadError(
+                    f"Truncated download: received {downloaded_size:,} of {total_size:,} bytes declared by content-length"
+                )
+            tmp.replace(self.cache_file)
+        finally:
+            tmp.unlink(missing_ok=True)
 
-        # A dropped connection previously produced a short file that was
-        # written and reported as a success. content-length is advisory,
-        # but when the server sends one, a mismatch means truncation.
-        if total_size and downloaded_size != total_size:
-            raise TruncatedDownloadError(
-                f"Truncated download: received {downloaded_size:,} of {total_size:,} bytes declared by content-length"
-            )
-
-        return b"".join(chunks), downloaded_size
+        return downloaded_size, sha256.hexdigest()
 
     def download_cna_mapping_files(self) -> None:
         """Download CNA mapping files for proper name resolution"""

@@ -237,3 +237,43 @@ class TestParallelDownloadBehavior:
         assert results[0] == "ok"
         assert isinstance(results[1], ValueError)
         assert results[2] == "ok"
+
+
+class TestAsyncDownloadToDisk:
+    """The body goes to disk as it arrives and only a complete one is kept."""
+
+    def run(self, tmp_path, handler):
+        import httpx
+        from async_downloader import AsyncCVEDownloader
+
+        d = AsyncCVEDownloader(cache_dir=tmp_path, quiet=True)
+
+        async def go():
+            async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+                d._client = client
+                return await d._download_file("https://example.com/f", tmp_path / "f.json", "F", force=True)
+
+        return asyncio.run(go())
+
+    def test_writes_the_body(self, tmp_path):
+        import httpx
+
+        result = self.run(tmp_path, lambda _request: httpx.Response(200, content=b'{"a": "\xc3\xa9"}'))
+        assert result.success
+        assert result.size_bytes == 11
+        assert (tmp_path / "f.json").read_bytes() == b'{"a": "\xc3\xa9"}'
+
+    def test_a_broken_download_keeps_the_previous_file(self, tmp_path):
+        import httpx
+
+        class Broken(httpx.AsyncByteStream):
+            async def __aiter__(self):
+                yield b"partial"
+                raise httpx.ReadError("reset")
+
+        (tmp_path / "f.json").write_bytes(b"earlier")
+        result = self.run(tmp_path, lambda _request: httpx.Response(200, stream=Broken()))
+        assert result.from_cache
+        assert result.error
+        assert (tmp_path / "f.json").read_bytes() == b"earlier"
+        assert list(tmp_path.glob("*.part")) == []

@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter, defaultdict
-from collections.abc import Iterator
+from collections.abc import Collection, Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from functools import lru_cache
@@ -36,9 +36,9 @@ except ImportError:  # pragma: no cover - depends on how the module is imported
 
 
 try:
-    from nvd_stream import slim_record, stream_records
+    from nvd_stream import PackedRecords, slim_record, stream_records
 except ImportError:  # pragma: no cover - depends on how the module is imported
-    from data.nvd_stream import slim_record, stream_records
+    from data.nvd_stream import PackedRecords, slim_record, stream_records
 
 try:
     from data.logging_config import get_logger
@@ -130,7 +130,7 @@ class CVEYearsAnalyzer:
     year_data_cache: dict[int, dict[str, Any]] = field(default_factory=dict)
     cna_list: dict[str, Any] = field(default_factory=dict)
     cna_name_map: dict[str, str] = field(default_factory=dict)
-    year_cve_buckets: dict[int, list[tuple[dict[str, Any], datetime]]] = field(default_factory=dict)
+    year_cve_buckets: Mapping[int, Collection[tuple[dict[str, Any], datetime]]] = field(default_factory=dict)
     year_buckets_built: bool = False
     epss_mapping: dict[str, dict[str, Any]] = field(default_factory=dict)
     kev_mapping: dict[str, bool] = field(default_factory=dict)
@@ -327,13 +327,14 @@ class CVEYearsAnalyzer:
 
         Records are slimmed as they are read (nvd_stream.slim_record) and only
         CVE- identifiers that are not rejected and have a publication date are
-        kept, so the full feed is never in memory at once.
+        kept, compressed (nvd_stream.PackedRecords), so neither the full feed nor
+        the full set of kept records is ever in memory as objects.
         """
         if self.year_buckets_built:
             return
 
         self.ensure_data_loaded()
-        buckets: defaultdict[int, list[tuple[dict[str, Any], datetime]]] = defaultdict(list)
+        buckets: defaultdict[int, PackedRecords] = defaultdict(PackedRecords)
         if self.data_file is None:
             self.year_cve_buckets = {}
             self.year_buckets_built = True
@@ -356,6 +357,8 @@ class CVEYearsAnalyzer:
 
             buckets[pub_date.year].append((slim_record(raw), pub_date))
 
+        for bucket in buckets.values():
+            bucket.flush()
         self.year_cve_buckets = dict(buckets)
         self.year_buckets_built = True
         if not self.quiet:
@@ -395,6 +398,12 @@ class CVEYearsAnalyzer:
             self.kev_mapping = {}
 
         self.threat_mappings_loaded = True
+
+    def release_threat_mappings(self) -> None:
+        """Free the EPSS and KEV lookups; they reload if another year is processed."""
+        self.epss_mapping = {}
+        self.kev_mapping = {}
+        self.threat_mappings_loaded = False
 
     def process_year_data(self, year: int) -> dict[str, Any]:
         """Process CVE data for a specific year"""

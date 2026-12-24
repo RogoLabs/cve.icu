@@ -18,6 +18,7 @@ import re
 import shutil
 import subprocess
 from collections import defaultdict
+from collections.abc import Iterator
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -332,8 +333,7 @@ class CVEV5Processor:
                 year_cve_count = 0
                 for subdir in year_dir.iterdir():
                     if subdir.is_dir():
-                        cve_files = list(subdir.glob("CVE-*.json"))
-                        year_cve_count += len(cve_files)
+                        year_cve_count += sum(1 for _ in subdir.glob("CVE-*.json"))
                 stats["total_cves"] += year_cve_count
 
         return stats
@@ -665,6 +665,16 @@ class CVEV5Processor:
             logger.warning(f"    ⚠️ Error parsing {cve_file_path}: {e}")
             return None
 
+    @staticmethod
+    def _iter_cve_files(cves_dir: Path) -> Iterator[Path]:
+        """Every CVE record file, one directory at a time: a list of all
+        450,000 paths would take a few hundred megabytes."""
+        for year_dir in sorted(cves_dir.iterdir()):
+            if year_dir.is_dir() and year_dir.name.isdigit():
+                for subdir in year_dir.iterdir():
+                    if subdir.is_dir():
+                        yield from subdir.glob("CVE-*.json")
+
     def process_all_cves_single_pass(self, use_parallel: bool = True):
         """Process ALL CVE records in a single pass, tracking by publication year.
 
@@ -798,7 +808,6 @@ class CVEV5Processor:
         all_cna_stats = defaultdict(
             lambda: {
                 "count": 0,
-                "cves": [],
                 "first_date": None,
                 "last_date": None,
                 "first_year": None,
@@ -813,20 +822,8 @@ class CVEV5Processor:
             }
         )
 
-        # Collect all CVE files from all year directories
-        all_cve_files = []
-
-        for year_dir in sorted(cves_dir.iterdir()):
-            if year_dir.is_dir() and year_dir.name.isdigit():
-                for subdir in year_dir.iterdir():
-                    if subdir.is_dir():
-                        all_cve_files.extend(subdir.glob("CVE-*.json"))
-
-        total_files = len(all_cve_files)
-        print(f"  📊 Found {total_files} total CVE files to process")
-
         processed = 0
-        for cve_file in all_cve_files:
+        for cve_file in self._iter_cve_files(cves_dir):
             cve_record = self.parse_cve_v5_record(cve_file)
             if cve_record and cve_record["assigner_org_id"]:
                 org_id = cve_record["assigner_org_id"]
@@ -843,7 +840,6 @@ class CVEV5Processor:
 
                 # Update CNA statistics
                 all_cna_stats[org_id]["count"] += 1
-                all_cna_stats[org_id]["cves"].append(cve_id)
                 all_cna_stats[org_id]["assigner_org_id"] = org_id
                 all_cna_stats[org_id]["assigner_short_name"] = cve_record["assigner_short_name"]
 
@@ -874,7 +870,7 @@ class CVEV5Processor:
 
             processed += 1
             if processed % 10000 == 0:
-                print(f"    📈 Processed {processed}/{total_files} files...")
+                print(f"    📈 Processed {processed} files...")
 
         print(f"  ✅ Processed {processed} CVE files, found {len(all_cna_stats)} unique CNAs")
         return dict(all_cna_stats)

@@ -103,8 +103,10 @@ class TestCpe:
             ]
         )
         cpe = CPEAnalyzer(tmp_path, tmp_path, tmp_path, quiet=True, current_year=2021, source=source)
-        assert cpe._process_cpe_data_from_cache()["vendor_list"] == ["acme", "acme"]
-        assert cpe._process_current_year_cpe_data()["product_list"] == ["os"]
+        vendors = cpe.generate_cpe_analysis([])["top_vendors"]
+        assert [(v["vendor"], v["count"]) for v in vendors] == [("acme", 2)]
+        products = cpe.generate_current_year_cpe_analysis({})["top_products"]
+        assert [(p["product"], p["count"]) for p in products] == [("os", 1)]
 
 
 class TestCwe:
@@ -133,3 +135,22 @@ class TestCwe:
         assert result["total_unique_cwes"] == 2
         top = result["top_cwes"][0]
         assert (top["id"], top["count"], top["description"]) == ("79", 2, "Cross-site Scripting (XSS)")
+
+
+class TestCpeTally:
+    def test_largest_cves_are_ranked_with_ties_in_feed_order(self, tmp_path):
+        def rec(n: int, entries: int) -> dict:
+            r = record(f"CVE-2020-{n:04d}", "2020-01-01T00:00:00")
+            match = {"vulnerable": True, "criteria": "cpe:2.3:a:ibm:db2:1:*:*:*:*:*:*:*"}
+            r["cve"]["configurations"] = [{"nodes": [{"cpeMatch": [match] * entries}]}]
+            return r
+
+        sizes = [1, 3, 2] * 10  # more CVEs than the list holds, many tied
+        source = FakeSource([rec(i, n) for i, n in enumerate(sizes)])
+        result = CPEAnalyzer(tmp_path, tmp_path, tmp_path, quiet=True, source=source).generate_cpe_analysis([])
+
+        expected = sorted(enumerate(sizes), key=lambda row: -row[1])[:20]
+        assert result["cves_with_most_cpes"] == [{"cve": f"CVE-2020-{i:04d}", "cpe_count": n} for i, n in expected]
+        assert result["total_cpe_entries"] == sum(sizes)
+        assert result["total_cves_with_cpes"] == 30
+        assert result["cpe_type_distribution"] == [{"type": "Application", "count": 60, "percentage": 100.0}]

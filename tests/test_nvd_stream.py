@@ -10,7 +10,7 @@ import pytest
 from cpe_analysis import CPEAnalyzer
 from cve_years import CVEYearsAnalyzer, best_cvss_score
 from cwe_analysis import CWEAnalyzer, record_cwes
-from nvd_stream import slim_record, stream_records
+from nvd_stream import PackedRecords, slim_record, stream_records
 
 
 def full_record(cve_id: str = "CVE-2026-0001", status: str = "Analyzed") -> dict:
@@ -152,13 +152,6 @@ class TestSlimRecord:
         slim_record(raw)
         assert raw == before
 
-    def test_identical_pieces_are_shared(self):
-        a = slim_record(full_record("CVE-2026-0001"))["cve"]
-        b = slim_record(full_record("CVE-2026-0002"))["cve"]
-        assert a["configurations"][0] is b["configurations"][0]
-        assert a["metrics"]["cvssMetricV31"][0] is b["metrics"]["cvssMetricV31"][0]
-        assert a["references"][0] is b["references"][0]
-
     def test_every_extractor_reads_the_same_values(self):
         """The guarantee slimming rests on: nothing an analysis reads changes."""
         raw = full_record()
@@ -197,9 +190,31 @@ class TestSlimRecord:
             out.mkdir()
             cpe = CPEAnalyzer(out, out, out, quiet=True, current_year=2026, source=Source(records))
             cwe = CWEAnalyzer(out, out, out, quiet=True, current_year=2026, source=Source(records))
-            return cpe._collect_cpe_data(), cwe._tally()
+            return cpe._tally(), cwe._tally()
 
         assert run(raws, tmp_path / "full") == run([slim_record(r) for r in raws], tmp_path / "slim")
+
+
+class TestPackedRecords:
+    @pytest.mark.parametrize("count", [0, 1, 499, 500, 501, 1203])
+    @pytest.mark.parametrize("flush", [True, False])
+    def test_returns_every_row_in_order(self, count, flush):
+        rows = [(slim_record(full_record(f"CVE-2026-{i:04d}")), datetime(2026, 1, 1, i % 24)) for i in range(count)]
+        packed = PackedRecords()
+        for row in rows:
+            packed.append(row)
+        if flush:
+            packed.flush()
+        assert len(packed) == count
+        assert list(packed) == rows
+        assert list(packed) == rows  # readable more than once
+
+    def test_changing_a_read_record_does_not_change_the_store(self):
+        packed = PackedRecords()
+        packed.append((slim_record(full_record()), datetime(2026, 1, 1)))
+        packed.flush()
+        next(iter(packed))[0]["cve"].clear()
+        assert next(iter(packed))[0]["cve"]["id"] == "CVE-2026-0001"
 
 
 class TestYearBuckets:
