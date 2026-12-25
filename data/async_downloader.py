@@ -21,7 +21,6 @@ from __future__ import annotations
 import asyncio
 import csv
 import gzip
-import hashlib
 import json
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
@@ -88,6 +87,9 @@ class AsyncCVEDownloader:
     kev_url: str = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 
     _client: Any = field(default=None, init=False, repr=False)
+    # The manifest the downloaded feed matches: a newer one than was asked for
+    # when a publish landed mid-download, None when nothing was verified.
+    accepted_manifest: dict[str, Any] | None = field(default=None, init=False, repr=False)
 
     def __post_init__(self) -> None:
         """Ensure cache directory exists."""
@@ -218,21 +220,42 @@ class AsyncCVEDownloader:
                 error=error_msg,
             )
 
-    async def download_nvd(self, force: bool = False) -> DownloadResult:
-        """Download NVD CVE database."""
-        result = await self._download_file(self.nvd_url, self.nvd_file, "NVD CVE Data", force)
+    async def download_nvd(self, force: bool = False, manifest: dict[str, Any] | None = None) -> DownloadResult:
+        """Download the NVD feed with CVEDataDownloader, in a worker thread.
 
-        # Update cache info if successful
-        if result.success and not result.from_cache:
-            cache_info = {
-                "download_time": datetime.now().isoformat(),
-                "file_size": result.size_bytes,
-                "file_hash": self._calculate_hash(self.nvd_file),
-                "source_url": self.nvd_url,
-            }
-            self.cache_info_file.write_text(json.dumps(cache_info, indent=2))
+        That is the download the build itself uses: it retries, checks the bytes
+        against the producer's manifest and writes cache_info.json. A separate
+        copy here stamped cache_info with local time, which the build reads as
+        UTC, so west of Greenwich every refresh was downloaded a second time.
+        """
+        from download_cve_data import CVEDataDownloader
 
-        return result
+        downloader = CVEDataDownloader(cache_dir=self.cache_dir, quiet=self.quiet)
+        downloader.nvd_url = self.nvd_url
+        start_time = datetime.now()
+
+        def modified() -> int | None:
+            return self.nvd_file.stat().st_mtime_ns if self.nvd_file.exists() else None
+
+        before = modified()
+        try:
+            path = await asyncio.to_thread(downloader.download_data, force=force, manifest=manifest)
+        except (OSError, ValueError) as e:  # requests' exceptions are OSErrors
+            return DownloadResult(
+                source="NVD CVE Data",
+                success=False,
+                duration_seconds=(datetime.now() - start_time).total_seconds(),
+                error=str(e),
+            )
+        self.accepted_manifest = downloader.accepted_manifest
+        return DownloadResult(
+            source="NVD CVE Data",
+            success=True,
+            path=path,
+            size_bytes=path.stat().st_size,
+            duration_seconds=(datetime.now() - start_time).total_seconds(),
+            from_cache=modified() == before,
+        )
 
     async def download_cna_list(self, force: bool = False) -> DownloadResult:
         """Download CNA organization list."""
@@ -250,7 +273,9 @@ class AsyncCVEDownloader:
         """Download CISA KEV catalog."""
         return await self._download_file(self.kev_url, self.kev_cache_file, "KEV Catalog", force)
 
-    async def download_all_sources(self, force: bool = False) -> dict[str, DownloadResult]:
+    async def download_all_sources(
+        self, force: bool = False, manifest: dict[str, Any] | None = None
+    ) -> dict[str, DownloadResult]:
         """Download all data sources in parallel.
 
         This is the main method that provides ~3x speedup by running
@@ -258,6 +283,7 @@ class AsyncCVEDownloader:
 
         Args:
             force: Force download even if caches are valid
+            manifest: Producer manifest to verify the NVD feed against
 
         Returns:
             Dict mapping source names to DownloadResult objects
@@ -269,7 +295,7 @@ class AsyncCVEDownloader:
 
         # Run all downloads in parallel
         results = await asyncio.gather(
-            self.download_nvd(force),
+            self.download_nvd(force, manifest),
             self.download_cna_list(force),
             self.download_cna_name_map(force),
             self.download_epss(force),
@@ -306,15 +332,6 @@ class AsyncCVEDownloader:
             logger.info(f"  ⏱️  Total time: {total_duration:.1f}s")
 
         return results_dict
-
-    def _calculate_hash(self, file_path: Path) -> str:
-        """Calculate SHA256 hash of file."""
-        # Chunked: the feed is about 2 GB, too much to hold just to hash it.
-        hash_sha256 = hashlib.sha256()
-        with open(file_path, "rb") as fh:
-            for chunk in iter(lambda: fh.read(8 << 20), b""):
-                hash_sha256.update(chunk)
-        return hash_sha256.hexdigest()
 
     def parse_epss(self) -> dict[str, dict[str, float]] | None:
         """Parse EPSS CSV into JSON mapping.
@@ -407,7 +424,9 @@ class AsyncCVEDownloader:
             logger.warning(f"  ⚠️  KEV parse failed: {e}")
             return None
 
-    def download_all_sync(self, force: bool = False) -> dict[str, DownloadResult]:
+    def download_all_sync(
+        self, force: bool = False, manifest: dict[str, Any] | None = None
+    ) -> dict[str, DownloadResult]:
         """Synchronous wrapper for download_all_sources().
 
         Use this when you need to call from non-async code.
@@ -419,7 +438,7 @@ class AsyncCVEDownloader:
 
         async def _run() -> dict[str, DownloadResult]:
             async with self as dl:
-                return await dl.download_all_sources(force)
+                return await dl.download_all_sources(force, manifest)
 
         return asyncio.run(_run())
 
