@@ -225,7 +225,13 @@ class CVEDataDownloader:
             # Verify the object against the producer's manifest before we treat
             # it as usable. Returns the manifest the bytes actually match, which
             # is a newer one when we raced a publish. Raises on a real mismatch.
-            manifest = self.verify_download_against_manifest(manifest, downloaded_size, file_hash)
+            try:
+                manifest = self.verify_download_against_manifest(manifest, downloaded_size, file_hash)
+            except (OSError, ValueError):
+                # cache_info may still vouch for the file these bytes replaced,
+                # so leaving them would let the next build use them unverified.
+                self.cache_file.unlink(missing_ok=True)
+                raise
             self.accepted_manifest = manifest
 
             # Save cache info using data writer

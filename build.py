@@ -233,9 +233,9 @@ class CVESiteBuilder:
         """
         self.print_verbose("📥 Refreshing CVE data from all sources...")
 
-        # The async path downloads nvd.json directly, bypassing the manifest
-        # gate in CVEDataDownloader.ensure_data_available(). Run the same checks
-        # here so a manual --refresh-data cannot skip verification.
+        # The refresh does not go through CVEDataDownloader.ensure_data_available(),
+        # which holds the manifest gate. Run the same checks here so a manual
+        # --refresh-data cannot skip verification.
         source_manifest = self.verify_source_manifest(accept_baseline=accept_baseline)
 
         try:
@@ -243,23 +243,27 @@ class CVESiteBuilder:
                 cache_dir=self.cache_dir,
                 quiet=self.quiet,
             )
-            results = downloader.download_all_sync(force=force)
-
-            # Record the manifest only after the download it describes succeeded.
-            if source_manifest is not None:
-                from download_cve_data import CVEDataDownloader
-
-                CVEDataDownloader(cache_dir=self.cache_dir, quiet=self.quiet).persist_accepted_manifest(source_manifest)
-
-            # Parse supplemental data
-            downloader.parse_epss()
-            downloader.parse_kev()
+            results = downloader.download_all_sync(force=force, manifest=source_manifest)
 
             # Check for critical failures (NVD is required)
             nvd_result = results.get("nvd")
             if not nvd_result or not nvd_result.success:
-                logger.error("❌ NVD download failed - cannot proceed")
+                reason = nvd_result.error if nvd_result else "no result"
+                logger.error(f"❌ NVD download failed - cannot proceed: {reason}")
                 return False
+
+            # Record the manifest the downloaded bytes match, which is a newer
+            # one than we gated when a publish landed mid-download.
+            if downloader.accepted_manifest is not None:
+                from download_cve_data import CVEDataDownloader
+
+                CVEDataDownloader(cache_dir=self.cache_dir, quiet=self.quiet).persist_accepted_manifest(
+                    downloader.accepted_manifest
+                )
+
+            # Parse supplemental data
+            downloader.parse_epss()
+            downloader.parse_kev()
 
             # Log summary
             successful = sum(1 for r in results.values() if r.success)
@@ -1576,8 +1580,8 @@ class CVESiteBuilder:
         info = self.source_provenance()
         age_hours = info.get("source_age_hours")
         if age_hours is None:
-            # cache_info files written before source_last_run existed, and
-            # those from the async download path, carry no producer timestamp.
+            # cache_info files written before source_last_run existed, or when
+            # the producer's manifest was unavailable, carry no timestamp for it.
             # There is nothing to measure, so say so rather than guessing.
             logger.warning("  ⚠️  Could not determine source age from cache info")
             return
