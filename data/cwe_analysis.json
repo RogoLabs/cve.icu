@@ -1,0 +1,5863 @@
+{
+  "generated_at": "2026-12-26T16:48:44.275799Z",
+  "total_cves_with_cwe": 369912,
+  "total_cves": 433916,
+  "total_cwe_assignments": 413715,
+  "total_unique_cwes": 816,
+  "top_cwes": [
+    {
+      "id": "79",
+      "cwe": "CWE-79",
+      "count": 52474,
+      "description": "Cross-site Scripting (XSS)",
+      "name": "CWE-79: Cross-site Scripting (XSS)"
+    },
+    {
+      "id": "89",
+      "cwe": "CWE-89",
+      "count": 22369,
+      "description": "SQL Injection",
+      "name": "CWE-89: SQL Injection"
+    },
+    {
+      "id": "787",
+      "cwe": "CWE-787",
+      "count": 16263,
+      "description": "Out-of-bounds Write",
+      "name": "CWE-787: Out-of-bounds Write"
+    },
+    {
+      "id": "119",
+      "cwe": "CWE-119",
+      "count": 14902,
+      "description": "Buffer Overflow",
+      "name": "CWE-119: Buffer Overflow"
+    },
+    {
+      "id": "20",
+      "cwe": "CWE-20",
+      "count": 14083,
+      "description": "Improper Input Validation",
+      "name": "CWE-20: Improper Input Validation"
+    },
+    {
+      "id": "862",
+      "cwe": "CWE-862",
+      "count": 13649,
+      "description": "Missing Authorization",
+      "name": "CWE-862: Missing Authorization"
+    },
+    {
+      "id": "200",
+      "cwe": "CWE-200",
+      "count": 12679,
+      "description": "Information Exposure",
+      "name": "CWE-200: Information Exposure"
+    },
+    {
+      "id": "22",
+      "cwe": "CWE-22",
+      "count": 11926,
+      "description": "Path Traversal",
+      "name": "CWE-22: Path Traversal"
+    },
+    {
+      "id": "125",
+      "cwe": "CWE-125",
+      "count": 11512,
+      "description": "Out-of-bounds Read",
+      "name": "CWE-125: Out-of-bounds Read"
+    },
+    {
+      "id": "416",
+      "cwe": "CWE-416",
+      "count": 11191,
+      "description": "Use After Free",
+      "name": "CWE-416: Use After Free"
+    },
+    {
+      "id": "352",
+      "cwe": "CWE-352",
+      "count": 10322,
+      "description": "Cross-Site Request Forgery (CSRF)",
+      "name": "CWE-352: Cross-Site Request Forgery (CSRF)"
+    },
+    {
+      "id": "284",
+      "cwe": "CWE-284",
+      "count": 9611,
+      "description": "Improper Access Control",
+      "name": "CWE-284: Improper Access Control"
+    },
+    {
+      "id": "94",
+      "cwe": "CWE-94",
+      "count": 8081,
+      "description": "Code Injection",
+      "name": "CWE-94: Code Injection"
+    },
+    {
+      "id": "78",
+      "cwe": "CWE-78",
+      "count": 7863,
+      "description": "OS Command Injection",
+      "name": "CWE-78: OS Command Injection"
+    },
+    {
+      "id": "476",
+      "cwe": "CWE-476",
+      "count": 6303,
+      "description": "NULL Pointer Dereference",
+      "name": "CWE-476: NULL Pointer Dereference"
+    },
+    {
+      "id": "863",
+      "cwe": "CWE-863",
+      "count": 6290,
+      "description": "Incorrect Authorization",
+      "name": "CWE-863: Incorrect Authorization"
+    },
+    {
+      "id": "74",
+      "cwe": "CWE-74",
+      "count": 6087,
+      "description": "Injection",
+      "name": "CWE-74: Injection"
+    },
+    {
+      "id": "287",
+      "cwe": "CWE-287",
+      "count": 5820,
+      "description": "Improper Authentication",
+      "name": "CWE-287: Improper Authentication"
+    },
+    {
+      "id": "264",
+      "cwe": "CWE-264",
+      "count": 5517,
+      "description": "Permissions, Privileges, and Access Controls",
+      "name": "CWE-264: Permissions, Privileges, and Access Controls"
+    },
+    {
+      "id": "918",
+      "cwe": "CWE-918",
+      "count": 4790,
+      "description": "Server-Side Request Forgery (SSRF)",
+      "name": "CWE-918: Server-Side Request Forgery (SSRF)"
+    },
+    {
+      "id": "434",
+      "cwe": "CWE-434",
+      "count": 4765,
+      "description": "Unrestricted Upload of File with Dangerous Type",
+      "name": "CWE-434: Unrestricted Upload of File with Dangerous Type"
+    },
+    {
+      "id": "120",
+      "cwe": "CWE-120",
+      "count": 4651,
+      "description": "Classic Buffer Overflow",
+      "name": "CWE-120: Classic Buffer Overflow"
+    },
+    {
+      "id": "122",
+      "cwe": "CWE-122",
+      "count": 4622,
+      "description": "Heap-based Buffer Overflow",
+      "name": "CWE-122: Heap-based Buffer Overflow"
+    },
+    {
+      "id": "400",
+      "cwe": "CWE-400",
+      "count": 4618,
+      "description": "Uncontrolled Resource Consumption",
+      "name": "CWE-400: Uncontrolled Resource Consumption"
+    },
+    {
+      "id": "121",
+      "cwe": "CWE-121",
+      "count": 4496,
+      "description": "Stack-based Buffer Overflow",
+      "name": "CWE-121: Stack-based Buffer Overflow"
+    },
+    {
+      "id": "306",
+      "cwe": "CWE-306",
+      "count": 4472,
+      "description": "Missing Authentication for Critical Function",
+      "name": "CWE-306: Missing Authentication for Critical Function"
+    },
+    {
+      "id": "639",
+      "cwe": "CWE-639",
+      "count": 4285,
+      "description": "Authorization Bypass Through User-Controlled Key (IDOR)",
+      "name": "CWE-639: Authorization Bypass Through User-Controlled Key (IDOR)"
+    },
+    {
+      "id": "269",
+      "cwe": "CWE-269",
+      "count": 4246,
+      "description": "Improper Privilege Management",
+      "name": "CWE-269: Improper Privilege Management"
+    },
+    {
+      "id": "77",
+      "cwe": "CWE-77",
+      "count": 4231,
+      "description": "Command Injection",
+      "name": "CWE-77: Command Injection"
+    },
+    {
+      "id": "190",
+      "cwe": "CWE-190",
+      "count": 4169,
+      "description": "Integer Overflow",
+      "name": "CWE-190: Integer Overflow"
+    },
+    {
+      "id": "502",
+      "cwe": "CWE-502",
+      "count": 3966,
+      "description": "Deserialization of Untrusted Data",
+      "name": "CWE-502: Deserialization of Untrusted Data"
+    },
+    {
+      "id": "770",
+      "cwe": "CWE-770",
+      "count": 3306,
+      "description": "Allocation of Resources Without Limits or Throttling",
+      "name": "CWE-770: Allocation of Resources Without Limits or Throttling"
+    },
+    {
+      "id": "362",
+      "cwe": "CWE-362",
+      "count": 3300,
+      "description": "Race Condition",
+      "name": "CWE-362: Race Condition"
+    },
+    {
+      "id": "399",
+      "cwe": "CWE-399",
+      "count": 2694,
+      "description": "Resource Management Errors",
+      "name": "CWE-399: Resource Management Errors"
+    },
+    {
+      "id": "310",
+      "cwe": "CWE-310",
+      "count": 2541,
+      "description": "Cryptographic Issues",
+      "name": "CWE-310: Cryptographic Issues"
+    },
+    {
+      "id": "401",
+      "cwe": "CWE-401",
+      "count": 2150,
+      "description": "Memory Leak",
+      "name": "CWE-401: Memory Leak"
+    },
+    {
+      "id": "59",
+      "cwe": "CWE-59",
+      "count": 2097,
+      "description": "Link Following",
+      "name": "CWE-59: Link Following"
+    },
+    {
+      "id": "798",
+      "cwe": "CWE-798",
+      "count": 2027,
+      "description": "Hard-coded Credentials",
+      "name": "CWE-798: Hard-coded Credentials"
+    },
+    {
+      "id": "601",
+      "cwe": "CWE-601",
+      "count": 2013,
+      "description": "Open Redirect",
+      "name": "CWE-601: Open Redirect"
+    },
+    {
+      "id": "285",
+      "cwe": "CWE-285",
+      "count": 1978,
+      "description": "Improper Authorization",
+      "name": "CWE-285: Improper Authorization"
+    },
+    {
+      "id": "295",
+      "cwe": "CWE-295",
+      "count": 1971,
+      "description": "Improper Certificate Validation",
+      "name": "CWE-295: Improper Certificate Validation"
+    },
+    {
+      "id": "732",
+      "cwe": "CWE-732",
+      "count": 1951,
+      "description": "Incorrect Permission Assignment for Critical Resource",
+      "name": "CWE-732: Incorrect Permission Assignment for Critical Resource"
+    },
+    {
+      "id": "522",
+      "cwe": "CWE-522",
+      "count": 1721,
+      "description": "Insufficiently Protected Credentials",
+      "name": "CWE-522: Insufficiently Protected Credentials"
+    },
+    {
+      "id": "276",
+      "cwe": "CWE-276",
+      "count": 1629,
+      "description": "Incorrect Default Permissions",
+      "name": "CWE-276: Incorrect Default Permissions"
+    },
+    {
+      "id": "532",
+      "cwe": "CWE-532",
+      "count": 1488,
+      "description": "Sensitive Information in Log File",
+      "name": "CWE-532: Sensitive Information in Log File"
+    },
+    {
+      "id": "611",
+      "cwe": "CWE-611",
+      "count": 1451,
+      "description": "XML External Entity (XXE)",
+      "name": "CWE-611: XML External Entity (XXE)"
+    },
+    {
+      "id": "266",
+      "cwe": "CWE-266",
+      "count": 1418,
+      "description": "Incorrect Privilege Assignment",
+      "name": "CWE-266: Incorrect Privilege Assignment"
+    },
+    {
+      "id": "98",
+      "cwe": "CWE-98",
+      "count": 1394,
+      "description": "PHP Remote File Inclusion",
+      "name": "CWE-98: PHP Remote File Inclusion"
+    },
+    {
+      "id": "427",
+      "cwe": "CWE-427",
+      "count": 1323,
+      "description": "Uncontrolled Search Path Element",
+      "name": "CWE-427: Uncontrolled Search Path Element"
+    },
+    {
+      "id": "189",
+      "cwe": "CWE-189",
+      "count": 1284,
+      "description": "Numeric Errors",
+      "name": "CWE-189: Numeric Errors"
+    },
+    {
+      "id": "908",
+      "cwe": "CWE-908",
+      "count": 1241,
+      "description": "Use of Uninitialized Resource",
+      "name": "CWE-908: Use of Uninitialized Resource"
+    },
+    {
+      "id": "843",
+      "cwe": "CWE-843",
+      "count": 1223,
+      "description": "Type Confusion",
+      "name": "CWE-843: Type Confusion"
+    },
+    {
+      "id": "693",
+      "cwe": "CWE-693",
+      "count": 1178,
+      "description": "Protection Mechanism Failure",
+      "name": "CWE-693: Protection Mechanism Failure"
+    },
+    {
+      "id": "347",
+      "cwe": "CWE-347",
+      "count": 1174,
+      "description": "Improper Verification of Cryptographic Signature",
+      "name": "CWE-347: Improper Verification of Cryptographic Signature"
+    },
+    {
+      "id": "835",
+      "cwe": "CWE-835",
+      "count": 1174,
+      "description": "Infinite Loop",
+      "name": "CWE-835: Infinite Loop"
+    },
+    {
+      "id": "367",
+      "cwe": "CWE-367",
+      "count": 1145,
+      "description": "Time-of-check Time-of-use (TOCTOU) Race Condition",
+      "name": "CWE-367: Time-of-check Time-of-use (TOCTOU) Race Condition"
+    },
+    {
+      "id": "415",
+      "cwe": "CWE-415",
+      "count": 1077,
+      "description": "Double Free",
+      "name": "CWE-415: Double Free"
+    },
+    {
+      "id": "345",
+      "cwe": "CWE-345",
+      "count": 1062,
+      "description": "Insufficient Verification of Data Authenticity",
+      "name": "CWE-345: Insufficient Verification of Data Authenticity"
+    },
+    {
+      "id": "319",
+      "cwe": "CWE-319",
+      "count": 1043,
+      "description": "Cleartext Transmission of Sensitive Information",
+      "name": "CWE-319: Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "id": "617",
+      "cwe": "CWE-617",
+      "count": 1035,
+      "description": "Reachable Assertion",
+      "name": "CWE-617: Reachable Assertion"
+    },
+    {
+      "id": "346",
+      "cwe": "CWE-346",
+      "count": 1015,
+      "description": "CWE-346",
+      "name": "CWE-346"
+    },
+    {
+      "id": "80",
+      "cwe": "CWE-80",
+      "count": 966,
+      "description": "CWE-80",
+      "name": "CWE-80"
+    },
+    {
+      "id": "73",
+      "cwe": "CWE-73",
+      "count": 956,
+      "description": "External Control of File Name or Path",
+      "name": "CWE-73: External Control of File Name or Path"
+    },
+    {
+      "id": "290",
+      "cwe": "CWE-290",
+      "count": 956,
+      "description": "Authentication Bypass by Spoofing",
+      "name": "CWE-290: Authentication Bypass by Spoofing"
+    },
+    {
+      "id": "404",
+      "cwe": "CWE-404",
+      "count": 955,
+      "description": "Improper Resource Shutdown or Release",
+      "name": "CWE-404: Improper Resource Shutdown or Release"
+    },
+    {
+      "id": "312",
+      "cwe": "CWE-312",
+      "count": 941,
+      "description": "Cleartext Storage of Sensitive Information",
+      "name": "CWE-312: Cleartext Storage of Sensitive Information"
+    },
+    {
+      "id": "203",
+      "cwe": "CWE-203",
+      "count": 895,
+      "description": "Observable Discrepancy",
+      "name": "CWE-203: Observable Discrepancy"
+    },
+    {
+      "id": "288",
+      "cwe": "CWE-288",
+      "count": 842,
+      "description": "Authentication Bypass Using an Alternate Path",
+      "name": "CWE-288: Authentication Bypass Using an Alternate Path"
+    },
+    {
+      "id": "307",
+      "cwe": "CWE-307",
+      "count": 819,
+      "description": "Excessive Authentication Attempts",
+      "name": "CWE-307: Excessive Authentication Attempts"
+    },
+    {
+      "id": "668",
+      "cwe": "CWE-668",
+      "count": 808,
+      "description": "Exposure of Resource to Wrong Sphere",
+      "name": "CWE-668: Exposure of Resource to Wrong Sphere"
+    },
+    {
+      "id": "674",
+      "cwe": "CWE-674",
+      "count": 803,
+      "description": "Uncontrolled Recursion",
+      "name": "CWE-674: Uncontrolled Recursion"
+    },
+    {
+      "id": "667",
+      "cwe": "CWE-667",
+      "count": 800,
+      "description": "Improper Locking",
+      "name": "CWE-667: Improper Locking"
+    },
+    {
+      "id": "191",
+      "cwe": "CWE-191",
+      "count": 784,
+      "description": "Integer Underflow",
+      "name": "CWE-191: Integer Underflow"
+    },
+    {
+      "id": "255",
+      "cwe": "CWE-255",
+      "count": 782,
+      "description": "Credentials Management Errors",
+      "name": "CWE-255: Credentials Management Errors"
+    },
+    {
+      "id": "613",
+      "cwe": "CWE-613",
+      "count": 777,
+      "description": "Insufficient Session Expiration",
+      "name": "CWE-613: Insufficient Session Expiration"
+    },
+    {
+      "id": "129",
+      "cwe": "CWE-129",
+      "count": 768,
+      "description": "Improper Validation of Array Index",
+      "name": "CWE-129: Improper Validation of Array Index"
+    },
+    {
+      "id": "754",
+      "cwe": "CWE-754",
+      "count": 751,
+      "description": "Improper Check for Unusual or Exceptional Conditions",
+      "name": "CWE-754: Improper Check for Unusual or Exceptional Conditions"
+    },
+    {
+      "id": "426",
+      "cwe": "CWE-426",
+      "count": 747,
+      "description": "Untrusted Search Path",
+      "name": "CWE-426: Untrusted Search Path"
+    },
+    {
+      "id": "327",
+      "cwe": "CWE-327",
+      "count": 744,
+      "description": "Broken or Risky Cryptographic Algorithm",
+      "name": "CWE-327: Broken or Risky Cryptographic Algorithm"
+    },
+    {
+      "id": "209",
+      "cwe": "CWE-209",
+      "count": 739,
+      "description": "Information Exposure Through an Error Message",
+      "name": "CWE-209: Information Exposure Through an Error Message"
+    },
+    {
+      "id": "1333",
+      "cwe": "CWE-1333",
+      "count": 707,
+      "description": "Inefficient Regular Expression Complexity (ReDoS)",
+      "name": "CWE-1333: Inefficient Regular Expression Complexity (ReDoS)"
+    },
+    {
+      "id": "116",
+      "cwe": "CWE-116",
+      "count": 698,
+      "description": "Improper Encoding or Escaping of Output",
+      "name": "CWE-116: Improper Encoding or Escaping of Output"
+    },
+    {
+      "id": "1321",
+      "cwe": "CWE-1321",
+      "count": 695,
+      "description": "Prototype Pollution",
+      "name": "CWE-1321: Prototype Pollution"
+    },
+    {
+      "id": "126",
+      "cwe": "CWE-126",
+      "count": 652,
+      "description": "Buffer Over-read",
+      "name": "CWE-126: Buffer Over-read"
+    },
+    {
+      "id": "755",
+      "cwe": "CWE-755",
+      "count": 645,
+      "description": "Improper Handling of Exceptional Conditions",
+      "name": "CWE-755: Improper Handling of Exceptional Conditions"
+    },
+    {
+      "id": "88",
+      "cwe": "CWE-88",
+      "count": 632,
+      "description": "Argument Injection",
+      "name": "CWE-88: Argument Injection"
+    },
+    {
+      "id": "201",
+      "cwe": "CWE-201",
+      "count": 626,
+      "description": "CWE-201",
+      "name": "CWE-201"
+    },
+    {
+      "id": "23",
+      "cwe": "CWE-23",
+      "count": 624,
+      "description": "Relative Path Traversal",
+      "name": "CWE-23: Relative Path Traversal"
+    },
+    {
+      "id": "552",
+      "cwe": "CWE-552",
+      "count": 585,
+      "description": "Files or Directories Accessible to External Parties",
+      "name": "CWE-552: Files or Directories Accessible to External Parties"
+    },
+    {
+      "id": "772",
+      "cwe": "CWE-772",
+      "count": 580,
+      "description": "Missing Release of Resource after Effective Lifetime",
+      "name": "CWE-772: Missing Release of Resource after Effective Lifetime"
+    },
+    {
+      "id": "1284",
+      "cwe": "CWE-1284",
+      "count": 560,
+      "description": "Improper Validation of Specified Quantity in Input",
+      "name": "CWE-1284: Improper Validation of Specified Quantity in Input"
+    },
+    {
+      "id": "451",
+      "cwe": "CWE-451",
+      "count": 552,
+      "description": "User Interface Misrepresentation of Critical Information",
+      "name": "CWE-451: User Interface Misrepresentation of Critical Information"
+    },
+    {
+      "id": "311",
+      "cwe": "CWE-311",
+      "count": 538,
+      "description": "Missing Encryption of Sensitive Data",
+      "name": "CWE-311: Missing Encryption of Sensitive Data"
+    },
+    {
+      "id": "321",
+      "cwe": "CWE-321",
+      "count": 533,
+      "description": "Hard-coded Cryptographic Key",
+      "name": "CWE-321: Hard-coded Cryptographic Key"
+    },
+    {
+      "id": "369",
+      "cwe": "CWE-369",
+      "count": 532,
+      "description": "Divide By Zero",
+      "name": "CWE-369: Divide By Zero"
+    },
+    {
+      "id": "444",
+      "cwe": "CWE-444",
+      "count": 514,
+      "description": "HTTP Request Smuggling",
+      "name": "CWE-444: HTTP Request Smuggling"
+    },
+    {
+      "id": "497",
+      "cwe": "CWE-497",
+      "count": 497,
+      "description": "Exposure of Sensitive System Information",
+      "name": "CWE-497: Exposure of Sensitive System Information"
+    },
+    {
+      "id": "326",
+      "cwe": "CWE-326",
+      "count": 496,
+      "description": "Inadequate Encryption Strength",
+      "name": "CWE-326: Inadequate Encryption Strength"
+    },
+    {
+      "id": "248",
+      "cwe": "CWE-248",
+      "count": 485,
+      "description": "CWE-248",
+      "name": "CWE-248"
+    },
+    {
+      "id": "384",
+      "cwe": "CWE-384",
+      "count": 484,
+      "description": "Session Fixation",
+      "name": "CWE-384: Session Fixation"
+    },
+    {
+      "id": "829",
+      "cwe": "CWE-829",
+      "count": 482,
+      "description": "Inclusion of Functionality from Untrusted Control Sphere",
+      "name": "CWE-829: Inclusion of Functionality from Untrusted Control Sphere"
+    },
+    {
+      "id": "407",
+      "cwe": "CWE-407",
+      "count": 469,
+      "description": "CWE-407",
+      "name": "CWE-407"
+    },
+    {
+      "id": "428",
+      "cwe": "CWE-428",
+      "count": 463,
+      "description": "Unquoted Search Path or Element",
+      "name": "CWE-428: Unquoted Search Path or Element"
+    },
+    {
+      "id": "134",
+      "cwe": "CWE-134",
+      "count": 455,
+      "description": "Format String",
+      "name": "CWE-134: Format String"
+    },
+    {
+      "id": "822",
+      "cwe": "CWE-822",
+      "count": 455,
+      "description": "Untrusted Pointer Dereference",
+      "name": "CWE-822: Untrusted Pointer Dereference"
+    },
+    {
+      "id": "1021",
+      "cwe": "CWE-1021",
+      "count": 454,
+      "description": "Clickjacking",
+      "name": "CWE-1021: Clickjacking"
+    },
+    {
+      "id": "250",
+      "cwe": "CWE-250",
+      "count": 451,
+      "description": "Execution with Unnecessary Privileges",
+      "name": "CWE-250: Execution with Unnecessary Privileges"
+    },
+    {
+      "id": "330",
+      "cwe": "CWE-330",
+      "count": 445,
+      "description": "Insufficiently Random Values",
+      "name": "CWE-330: Insufficiently Random Values"
+    },
+    {
+      "id": "1188",
+      "cwe": "CWE-1188",
+      "count": 430,
+      "description": "Insecure Default Initialization of Resource",
+      "name": "CWE-1188: Insecure Default Initialization of Resource"
+    },
+    {
+      "id": "789",
+      "cwe": "CWE-789",
+      "count": 429,
+      "description": "Memory Allocation with Excessive Size Value",
+      "name": "CWE-789: Memory Allocation with Excessive Size Value"
+    },
+    {
+      "id": "254",
+      "cwe": "CWE-254",
+      "count": 414,
+      "description": "CWE-254",
+      "name": "CWE-254"
+    },
+    {
+      "id": "640",
+      "cwe": "CWE-640",
+      "count": 404,
+      "description": "Weak Password Recovery Mechanism",
+      "name": "CWE-640: Weak Password Recovery Mechanism"
+    },
+    {
+      "id": "922",
+      "cwe": "CWE-922",
+      "count": 394,
+      "description": "Insecure Storage of Sensitive Information",
+      "name": "CWE-922: Insecure Storage of Sensitive Information"
+    },
+    {
+      "id": "665",
+      "cwe": "CWE-665",
+      "count": 386,
+      "description": "Improper Initialization",
+      "name": "CWE-665: Improper Initialization"
+    },
+    {
+      "id": "1336",
+      "cwe": "CWE-1336",
+      "count": 361,
+      "description": "Server-Side Template Injection",
+      "name": "CWE-1336: Server-Side Template Injection"
+    },
+    {
+      "id": "93",
+      "cwe": "CWE-93",
+      "count": 359,
+      "description": "CRLF Injection",
+      "name": "CWE-93: CRLF Injection"
+    },
+    {
+      "id": "281",
+      "cwe": "CWE-281",
+      "count": 358,
+      "description": "CWE-281",
+      "name": "CWE-281"
+    },
+    {
+      "id": "1236",
+      "cwe": "CWE-1236",
+      "count": 358,
+      "description": "CSV Injection",
+      "name": "CWE-1236: CSV Injection"
+    },
+    {
+      "id": "184",
+      "cwe": "CWE-184",
+      "count": 343,
+      "description": "CWE-184",
+      "name": "CWE-184"
+    },
+    {
+      "id": "294",
+      "cwe": "CWE-294",
+      "count": 343,
+      "description": "Authentication Bypass by Capture-replay",
+      "name": "CWE-294: Authentication Bypass by Capture-replay"
+    },
+    {
+      "id": "824",
+      "cwe": "CWE-824",
+      "count": 340,
+      "description": "Access of Uninitialized Pointer",
+      "name": "CWE-824: Access of Uninitialized Pointer"
+    },
+    {
+      "id": "441",
+      "cwe": "CWE-441",
+      "count": 326,
+      "description": "CWE-441",
+      "name": "CWE-441"
+    },
+    {
+      "id": "95",
+      "cwe": "CWE-95",
+      "count": 324,
+      "description": "Eval Injection",
+      "name": "CWE-95: Eval Injection"
+    },
+    {
+      "id": "457",
+      "cwe": "CWE-457",
+      "count": 322,
+      "description": "Use of Uninitialized Variable",
+      "name": "CWE-457: Use of Uninitialized Variable"
+    },
+    {
+      "id": "16",
+      "cwe": "CWE-16",
+      "count": 319,
+      "description": "Configuration",
+      "name": "CWE-16: Configuration"
+    },
+    {
+      "id": "459",
+      "cwe": "CWE-459",
+      "count": 310,
+      "description": "Incomplete Cleanup",
+      "name": "CWE-459: Incomplete Cleanup"
+    },
+    {
+      "id": "704",
+      "cwe": "CWE-704",
+      "count": 308,
+      "description": "Incorrect Type Conversion or Cast",
+      "name": "CWE-704: Incorrect Type Conversion or Cast"
+    },
+    {
+      "id": "494",
+      "cwe": "CWE-494",
+      "count": 306,
+      "description": "Download of Code Without Integrity Check",
+      "name": "CWE-494: Download of Code Without Integrity Check"
+    },
+    {
+      "id": "436",
+      "cwe": "CWE-436",
+      "count": 297,
+      "description": "CWE-436",
+      "name": "CWE-436"
+    },
+    {
+      "id": "193",
+      "cwe": "CWE-193",
+      "count": 293,
+      "description": "Off-by-one Error",
+      "name": "CWE-193: Off-by-one Error"
+    },
+    {
+      "id": "915",
+      "cwe": "CWE-915",
+      "count": 288,
+      "description": "Mass Assignment",
+      "name": "CWE-915: Mass Assignment"
+    },
+    {
+      "id": "131",
+      "cwe": "CWE-131",
+      "count": 282,
+      "description": "Incorrect Calculation of Buffer Size",
+      "name": "CWE-131: Incorrect Calculation of Buffer Size"
+    },
+    {
+      "id": "425",
+      "cwe": "CWE-425",
+      "count": 278,
+      "description": "Direct Request (Forced Browsing)",
+      "name": "CWE-425: Direct Request (Forced Browsing)"
+    },
+    {
+      "id": "521",
+      "cwe": "CWE-521",
+      "count": 271,
+      "description": "Weak Password Requirements",
+      "name": "CWE-521: Weak Password Requirements"
+    },
+    {
+      "id": "707",
+      "cwe": "CWE-707",
+      "count": 269,
+      "description": "CWE-707",
+      "name": "CWE-707"
+    },
+    {
+      "id": "610",
+      "cwe": "CWE-610",
+      "count": 263,
+      "description": "CWE-610",
+      "name": "CWE-610"
+    },
+    {
+      "id": "749",
+      "cwe": "CWE-749",
+      "count": 258,
+      "description": "Exposed Dangerous Method or Function",
+      "name": "CWE-749: Exposed Dangerous Method or Function"
+    },
+    {
+      "id": "338",
+      "cwe": "CWE-338",
+      "count": 255,
+      "description": "Weak Pseudo-Random Number Generator",
+      "name": "CWE-338: Weak Pseudo-Random Number Generator"
+    },
+    {
+      "id": "204",
+      "cwe": "CWE-204",
+      "count": 250,
+      "description": "CWE-204",
+      "name": "CWE-204"
+    },
+    {
+      "id": "259",
+      "cwe": "CWE-259",
+      "count": 248,
+      "description": "CWE-259",
+      "name": "CWE-259"
+    },
+    {
+      "id": "409",
+      "cwe": "CWE-409",
+      "count": 246,
+      "description": "CWE-409",
+      "name": "CWE-409"
+    },
+    {
+      "id": "256",
+      "cwe": "CWE-256",
+      "count": 243,
+      "description": "CWE-256",
+      "name": "CWE-256"
+    },
+    {
+      "id": "252",
+      "cwe": "CWE-252",
+      "count": 240,
+      "description": "Unchecked Return Value",
+      "name": "CWE-252: Unchecked Return Value"
+    },
+    {
+      "id": "208",
+      "cwe": "CWE-208",
+      "count": 239,
+      "description": "CWE-208",
+      "name": "CWE-208"
+    },
+    {
+      "id": "917",
+      "cwe": "CWE-917",
+      "count": 239,
+      "description": "Expression Language Injection",
+      "name": "CWE-917: Expression Language Injection"
+    },
+    {
+      "id": "359",
+      "cwe": "CWE-359",
+      "count": 238,
+      "description": "CWE-359",
+      "name": "CWE-359"
+    },
+    {
+      "id": "19",
+      "cwe": "CWE-19",
+      "count": 237,
+      "description": "Data Processing Errors",
+      "name": "CWE-19: Data Processing Errors"
+    },
+    {
+      "id": "354",
+      "cwe": "CWE-354",
+      "count": 237,
+      "description": "CWE-354",
+      "name": "CWE-354"
+    },
+    {
+      "id": "61",
+      "cwe": "CWE-61",
+      "count": 220,
+      "description": "CWE-61",
+      "name": "CWE-61"
+    },
+    {
+      "id": "943",
+      "cwe": "CWE-943",
+      "count": 220,
+      "description": "CWE-943",
+      "name": "CWE-943"
+    },
+    {
+      "id": "697",
+      "cwe": "CWE-697",
+      "count": 219,
+      "description": "Incorrect Comparison",
+      "name": "CWE-697: Incorrect Comparison"
+    },
+    {
+      "id": "706",
+      "cwe": "CWE-706",
+      "count": 210,
+      "description": "Use of Incorrectly-Resolved Name or Reference",
+      "name": "CWE-706: Use of Incorrectly-Resolved Name or Reference"
+    },
+    {
+      "id": "35",
+      "cwe": "CWE-35",
+      "count": 199,
+      "description": "CWE-35",
+      "name": "CWE-35"
+    },
+    {
+      "id": "1287",
+      "cwe": "CWE-1287",
+      "count": 196,
+      "description": "Improper Validation of Specified Type of Input",
+      "name": "CWE-1287: Improper Validation of Specified Type of Input"
+    },
+    {
+      "id": "602",
+      "cwe": "CWE-602",
+      "count": 195,
+      "description": "CWE-602",
+      "name": "CWE-602"
+    },
+    {
+      "id": "178",
+      "cwe": "CWE-178",
+      "count": 193,
+      "description": "CWE-178",
+      "name": "CWE-178"
+    },
+    {
+      "id": "305",
+      "cwe": "CWE-305",
+      "count": 193,
+      "description": "CWE-305",
+      "name": "CWE-305"
+    },
+    {
+      "id": "470",
+      "cwe": "CWE-470",
+      "count": 192,
+      "description": "Unsafe Reflection",
+      "name": "CWE-470: Unsafe Reflection"
+    },
+    {
+      "id": "807",
+      "cwe": "CWE-807",
+      "count": 190,
+      "description": "CWE-807",
+      "name": "CWE-807"
+    },
+    {
+      "id": "280",
+      "cwe": "CWE-280",
+      "count": 187,
+      "description": "CWE-280",
+      "name": "CWE-280"
+    },
+    {
+      "id": "703",
+      "cwe": "CWE-703",
+      "count": 185,
+      "description": "Improper Check or Handling of Exceptional Conditions",
+      "name": "CWE-703: Improper Check or Handling of Exceptional Conditions"
+    },
+    {
+      "id": "682",
+      "cwe": "CWE-682",
+      "count": 184,
+      "description": "Incorrect Calculation",
+      "name": "CWE-682: Incorrect Calculation"
+    },
+    {
+      "id": "91",
+      "cwe": "CWE-91",
+      "count": 178,
+      "description": "XML Injection",
+      "name": "CWE-91: XML Injection"
+    },
+    {
+      "id": "472",
+      "cwe": "CWE-472",
+      "count": 176,
+      "description": "External Control of Assumed-Immutable Web Parameter",
+      "name": "CWE-472: External Control of Assumed-Immutable Web Parameter"
+    },
+    {
+      "id": "212",
+      "cwe": "CWE-212",
+      "count": 174,
+      "description": "CWE-212",
+      "name": "CWE-212"
+    },
+    {
+      "id": "681",
+      "cwe": "CWE-681",
+      "count": 174,
+      "description": "CWE-681",
+      "name": "CWE-681"
+    },
+    {
+      "id": "117",
+      "cwe": "CWE-117",
+      "count": 173,
+      "description": "Log Injection",
+      "name": "CWE-117: Log Injection"
+    },
+    {
+      "id": "670",
+      "cwe": "CWE-670",
+      "count": 170,
+      "description": "Always-Incorrect Control Flow Implementation",
+      "name": "CWE-670: Always-Incorrect Control Flow Implementation"
+    },
+    {
+      "id": "36",
+      "cwe": "CWE-36",
+      "count": 169,
+      "description": "Absolute Path Traversal",
+      "name": "CWE-36: Absolute Path Traversal"
+    },
+    {
+      "id": "130",
+      "cwe": "CWE-130",
+      "count": 168,
+      "description": "CWE-130",
+      "name": "CWE-130"
+    },
+    {
+      "id": "1392",
+      "cwe": "CWE-1392",
+      "count": 168,
+      "description": "Use of Default Credentials",
+      "name": "CWE-1392: Use of Default Credentials"
+    },
+    {
+      "id": "942",
+      "cwe": "CWE-942",
+      "count": 167,
+      "description": "Permissive Cross-domain Policy",
+      "name": "CWE-942: Permissive Cross-domain Policy"
+    },
+    {
+      "id": "17",
+      "cwe": "CWE-17",
+      "count": 165,
+      "description": "Code",
+      "name": "CWE-17: Code"
+    },
+    {
+      "id": "916",
+      "cwe": "CWE-916",
+      "count": 157,
+      "description": "Weak Password Hash",
+      "name": "CWE-916: Weak Password Hash"
+    },
+    {
+      "id": "331",
+      "cwe": "CWE-331",
+      "count": 156,
+      "description": "CWE-331",
+      "name": "CWE-331"
+    },
+    {
+      "id": "113",
+      "cwe": "CWE-113",
+      "count": 151,
+      "description": "HTTP Response Splitting",
+      "name": "CWE-113: HTTP Response Splitting"
+    },
+    {
+      "id": "763",
+      "cwe": "CWE-763",
+      "count": 150,
+      "description": "Release of Invalid Pointer or Reference",
+      "name": "CWE-763: Release of Invalid Pointer or Reference"
+    },
+    {
+      "id": "1220",
+      "cwe": "CWE-1220",
+      "count": 150,
+      "description": "CWE-1220",
+      "name": "CWE-1220"
+    },
+    {
+      "id": "788",
+      "cwe": "CWE-788",
+      "count": 148,
+      "description": "CWE-788",
+      "name": "CWE-788"
+    },
+    {
+      "id": "538",
+      "cwe": "CWE-538",
+      "count": 147,
+      "description": "Sensitive Information in an Externally-Accessible File",
+      "name": "CWE-538: Sensitive Information in an Externally-Accessible File"
+    },
+    {
+      "id": "1390",
+      "cwe": "CWE-1390",
+      "count": 146,
+      "description": "Weak Authentication",
+      "name": "CWE-1390: Weak Authentication"
+    },
+    {
+      "id": "358",
+      "cwe": "CWE-358",
+      "count": 144,
+      "description": "CWE-358",
+      "name": "CWE-358"
+    },
+    {
+      "id": "303",
+      "cwe": "CWE-303",
+      "count": 139,
+      "description": "CWE-303",
+      "name": "CWE-303"
+    },
+    {
+      "id": "926",
+      "cwe": "CWE-926",
+      "count": 139,
+      "description": "CWE-926",
+      "name": "CWE-926"
+    },
+    {
+      "id": "377",
+      "cwe": "CWE-377",
+      "count": 138,
+      "description": "Insecure Temporary File",
+      "name": "CWE-377: Insecure Temporary File"
+    },
+    {
+      "id": "672",
+      "cwe": "CWE-672",
+      "count": 138,
+      "description": "CWE-672",
+      "name": "CWE-672"
+    },
+    {
+      "id": "834",
+      "cwe": "CWE-834",
+      "count": 138,
+      "description": "Excessive Iteration",
+      "name": "CWE-834: Excessive Iteration"
+    },
+    {
+      "id": "348",
+      "cwe": "CWE-348",
+      "count": 137,
+      "description": "CWE-348",
+      "name": "CWE-348"
+    },
+    {
+      "id": "669",
+      "cwe": "CWE-669",
+      "count": 137,
+      "description": "Incorrect Resource Transfer Between Spheres",
+      "name": "CWE-669: Incorrect Resource Transfer Between Spheres"
+    },
+    {
+      "id": "197",
+      "cwe": "CWE-197",
+      "count": 135,
+      "description": "Numeric Truncation Error",
+      "name": "CWE-197: Numeric Truncation Error"
+    },
+    {
+      "id": "24",
+      "cwe": "CWE-24",
+      "count": 131,
+      "description": "CWE-24",
+      "name": "CWE-24"
+    },
+    {
+      "id": "320",
+      "cwe": "CWE-320",
+      "count": 131,
+      "description": "CWE-320",
+      "name": "CWE-320"
+    },
+    {
+      "id": "913",
+      "cwe": "CWE-913",
+      "count": 131,
+      "description": "Improper Control of Dynamically-Managed Code Resources",
+      "name": "CWE-913: Improper Control of Dynamically-Managed Code Resources"
+    },
+    {
+      "id": "15",
+      "cwe": "CWE-15",
+      "count": 130,
+      "description": "CWE-15",
+      "name": "CWE-15"
+    },
+    {
+      "id": "90",
+      "cwe": "CWE-90",
+      "count": 130,
+      "description": "LDAP Injection",
+      "name": "CWE-90: LDAP Injection"
+    },
+    {
+      "id": "1286",
+      "cwe": "CWE-1286",
+      "count": 128,
+      "description": "Improper Validation of Syntactic Correctness of Input",
+      "name": "CWE-1286: Improper Validation of Syntactic Correctness of Input"
+    },
+    {
+      "id": "680",
+      "cwe": "CWE-680",
+      "count": 126,
+      "description": "Integer Overflow to Buffer Overflow",
+      "name": "CWE-680: Integer Overflow to Buffer Overflow"
+    },
+    {
+      "id": "275",
+      "cwe": "CWE-275",
+      "count": 123,
+      "description": "CWE-275",
+      "name": "CWE-275"
+    },
+    {
+      "id": "598",
+      "cwe": "CWE-598",
+      "count": 120,
+      "description": "CWE-598",
+      "name": "CWE-598"
+    },
+    {
+      "id": "620",
+      "cwe": "CWE-620",
+      "count": 119,
+      "description": "Unverified Password Change",
+      "name": "CWE-620: Unverified Password Change"
+    },
+    {
+      "id": "489",
+      "cwe": "CWE-489",
+      "count": 118,
+      "description": "Active Debug Code",
+      "name": "CWE-489: Active Debug Code"
+    },
+    {
+      "id": "823",
+      "cwe": "CWE-823",
+      "count": 118,
+      "description": "CWE-823",
+      "name": "CWE-823"
+    },
+    {
+      "id": "841",
+      "cwe": "CWE-841",
+      "count": 118,
+      "description": "CWE-841",
+      "name": "CWE-841"
+    },
+    {
+      "id": "776",
+      "cwe": "CWE-776",
+      "count": 117,
+      "description": "XML Entity Expansion",
+      "name": "CWE-776: XML Entity Expansion"
+    },
+    {
+      "id": "636",
+      "cwe": "CWE-636",
+      "count": 115,
+      "description": "CWE-636",
+      "name": "CWE-636"
+    },
+    {
+      "id": "297",
+      "cwe": "CWE-297",
+      "count": 114,
+      "description": "Improper Validation of Certificate with Host Mismatch",
+      "name": "CWE-297: Improper Validation of Certificate with Host Mismatch"
+    },
+    {
+      "id": "524",
+      "cwe": "CWE-524",
+      "count": 114,
+      "description": "CWE-524",
+      "name": "CWE-524"
+    },
+    {
+      "id": "150",
+      "cwe": "CWE-150",
+      "count": 113,
+      "description": "CWE-150",
+      "name": "CWE-150"
+    },
+    {
+      "id": "799",
+      "cwe": "CWE-799",
+      "count": 111,
+      "description": "CWE-799",
+      "name": "CWE-799"
+    },
+    {
+      "id": "825",
+      "cwe": "CWE-825",
+      "count": 111,
+      "description": "CWE-825",
+      "name": "CWE-825"
+    },
+    {
+      "id": "840",
+      "cwe": "CWE-840",
+      "count": 110,
+      "description": "CWE-840",
+      "name": "CWE-840"
+    },
+    {
+      "id": "653",
+      "cwe": "CWE-653",
+      "count": 109,
+      "description": "CWE-653",
+      "name": "CWE-653"
+    },
+    {
+      "id": "909",
+      "cwe": "CWE-909",
+      "count": 109,
+      "description": "Missing Initialization of Resource",
+      "name": "CWE-909: Missing Initialization of Resource"
+    },
+    {
+      "id": "923",
+      "cwe": "CWE-923",
+      "count": 108,
+      "description": "CWE-923",
+      "name": "CWE-923"
+    },
+    {
+      "id": "328",
+      "cwe": "CWE-328",
+      "count": 106,
+      "description": "CWE-328",
+      "name": "CWE-328"
+    },
+    {
+      "id": "506",
+      "cwe": "CWE-506",
+      "count": 105,
+      "description": "CWE-506",
+      "name": "CWE-506"
+    },
+    {
+      "id": "912",
+      "cwe": "CWE-912",
+      "count": 105,
+      "description": "Hidden Functionality",
+      "name": "CWE-912: Hidden Functionality"
+    },
+    {
+      "id": "379",
+      "cwe": "CWE-379",
+      "count": 93,
+      "description": "CWE-379",
+      "name": "CWE-379"
+    },
+    {
+      "id": "405",
+      "cwe": "CWE-405",
+      "count": 92,
+      "description": "CWE-405",
+      "name": "CWE-405"
+    },
+    {
+      "id": "565",
+      "cwe": "CWE-565",
+      "count": 92,
+      "description": "CWE-565",
+      "name": "CWE-565"
+    },
+    {
+      "id": "488",
+      "cwe": "CWE-488",
+      "count": 87,
+      "description": "CWE-488",
+      "name": "CWE-488"
+    },
+    {
+      "id": "940",
+      "cwe": "CWE-940",
+      "count": 86,
+      "description": "CWE-940",
+      "name": "CWE-940"
+    },
+    {
+      "id": "267",
+      "cwe": "CWE-267",
+      "count": 81,
+      "description": "CWE-267",
+      "name": "CWE-267"
+    },
+    {
+      "id": "170",
+      "cwe": "CWE-170",
+      "count": 80,
+      "description": "CWE-170",
+      "name": "CWE-170"
+    },
+    {
+      "id": "99",
+      "cwe": "CWE-99",
+      "count": 78,
+      "description": "Resource Injection",
+      "name": "CWE-99: Resource Injection"
+    },
+    {
+      "id": "325",
+      "cwe": "CWE-325",
+      "count": 77,
+      "description": "CWE-325",
+      "name": "CWE-325"
+    },
+    {
+      "id": "591",
+      "cwe": "CWE-591",
+      "count": 77,
+      "description": "CWE-591",
+      "name": "CWE-591"
+    },
+    {
+      "id": "614",
+      "cwe": "CWE-614",
+      "count": 76,
+      "description": "CWE-614",
+      "name": "CWE-614"
+    },
+    {
+      "id": "277",
+      "cwe": "CWE-277",
+      "count": 75,
+      "description": "CWE-277",
+      "name": "CWE-277"
+    },
+    {
+      "id": "662",
+      "cwe": "CWE-662",
+      "count": 75,
+      "description": "Improper Synchronization",
+      "name": "CWE-662: Improper Synchronization"
+    },
+    {
+      "id": "340",
+      "cwe": "CWE-340",
+      "count": 74,
+      "description": "CWE-340",
+      "name": "CWE-340"
+    },
+    {
+      "id": "1391",
+      "cwe": "CWE-1391",
+      "count": 74,
+      "description": "Use of Weak Credentials",
+      "name": "CWE-1391: Use of Weak Credentials"
+    },
+    {
+      "id": "183",
+      "cwe": "CWE-183",
+      "count": 73,
+      "description": "CWE-183",
+      "name": "CWE-183"
+    },
+    {
+      "id": "257",
+      "cwe": "CWE-257",
+      "count": 72,
+      "description": "CWE-257",
+      "name": "CWE-257"
+    },
+    {
+      "id": "304",
+      "cwe": "CWE-304",
+      "count": 72,
+      "description": "CWE-304",
+      "name": "CWE-304"
+    },
+    {
+      "id": "664",
+      "cwe": "CWE-664",
+      "count": 72,
+      "description": "CWE-664",
+      "name": "CWE-664"
+    },
+    {
+      "id": "180",
+      "cwe": "CWE-180",
+      "count": 71,
+      "description": "CWE-180",
+      "name": "CWE-180"
+    },
+    {
+      "id": "1285",
+      "cwe": "CWE-1285",
+      "count": 71,
+      "description": "CWE-1285",
+      "name": "CWE-1285"
+    },
+    {
+      "id": "648",
+      "cwe": "CWE-648",
+      "count": 70,
+      "description": "CWE-648",
+      "name": "CWE-648"
+    },
+    {
+      "id": "696",
+      "cwe": "CWE-696",
+      "count": 70,
+      "description": "CWE-696",
+      "name": "CWE-696"
+    },
+    {
+      "id": "644",
+      "cwe": "CWE-644",
+      "count": 69,
+      "description": "CWE-644",
+      "name": "CWE-644"
+    },
+    {
+      "id": "123",
+      "cwe": "CWE-123",
+      "count": 68,
+      "description": "Write-what-where Condition",
+      "name": "CWE-123: Write-what-where Condition"
+    },
+    {
+      "id": "349",
+      "cwe": "CWE-349",
+      "count": 68,
+      "description": "CWE-349",
+      "name": "CWE-349"
+    },
+    {
+      "id": "805",
+      "cwe": "CWE-805",
+      "count": 68,
+      "description": "CWE-805",
+      "name": "CWE-805"
+    },
+    {
+      "id": "1385",
+      "cwe": "CWE-1385",
+      "count": 66,
+      "description": "CWE-1385",
+      "name": "CWE-1385"
+    },
+    {
+      "id": "29",
+      "cwe": "CWE-29",
+      "count": 65,
+      "description": "CWE-29",
+      "name": "CWE-29"
+    },
+    {
+      "id": "548",
+      "cwe": "CWE-548",
+      "count": 64,
+      "description": "Information Exposure Through Directory Listing",
+      "name": "CWE-548: Information Exposure Through Directory Listing"
+    },
+    {
+      "id": "782",
+      "cwe": "CWE-782",
+      "count": 64,
+      "description": "CWE-782",
+      "name": "CWE-782"
+    },
+    {
+      "id": "1289",
+      "cwe": "CWE-1289",
+      "count": 64,
+      "description": "CWE-1289",
+      "name": "CWE-1289"
+    },
+    {
+      "id": "300",
+      "cwe": "CWE-300",
+      "count": 63,
+      "description": "CWE-300",
+      "name": "CWE-300"
+    },
+    {
+      "id": "353",
+      "cwe": "CWE-353",
+      "count": 63,
+      "description": "CWE-353",
+      "name": "CWE-353"
+    },
+    {
+      "id": "424",
+      "cwe": "CWE-424",
+      "count": 62,
+      "description": "CWE-424",
+      "name": "CWE-424"
+    },
+    {
+      "id": "214",
+      "cwe": "CWE-214",
+      "count": 60,
+      "description": "CWE-214",
+      "name": "CWE-214"
+    },
+    {
+      "id": "226",
+      "cwe": "CWE-226",
+      "count": 60,
+      "description": "CWE-226",
+      "name": "CWE-226"
+    },
+    {
+      "id": "289",
+      "cwe": "CWE-289",
+      "count": 60,
+      "description": "CWE-289",
+      "name": "CWE-289"
+    },
+    {
+      "id": "87",
+      "cwe": "CWE-87",
+      "count": 59,
+      "description": "CWE-87",
+      "name": "CWE-87"
+    },
+    {
+      "id": "323",
+      "cwe": "CWE-323",
+      "count": 58,
+      "description": "CWE-323",
+      "name": "CWE-323"
+    },
+    {
+      "id": "606",
+      "cwe": "CWE-606",
+      "count": 58,
+      "description": "CWE-606",
+      "name": "CWE-606"
+    },
+    {
+      "id": "41",
+      "cwe": "CWE-41",
+      "count": 56,
+      "description": "CWE-41",
+      "name": "CWE-41"
+    },
+    {
+      "id": "124",
+      "cwe": "CWE-124",
+      "count": 56,
+      "description": "Buffer Underwrite",
+      "name": "CWE-124: Buffer Underwrite"
+    },
+    {
+      "id": "185",
+      "cwe": "CWE-185",
+      "count": 56,
+      "description": "CWE-185",
+      "name": "CWE-185"
+    },
+    {
+      "id": "378",
+      "cwe": "CWE-378",
+      "count": 56,
+      "description": "CWE-378",
+      "name": "CWE-378"
+    },
+    {
+      "id": "158",
+      "cwe": "CWE-158",
+      "count": 55,
+      "description": "CWE-158",
+      "name": "CWE-158"
+    },
+    {
+      "id": "440",
+      "cwe": "CWE-440",
+      "count": 54,
+      "description": "CWE-440",
+      "name": "CWE-440"
+    },
+    {
+      "id": "1004",
+      "cwe": "CWE-1004",
+      "count": 54,
+      "description": "Sensitive Cookie Without HttpOnly",
+      "name": "CWE-1004: Sensitive Cookie Without HttpOnly"
+    },
+    {
+      "id": "176",
+      "cwe": "CWE-176",
+      "count": 53,
+      "description": "CWE-176",
+      "name": "CWE-176"
+    },
+    {
+      "id": "202",
+      "cwe": "CWE-202",
+      "count": 53,
+      "description": "CWE-202",
+      "name": "CWE-202"
+    },
+    {
+      "id": "791",
+      "cwe": "CWE-791",
+      "count": 52,
+      "description": "CWE-791",
+      "name": "CWE-791"
+    },
+    {
+      "id": "1393",
+      "cwe": "CWE-1393",
+      "count": 52,
+      "description": "Use of Default Password",
+      "name": "CWE-1393: Use of Default Password"
+    },
+    {
+      "id": "273",
+      "cwe": "CWE-273",
+      "count": 51,
+      "description": "CWE-273",
+      "name": "CWE-273"
+    },
+    {
+      "id": "283",
+      "cwe": "CWE-283",
+      "count": 51,
+      "description": "CWE-283",
+      "name": "CWE-283"
+    },
+    {
+      "id": "757",
+      "cwe": "CWE-757",
+      "count": 50,
+      "description": "CWE-757",
+      "name": "CWE-757"
+    },
+    {
+      "id": "302",
+      "cwe": "CWE-302",
+      "count": 49,
+      "description": "CWE-302",
+      "name": "CWE-302"
+    },
+    {
+      "id": "1327",
+      "cwe": "CWE-1327",
+      "count": 49,
+      "description": "CWE-1327",
+      "name": "CWE-1327"
+    },
+    {
+      "id": "471",
+      "cwe": "CWE-471",
+      "count": 48,
+      "description": "CWE-471",
+      "name": "CWE-471"
+    },
+    {
+      "id": "833",
+      "cwe": "CWE-833",
+      "count": 48,
+      "description": "CWE-833",
+      "name": "CWE-833"
+    },
+    {
+      "id": "261",
+      "cwe": "CWE-261",
+      "count": 47,
+      "description": "CWE-261",
+      "name": "CWE-261"
+    },
+    {
+      "id": "272",
+      "cwe": "CWE-272",
+      "count": 47,
+      "description": "CWE-272",
+      "name": "CWE-272"
+    },
+    {
+      "id": "316",
+      "cwe": "CWE-316",
+      "count": 46,
+      "description": "CWE-316",
+      "name": "CWE-316"
+    },
+    {
+      "id": "335",
+      "cwe": "CWE-335",
+      "count": 46,
+      "description": "CWE-335",
+      "name": "CWE-335"
+    },
+    {
+      "id": "420",
+      "cwe": "CWE-420",
+      "count": 46,
+      "description": "CWE-420",
+      "name": "CWE-420"
+    },
+    {
+      "id": "778",
+      "cwe": "CWE-778",
+      "count": 46,
+      "description": "CWE-778",
+      "name": "CWE-778"
+    },
+    {
+      "id": "350",
+      "cwe": "CWE-350",
+      "count": 45,
+      "description": "CWE-350",
+      "name": "CWE-350"
+    },
+    {
+      "id": "195",
+      "cwe": "CWE-195",
+      "count": 44,
+      "description": "CWE-195",
+      "name": "CWE-195"
+    },
+    {
+      "id": "385",
+      "cwe": "CWE-385",
+      "count": 44,
+      "description": "CWE-385",
+      "name": "CWE-385"
+    },
+    {
+      "id": "388",
+      "cwe": "CWE-388",
+      "count": 43,
+      "description": "CWE-388",
+      "name": "CWE-388"
+    },
+    {
+      "id": "460",
+      "cwe": "CWE-460",
+      "count": 43,
+      "description": "CWE-460",
+      "name": "CWE-460"
+    },
+    {
+      "id": "1288",
+      "cwe": "CWE-1288",
+      "count": 43,
+      "description": "CWE-1288",
+      "name": "CWE-1288"
+    },
+    {
+      "id": "115",
+      "cwe": "CWE-115",
+      "count": 42,
+      "description": "CWE-115",
+      "name": "CWE-115"
+    },
+    {
+      "id": "274",
+      "cwe": "CWE-274",
+      "count": 42,
+      "description": "CWE-274",
+      "name": "CWE-274"
+    },
+    {
+      "id": "691",
+      "cwe": "CWE-691",
+      "count": 42,
+      "description": "CWE-691",
+      "name": "CWE-691"
+    },
+    {
+      "id": "939",
+      "cwe": "CWE-939",
+      "count": 42,
+      "description": "CWE-939",
+      "name": "CWE-939"
+    },
+    {
+      "id": "322",
+      "cwe": "CWE-322",
+      "count": 41,
+      "description": "CWE-322",
+      "name": "CWE-322"
+    },
+    {
+      "id": "540",
+      "cwe": "CWE-540",
+      "count": 41,
+      "description": "CWE-540",
+      "name": "CWE-540"
+    },
+    {
+      "id": "924",
+      "cwe": "CWE-924",
+      "count": 41,
+      "description": "CWE-924",
+      "name": "CWE-924"
+    },
+    {
+      "id": "83",
+      "cwe": "CWE-83",
+      "count": 40,
+      "description": "CWE-83",
+      "name": "CWE-83"
+    },
+    {
+      "id": "356",
+      "cwe": "CWE-356",
+      "count": 40,
+      "description": "CWE-356",
+      "name": "CWE-356"
+    },
+    {
+      "id": "525",
+      "cwe": "CWE-525",
+      "count": 40,
+      "description": "CWE-525",
+      "name": "CWE-525"
+    },
+    {
+      "id": "501",
+      "cwe": "CWE-501",
+      "count": 39,
+      "description": "CWE-501",
+      "name": "CWE-501"
+    },
+    {
+      "id": "213",
+      "cwe": "CWE-213",
+      "count": 38,
+      "description": "CWE-213",
+      "name": "CWE-213"
+    },
+    {
+      "id": "690",
+      "cwe": "CWE-690",
+      "count": 38,
+      "description": "CWE-690",
+      "name": "CWE-690"
+    },
+    {
+      "id": "75",
+      "cwe": "CWE-75",
+      "count": 37,
+      "description": "CWE-75",
+      "name": "CWE-75"
+    },
+    {
+      "id": "1275",
+      "cwe": "CWE-1275",
+      "count": 37,
+      "description": "CWE-1275",
+      "name": "CWE-1275"
+    },
+    {
+      "id": "241",
+      "cwe": "CWE-241",
+      "count": 36,
+      "description": "CWE-241",
+      "name": "CWE-241"
+    },
+    {
+      "id": "390",
+      "cwe": "CWE-390",
+      "count": 36,
+      "description": "CWE-390",
+      "name": "CWE-390"
+    },
+    {
+      "id": "1300",
+      "cwe": "CWE-1300",
+      "count": 36,
+      "description": "CWE-1300",
+      "name": "CWE-1300"
+    },
+    {
+      "id": "1394",
+      "cwe": "CWE-1394",
+      "count": 36,
+      "description": "CWE-1394",
+      "name": "CWE-1394"
+    },
+    {
+      "id": "96",
+      "cwe": "CWE-96",
+      "count": 35,
+      "description": "Static Code Injection",
+      "name": "CWE-96: Static Code Injection"
+    },
+    {
+      "id": "313",
+      "cwe": "CWE-313",
+      "count": 35,
+      "description": "CWE-313",
+      "name": "CWE-313"
+    },
+    {
+      "id": "625",
+      "cwe": "CWE-625",
+      "count": 35,
+      "description": "CWE-625",
+      "name": "CWE-625"
+    },
+    {
+      "id": "1191",
+      "cwe": "CWE-1191",
+      "count": 35,
+      "description": "CWE-1191",
+      "name": "CWE-1191"
+    },
+    {
+      "id": "92",
+      "cwe": "CWE-92",
+      "count": 34,
+      "description": "CWE-92",
+      "name": "CWE-92"
+    },
+    {
+      "id": "299",
+      "cwe": "CWE-299",
+      "count": 34,
+      "description": "CWE-299",
+      "name": "CWE-299"
+    },
+    {
+      "id": "684",
+      "cwe": "CWE-684",
+      "count": 34,
+      "description": "CWE-684",
+      "name": "CWE-684"
+    },
+    {
+      "id": "1104",
+      "cwe": "CWE-1104",
+      "count": 34,
+      "description": "CWE-1104",
+      "name": "CWE-1104"
+    },
+    {
+      "id": "270",
+      "cwe": "CWE-270",
+      "count": 33,
+      "description": "CWE-270",
+      "name": "CWE-270"
+    },
+    {
+      "id": "282",
+      "cwe": "CWE-282",
+      "count": 33,
+      "description": "CWE-282",
+      "name": "CWE-282"
+    },
+    {
+      "id": "286",
+      "cwe": "CWE-286",
+      "count": 33,
+      "description": "CWE-286",
+      "name": "CWE-286"
+    },
+    {
+      "id": "758",
+      "cwe": "CWE-758",
+      "count": 33,
+      "description": "CWE-758",
+      "name": "CWE-758"
+    },
+    {
+      "id": "1325",
+      "cwe": "CWE-1325",
+      "count": 33,
+      "description": "CWE-1325",
+      "name": "CWE-1325"
+    },
+    {
+      "id": "215",
+      "cwe": "CWE-215",
+      "count": 32,
+      "description": "CWE-215",
+      "name": "CWE-215"
+    },
+    {
+      "id": "233",
+      "cwe": "CWE-233",
+      "count": 32,
+      "description": "CWE-233",
+      "name": "CWE-233"
+    },
+    {
+      "id": "647",
+      "cwe": "CWE-647",
+      "count": 32,
+      "description": "CWE-647",
+      "name": "CWE-647"
+    },
+    {
+      "id": "187",
+      "cwe": "CWE-187",
+      "count": 31,
+      "description": "CWE-187",
+      "name": "CWE-187"
+    },
+    {
+      "id": "341",
+      "cwe": "CWE-341",
+      "count": 31,
+      "description": "CWE-341",
+      "name": "CWE-341"
+    },
+    {
+      "id": "590",
+      "cwe": "CWE-590",
+      "count": 31,
+      "description": "CWE-590",
+      "name": "CWE-590"
+    },
+    {
+      "id": "1023",
+      "cwe": "CWE-1023",
+      "count": 31,
+      "description": "CWE-1023",
+      "name": "CWE-1023"
+    },
+    {
+      "id": "27",
+      "cwe": "CWE-27",
+      "count": 30,
+      "description": "CWE-27",
+      "name": "CWE-27"
+    },
+    {
+      "id": "140",
+      "cwe": "CWE-140",
+      "count": 30,
+      "description": "CWE-140",
+      "name": "CWE-140"
+    },
+    {
+      "id": "244",
+      "cwe": "CWE-244",
+      "count": 30,
+      "description": "CWE-244",
+      "name": "CWE-244"
+    },
+    {
+      "id": "155",
+      "cwe": "CWE-155",
+      "count": 29,
+      "description": "CWE-155",
+      "name": "CWE-155"
+    },
+    {
+      "id": "1025",
+      "cwe": "CWE-1025",
+      "count": 29,
+      "description": "CWE-1025",
+      "name": "CWE-1025"
+    },
+    {
+      "id": "1230",
+      "cwe": "CWE-1230",
+      "count": 29,
+      "description": "CWE-1230",
+      "name": "CWE-1230"
+    },
+    {
+      "id": "114",
+      "cwe": "CWE-114",
+      "count": 28,
+      "description": "CWE-114",
+      "name": "CWE-114"
+    },
+    {
+      "id": "253",
+      "cwe": "CWE-253",
+      "count": 28,
+      "description": "CWE-253",
+      "name": "CWE-253"
+    },
+    {
+      "id": "357",
+      "cwe": "CWE-357",
+      "count": 28,
+      "description": "CWE-357",
+      "name": "CWE-357"
+    },
+    {
+      "id": "523",
+      "cwe": "CWE-523",
+      "count": 28,
+      "description": "Unprotected Transport of Credentials",
+      "name": "CWE-523: Unprotected Transport of Credentials"
+    },
+    {
+      "id": "526",
+      "cwe": "CWE-526",
+      "count": 28,
+      "description": "CWE-526",
+      "name": "CWE-526"
+    },
+    {
+      "id": "551",
+      "cwe": "CWE-551",
+      "count": 28,
+      "description": "CWE-551",
+      "name": "CWE-551"
+    },
+    {
+      "id": "603",
+      "cwe": "CWE-603",
+      "count": 28,
+      "description": "CWE-603",
+      "name": "CWE-603"
+    },
+    {
+      "id": "694",
+      "cwe": "CWE-694",
+      "count": 28,
+      "description": "CWE-694",
+      "name": "CWE-694"
+    },
+    {
+      "id": "172",
+      "cwe": "CWE-172",
+      "count": 27,
+      "description": "CWE-172",
+      "name": "CWE-172"
+    },
+    {
+      "id": "324",
+      "cwe": "CWE-324",
+      "count": 27,
+      "description": "CWE-324",
+      "name": "CWE-324"
+    },
+    {
+      "id": "391",
+      "cwe": "CWE-391",
+      "count": 27,
+      "description": "CWE-391",
+      "name": "CWE-391"
+    },
+    {
+      "id": "118",
+      "cwe": "CWE-118",
+      "count": 26,
+      "description": "CWE-118",
+      "name": "CWE-118"
+    },
+    {
+      "id": "260",
+      "cwe": "CWE-260",
+      "count": 26,
+      "description": "CWE-260",
+      "name": "CWE-260"
+    },
+    {
+      "id": "279",
+      "cwe": "CWE-279",
+      "count": 26,
+      "description": "CWE-279",
+      "name": "CWE-279"
+    },
+    {
+      "id": "308",
+      "cwe": "CWE-308",
+      "count": 26,
+      "description": "CWE-308",
+      "name": "CWE-308"
+    },
+    {
+      "id": "453",
+      "cwe": "CWE-453",
+      "count": 26,
+      "description": "CWE-453",
+      "name": "CWE-453"
+    },
+    {
+      "id": "783",
+      "cwe": "CWE-783",
+      "count": 26,
+      "description": "CWE-783",
+      "name": "CWE-783"
+    },
+    {
+      "id": "836",
+      "cwe": "CWE-836",
+      "count": 26,
+      "description": "CWE-836",
+      "name": "CWE-836"
+    },
+    {
+      "id": "296",
+      "cwe": "CWE-296",
+      "count": 25,
+      "description": "CWE-296",
+      "name": "CWE-296"
+    },
+    {
+      "id": "402",
+      "cwe": "CWE-402",
+      "count": 25,
+      "description": "CWE-402",
+      "name": "CWE-402"
+    },
+    {
+      "id": "406",
+      "cwe": "CWE-406",
+      "count": 25,
+      "description": "CWE-406",
+      "name": "CWE-406"
+    },
+    {
+      "id": "759",
+      "cwe": "CWE-759",
+      "count": 25,
+      "description": "CWE-759",
+      "name": "CWE-759"
+    },
+    {
+      "id": "413",
+      "cwe": "CWE-413",
+      "count": 24,
+      "description": "CWE-413",
+      "name": "CWE-413"
+    },
+    {
+      "id": "592",
+      "cwe": "CWE-592",
+      "count": 24,
+      "description": "CWE-592",
+      "name": "CWE-592"
+    },
+    {
+      "id": "642",
+      "cwe": "CWE-642",
+      "count": 24,
+      "description": "CWE-642",
+      "name": "CWE-642"
+    },
+    {
+      "id": "698",
+      "cwe": "CWE-698",
+      "count": 24,
+      "description": "CWE-698",
+      "name": "CWE-698"
+    },
+    {
+      "id": "708",
+      "cwe": "CWE-708",
+      "count": 24,
+      "description": "CWE-708",
+      "name": "CWE-708"
+    },
+    {
+      "id": "911",
+      "cwe": "CWE-911",
+      "count": 24,
+      "description": "CWE-911",
+      "name": "CWE-911"
+    },
+    {
+      "id": "1240",
+      "cwe": "CWE-1240",
+      "count": 24,
+      "description": "CWE-1240",
+      "name": "CWE-1240"
+    },
+    {
+      "id": "268",
+      "cwe": "CWE-268",
+      "count": 23,
+      "description": "CWE-268",
+      "name": "CWE-268"
+    },
+    {
+      "id": "366",
+      "cwe": "CWE-366",
+      "count": 23,
+      "description": "CWE-366",
+      "name": "CWE-366"
+    },
+    {
+      "id": "410",
+      "cwe": "CWE-410",
+      "count": 23,
+      "description": "CWE-410",
+      "name": "CWE-410"
+    },
+    {
+      "id": "1295",
+      "cwe": "CWE-1295",
+      "count": 23,
+      "description": "CWE-1295",
+      "name": "CWE-1295"
+    },
+    {
+      "id": "84",
+      "cwe": "CWE-84",
+      "count": 22,
+      "description": "CWE-84",
+      "name": "CWE-84"
+    },
+    {
+      "id": "177",
+      "cwe": "CWE-177",
+      "count": 22,
+      "description": "CWE-177",
+      "name": "CWE-177"
+    },
+    {
+      "id": "228",
+      "cwe": "CWE-228",
+      "count": 22,
+      "description": "CWE-228",
+      "name": "CWE-228"
+    },
+    {
+      "id": "229",
+      "cwe": "CWE-229",
+      "count": 22,
+      "description": "CWE-229",
+      "name": "CWE-229"
+    },
+    {
+      "id": "657",
+      "cwe": "CWE-657",
+      "count": 22,
+      "description": "CWE-657",
+      "name": "CWE-657"
+    },
+    {
+      "id": "779",
+      "cwe": "CWE-779",
+      "count": 22,
+      "description": "CWE-779",
+      "name": "CWE-779"
+    },
+    {
+      "id": "804",
+      "cwe": "CWE-804",
+      "count": 22,
+      "description": "CWE-804",
+      "name": "CWE-804"
+    },
+    {
+      "id": "837",
+      "cwe": "CWE-837",
+      "count": 22,
+      "description": "CWE-837",
+      "name": "CWE-837"
+    },
+    {
+      "id": "337",
+      "cwe": "CWE-337",
+      "count": 21,
+      "description": "CWE-337",
+      "name": "CWE-337"
+    },
+    {
+      "id": "364",
+      "cwe": "CWE-364",
+      "count": 21,
+      "description": "CWE-364",
+      "name": "CWE-364"
+    },
+    {
+      "id": "1050",
+      "cwe": "CWE-1050",
+      "count": 21,
+      "description": "CWE-1050",
+      "name": "CWE-1050"
+    },
+    {
+      "id": "1259",
+      "cwe": "CWE-1259",
+      "count": 21,
+      "description": "CWE-1259",
+      "name": "CWE-1259"
+    },
+    {
+      "id": "26",
+      "cwe": "CWE-26",
+      "count": 20,
+      "description": "CWE-26",
+      "name": "CWE-26"
+    },
+    {
+      "id": "393",
+      "cwe": "CWE-393",
+      "count": 20,
+      "description": "CWE-393",
+      "name": "CWE-393"
+    },
+    {
+      "id": "641",
+      "cwe": "CWE-641",
+      "count": 20,
+      "description": "CWE-641",
+      "name": "CWE-641"
+    },
+    {
+      "id": "643",
+      "cwe": "CWE-643",
+      "count": 20,
+      "description": "CWE-643",
+      "name": "CWE-643"
+    },
+    {
+      "id": "127",
+      "cwe": "CWE-127",
+      "count": 19,
+      "description": "CWE-127",
+      "name": "CWE-127"
+    },
+    {
+      "id": "363",
+      "cwe": "CWE-363",
+      "count": 19,
+      "description": "CWE-363",
+      "name": "CWE-363"
+    },
+    {
+      "id": "394",
+      "cwe": "CWE-394",
+      "count": 19,
+      "description": "CWE-394",
+      "name": "CWE-394"
+    },
+    {
+      "id": "820",
+      "cwe": "CWE-820",
+      "count": 19,
+      "description": "CWE-820",
+      "name": "CWE-820"
+    },
+    {
+      "id": "838",
+      "cwe": "CWE-838",
+      "count": 19,
+      "description": "CWE-838",
+      "name": "CWE-838"
+    },
+    {
+      "id": "927",
+      "cwe": "CWE-927",
+      "count": 19,
+      "description": "CWE-927",
+      "name": "CWE-927"
+    },
+    {
+      "id": "1260",
+      "cwe": "CWE-1260",
+      "count": 19,
+      "description": "CWE-1260",
+      "name": "CWE-1260"
+    },
+    {
+      "id": "1386",
+      "cwe": "CWE-1386",
+      "count": 19,
+      "description": "CWE-1386",
+      "name": "CWE-1386"
+    },
+    {
+      "id": "329",
+      "cwe": "CWE-329",
+      "count": 18,
+      "description": "CWE-329",
+      "name": "CWE-329"
+    },
+    {
+      "id": "650",
+      "cwe": "CWE-650",
+      "count": 18,
+      "description": "CWE-650",
+      "name": "CWE-650"
+    },
+    {
+      "id": "76",
+      "cwe": "CWE-76",
+      "count": 17,
+      "description": "CWE-76",
+      "name": "CWE-76"
+    },
+    {
+      "id": "138",
+      "cwe": "CWE-138",
+      "count": 17,
+      "description": "CWE-138",
+      "name": "CWE-138"
+    },
+    {
+      "id": "372",
+      "cwe": "CWE-372",
+      "count": 17,
+      "description": "CWE-372",
+      "name": "CWE-372"
+    },
+    {
+      "id": "395",
+      "cwe": "CWE-395",
+      "count": 17,
+      "description": "CWE-395",
+      "name": "CWE-395"
+    },
+    {
+      "id": "475",
+      "cwe": "CWE-475",
+      "count": 17,
+      "description": "CWE-475",
+      "name": "CWE-475"
+    },
+    {
+      "id": "31",
+      "cwe": "CWE-31",
+      "count": 16,
+      "description": "CWE-31",
+      "name": "CWE-31"
+    },
+    {
+      "id": "334",
+      "cwe": "CWE-334",
+      "count": 16,
+      "description": "CWE-334",
+      "name": "CWE-334"
+    },
+    {
+      "id": "351",
+      "cwe": "CWE-351",
+      "count": 16,
+      "description": "CWE-351",
+      "name": "CWE-351"
+    },
+    {
+      "id": "477",
+      "cwe": "CWE-477",
+      "count": 16,
+      "description": "CWE-477",
+      "name": "CWE-477"
+    },
+    {
+      "id": "549",
+      "cwe": "CWE-549",
+      "count": 16,
+      "description": "CWE-549",
+      "name": "CWE-549"
+    },
+    {
+      "id": "775",
+      "cwe": "CWE-775",
+      "count": 16,
+      "description": "CWE-775",
+      "name": "CWE-775"
+    },
+    {
+      "id": "941",
+      "cwe": "CWE-941",
+      "count": 16,
+      "description": "CWE-941",
+      "name": "CWE-941"
+    },
+    {
+      "id": "1242",
+      "cwe": "CWE-1242",
+      "count": 16,
+      "description": "CWE-1242",
+      "name": "CWE-1242"
+    },
+    {
+      "id": "1258",
+      "cwe": "CWE-1258",
+      "count": 16,
+      "description": "CWE-1258",
+      "name": "CWE-1258"
+    },
+    {
+      "id": "258",
+      "cwe": "CWE-258",
+      "count": 15,
+      "description": "CWE-258",
+      "name": "CWE-258"
+    },
+    {
+      "id": "265",
+      "cwe": "CWE-265",
+      "count": 15,
+      "description": "CWE-265",
+      "name": "CWE-265"
+    },
+    {
+      "id": "271",
+      "cwe": "CWE-271",
+      "count": 15,
+      "description": "CWE-271",
+      "name": "CWE-271"
+    },
+    {
+      "id": "417",
+      "cwe": "CWE-417",
+      "count": 15,
+      "description": "CWE-417",
+      "name": "CWE-417"
+    },
+    {
+      "id": "480",
+      "cwe": "CWE-480",
+      "count": 15,
+      "description": "CWE-480",
+      "name": "CWE-480"
+    },
+    {
+      "id": "564",
+      "cwe": "CWE-564",
+      "count": 15,
+      "description": "CWE-564",
+      "name": "CWE-564"
+    },
+    {
+      "id": "790",
+      "cwe": "CWE-790",
+      "count": 15,
+      "description": "CWE-790",
+      "name": "CWE-790"
+    },
+    {
+      "id": "223",
+      "cwe": "CWE-223",
+      "count": 14,
+      "description": "CWE-223",
+      "name": "CWE-223"
+    },
+    {
+      "id": "291",
+      "cwe": "CWE-291",
+      "count": 14,
+      "description": "CWE-291",
+      "name": "CWE-291"
+    },
+    {
+      "id": "392",
+      "cwe": "CWE-392",
+      "count": 14,
+      "description": "CWE-392",
+      "name": "CWE-392"
+    },
+    {
+      "id": "449",
+      "cwe": "CWE-449",
+      "count": 14,
+      "description": "CWE-449",
+      "name": "CWE-449"
+    },
+    {
+      "id": "474",
+      "cwe": "CWE-474",
+      "count": 14,
+      "description": "CWE-474",
+      "name": "CWE-474"
+    },
+    {
+      "id": "567",
+      "cwe": "CWE-567",
+      "count": 14,
+      "description": "CWE-567",
+      "name": "CWE-567"
+    },
+    {
+      "id": "599",
+      "cwe": "CWE-599",
+      "count": 14,
+      "description": "CWE-599",
+      "name": "CWE-599"
+    },
+    {
+      "id": "645",
+      "cwe": "CWE-645",
+      "count": 14,
+      "description": "CWE-645",
+      "name": "CWE-645"
+    },
+    {
+      "id": "705",
+      "cwe": "CWE-705",
+      "count": 14,
+      "description": "CWE-705",
+      "name": "CWE-705"
+    },
+    {
+      "id": "760",
+      "cwe": "CWE-760",
+      "count": 14,
+      "description": "CWE-760",
+      "name": "CWE-760"
+    },
+    {
+      "id": "762",
+      "cwe": "CWE-762",
+      "count": 14,
+      "description": "CWE-762",
+      "name": "CWE-762"
+    },
+    {
+      "id": "821",
+      "cwe": "CWE-821",
+      "count": 14,
+      "description": "CWE-821",
+      "name": "CWE-821"
+    },
+    {
+      "id": "830",
+      "cwe": "CWE-830",
+      "count": 14,
+      "description": "CWE-830",
+      "name": "CWE-830"
+    },
+    {
+      "id": "1022",
+      "cwe": "CWE-1022",
+      "count": 14,
+      "description": "CWE-1022",
+      "name": "CWE-1022"
+    },
+    {
+      "id": "1262",
+      "cwe": "CWE-1262",
+      "count": 14,
+      "description": "CWE-1262",
+      "name": "CWE-1262"
+    },
+    {
+      "id": "1263",
+      "cwe": "CWE-1263",
+      "count": 14,
+      "description": "CWE-1263",
+      "name": "CWE-1263"
+    },
+    {
+      "id": "25",
+      "cwe": "CWE-25",
+      "count": 13,
+      "description": "CWE-25",
+      "name": "CWE-25"
+    },
+    {
+      "id": "141",
+      "cwe": "CWE-141",
+      "count": 13,
+      "description": "CWE-141",
+      "name": "CWE-141"
+    },
+    {
+      "id": "159",
+      "cwe": "CWE-159",
+      "count": 13,
+      "description": "CWE-159",
+      "name": "CWE-159"
+    },
+    {
+      "id": "230",
+      "cwe": "CWE-230",
+      "count": 13,
+      "description": "CWE-230",
+      "name": "CWE-230"
+    },
+    {
+      "id": "456",
+      "cwe": "CWE-456",
+      "count": 13,
+      "description": "CWE-456",
+      "name": "CWE-456"
+    },
+    {
+      "id": "530",
+      "cwe": "CWE-530",
+      "count": 13,
+      "description": "CWE-530",
+      "name": "CWE-530"
+    },
+    {
+      "id": "547",
+      "cwe": "CWE-547",
+      "count": 13,
+      "description": "CWE-547",
+      "name": "CWE-547"
+    },
+    {
+      "id": "649",
+      "cwe": "CWE-649",
+      "count": 13,
+      "description": "CWE-649",
+      "name": "CWE-649"
+    },
+    {
+      "id": "842",
+      "cwe": "CWE-842",
+      "count": 13,
+      "description": "CWE-842",
+      "name": "CWE-842"
+    },
+    {
+      "id": "1088",
+      "cwe": "CWE-1088",
+      "count": 13,
+      "description": "CWE-1088",
+      "name": "CWE-1088"
+    },
+    {
+      "id": "1244",
+      "cwe": "CWE-1244",
+      "count": 13,
+      "description": "CWE-1244",
+      "name": "CWE-1244"
+    },
+    {
+      "id": "1299",
+      "cwe": "CWE-1299",
+      "count": 13,
+      "description": "CWE-1299",
+      "name": "CWE-1299"
+    },
+    {
+      "id": "179",
+      "cwe": "CWE-179",
+      "count": 12,
+      "description": "CWE-179",
+      "name": "CWE-179"
+    },
+    {
+      "id": "232",
+      "cwe": "CWE-232",
+      "count": 12,
+      "description": "CWE-232",
+      "name": "CWE-232"
+    },
+    {
+      "id": "408",
+      "cwe": "CWE-408",
+      "count": 12,
+      "description": "CWE-408",
+      "name": "CWE-408"
+    },
+    {
+      "id": "419",
+      "cwe": "CWE-419",
+      "count": 12,
+      "description": "CWE-419",
+      "name": "CWE-419"
+    },
+    {
+      "id": "612",
+      "cwe": "CWE-612",
+      "count": 12,
+      "description": "CWE-612",
+      "name": "CWE-612"
+    },
+    {
+      "id": "626",
+      "cwe": "CWE-626",
+      "count": 12,
+      "description": "CWE-626",
+      "name": "CWE-626"
+    },
+    {
+      "id": "628",
+      "cwe": "CWE-628",
+      "count": 12,
+      "description": "CWE-628",
+      "name": "CWE-628"
+    },
+    {
+      "id": "646",
+      "cwe": "CWE-646",
+      "count": 12,
+      "description": "CWE-646",
+      "name": "CWE-646"
+    },
+    {
+      "id": "656",
+      "cwe": "CWE-656",
+      "count": 12,
+      "description": "CWE-656",
+      "name": "CWE-656"
+    },
+    {
+      "id": "701",
+      "cwe": "CWE-701",
+      "count": 12,
+      "description": "CWE-701",
+      "name": "CWE-701"
+    },
+    {
+      "id": "1035",
+      "cwe": "CWE-1035",
+      "count": 12,
+      "description": "CWE-1035",
+      "name": "CWE-1035"
+    },
+    {
+      "id": "1173",
+      "cwe": "CWE-1173",
+      "count": 12,
+      "description": "CWE-1173",
+      "name": "CWE-1173"
+    },
+    {
+      "id": "1241",
+      "cwe": "CWE-1241",
+      "count": 12,
+      "description": "CWE-1241",
+      "name": "CWE-1241"
+    },
+    {
+      "id": "86",
+      "cwe": "CWE-86",
+      "count": 11,
+      "description": "CWE-86",
+      "name": "CWE-86"
+    },
+    {
+      "id": "173",
+      "cwe": "CWE-173",
+      "count": 11,
+      "description": "CWE-173",
+      "name": "CWE-173"
+    },
+    {
+      "id": "242",
+      "cwe": "CWE-242",
+      "count": 11,
+      "description": "CWE-242",
+      "name": "CWE-242"
+    },
+    {
+      "id": "616",
+      "cwe": "CWE-616",
+      "count": 11,
+      "description": "CWE-616",
+      "name": "CWE-616"
+    },
+    {
+      "id": "676",
+      "cwe": "CWE-676",
+      "count": 11,
+      "description": "CWE-676",
+      "name": "CWE-676"
+    },
+    {
+      "id": "692",
+      "cwe": "CWE-692",
+      "count": 11,
+      "description": "CWE-692",
+      "name": "CWE-692"
+    },
+    {
+      "id": "826",
+      "cwe": "CWE-826",
+      "count": 11,
+      "description": "CWE-826",
+      "name": "CWE-826"
+    },
+    {
+      "id": "1357",
+      "cwe": "CWE-1357",
+      "count": 11,
+      "description": "CWE-1357",
+      "name": "CWE-1357"
+    },
+    {
+      "id": "14",
+      "cwe": "CWE-14",
+      "count": 10,
+      "description": "CWE-14",
+      "name": "CWE-14"
+    },
+    {
+      "id": "146",
+      "cwe": "CWE-146",
+      "count": 10,
+      "description": "CWE-146",
+      "name": "CWE-146"
+    },
+    {
+      "id": "174",
+      "cwe": "CWE-174",
+      "count": 10,
+      "description": "CWE-174",
+      "name": "CWE-174"
+    },
+    {
+      "id": "196",
+      "cwe": "CWE-196",
+      "count": 10,
+      "description": "CWE-196",
+      "name": "CWE-196"
+    },
+    {
+      "id": "332",
+      "cwe": "CWE-332",
+      "count": 10,
+      "description": "CWE-332",
+      "name": "CWE-332"
+    },
+    {
+      "id": "371",
+      "cwe": "CWE-371",
+      "count": 10,
+      "description": "CWE-371",
+      "name": "CWE-371"
+    },
+    {
+      "id": "403",
+      "cwe": "CWE-403",
+      "count": 10,
+      "description": "CWE-403",
+      "name": "CWE-403"
+    },
+    {
+      "id": "412",
+      "cwe": "CWE-412",
+      "count": 10,
+      "description": "CWE-412",
+      "name": "CWE-412"
+    },
+    {
+      "id": "562",
+      "cwe": "CWE-562",
+      "count": 10,
+      "description": "CWE-562",
+      "name": "CWE-562"
+    },
+    {
+      "id": "566",
+      "cwe": "CWE-566",
+      "count": 10,
+      "description": "CWE-566",
+      "name": "CWE-566"
+    },
+    {
+      "id": "686",
+      "cwe": "CWE-686",
+      "count": 10,
+      "description": "CWE-686",
+      "name": "CWE-686"
+    },
+    {
+      "id": "839",
+      "cwe": "CWE-839",
+      "count": 10,
+      "description": "CWE-839",
+      "name": "CWE-839"
+    },
+    {
+      "id": "1270",
+      "cwe": "CWE-1270",
+      "count": 10,
+      "description": "CWE-1270",
+      "name": "CWE-1270"
+    },
+    {
+      "id": "64",
+      "cwe": "CWE-64",
+      "count": 9,
+      "description": "CWE-64",
+      "name": "CWE-64"
+    },
+    {
+      "id": "81",
+      "cwe": "CWE-81",
+      "count": 9,
+      "description": "CWE-81",
+      "name": "CWE-81"
+    },
+    {
+      "id": "82",
+      "cwe": "CWE-82",
+      "count": 9,
+      "description": "CWE-82",
+      "name": "CWE-82"
+    },
+    {
+      "id": "147",
+      "cwe": "CWE-147",
+      "count": 9,
+      "description": "CWE-147",
+      "name": "CWE-147"
+    },
+    {
+      "id": "315",
+      "cwe": "CWE-315",
+      "count": 9,
+      "description": "CWE-315",
+      "name": "CWE-315"
+    },
+    {
+      "id": "561",
+      "cwe": "CWE-561",
+      "count": 9,
+      "description": "CWE-561",
+      "name": "CWE-561"
+    },
+    {
+      "id": "573",
+      "cwe": "CWE-573",
+      "count": 9,
+      "description": "CWE-573",
+      "name": "CWE-573"
+    },
+    {
+      "id": "710",
+      "cwe": "CWE-710",
+      "count": 9,
+      "description": "CWE-710",
+      "name": "CWE-710"
+    },
+    {
+      "id": "733",
+      "cwe": "CWE-733",
+      "count": 9,
+      "description": "CWE-733",
+      "name": "CWE-733"
+    },
+    {
+      "id": "777",
+      "cwe": "CWE-777",
+      "count": 9,
+      "description": "CWE-777",
+      "name": "CWE-777"
+    },
+    {
+      "id": "786",
+      "cwe": "CWE-786",
+      "count": 9,
+      "description": "CWE-786",
+      "name": "CWE-786"
+    },
+    {
+      "id": "914",
+      "cwe": "CWE-914",
+      "count": 9,
+      "description": "CWE-914",
+      "name": "CWE-914"
+    },
+    {
+      "id": "921",
+      "cwe": "CWE-921",
+      "count": 9,
+      "description": "CWE-921",
+      "name": "CWE-921"
+    },
+    {
+      "id": "1007",
+      "cwe": "CWE-1007",
+      "count": 9,
+      "description": "CWE-1007",
+      "name": "CWE-1007"
+    },
+    {
+      "id": "1250",
+      "cwe": "CWE-1250",
+      "count": 9,
+      "description": "CWE-1250",
+      "name": "CWE-1250"
+    },
+    {
+      "id": "1274",
+      "cwe": "CWE-1274",
+      "count": 9,
+      "description": "CWE-1274",
+      "name": "CWE-1274"
+    },
+    {
+      "id": "1322",
+      "cwe": "CWE-1322",
+      "count": 9,
+      "description": "CWE-1322",
+      "name": "CWE-1322"
+    },
+    {
+      "id": "1326",
+      "cwe": "CWE-1326",
+      "count": 9,
+      "description": "CWE-1326",
+      "name": "CWE-1326"
+    },
+    {
+      "id": "65",
+      "cwe": "CWE-65",
+      "count": 8,
+      "description": "CWE-65",
+      "name": "CWE-65"
+    },
+    {
+      "id": "112",
+      "cwe": "CWE-112",
+      "count": 8,
+      "description": "CWE-112",
+      "name": "CWE-112"
+    },
+    {
+      "id": "199",
+      "cwe": "CWE-199",
+      "count": 8,
+      "description": "CWE-199",
+      "name": "CWE-199"
+    },
+    {
+      "id": "221",
+      "cwe": "CWE-221",
+      "count": 8,
+      "description": "CWE-221",
+      "name": "CWE-221"
+    },
+    {
+      "id": "235",
+      "cwe": "CWE-235",
+      "count": 8,
+      "description": "CWE-235",
+      "name": "CWE-235"
+    },
+    {
+      "id": "298",
+      "cwe": "CWE-298",
+      "count": 8,
+      "description": "CWE-298",
+      "name": "CWE-298"
+    },
+    {
+      "id": "317",
+      "cwe": "CWE-317",
+      "count": 8,
+      "description": "CWE-317",
+      "name": "CWE-317"
+    },
+    {
+      "id": "421",
+      "cwe": "CWE-421",
+      "count": 8,
+      "description": "CWE-421",
+      "name": "CWE-421"
+    },
+    {
+      "id": "466",
+      "cwe": "CWE-466",
+      "count": 8,
+      "description": "CWE-466",
+      "name": "CWE-466"
+    },
+    {
+      "id": "544",
+      "cwe": "CWE-544",
+      "count": 8,
+      "description": "CWE-544",
+      "name": "CWE-544"
+    },
+    {
+      "id": "771",
+      "cwe": "CWE-771",
+      "count": 8,
+      "description": "CWE-771",
+      "name": "CWE-771"
+    },
+    {
+      "id": "1037",
+      "cwe": "CWE-1037",
+      "count": 8,
+      "description": "CWE-1037",
+      "name": "CWE-1037"
+    },
+    {
+      "id": "1282",
+      "cwe": "CWE-1282",
+      "count": 8,
+      "description": "CWE-1282",
+      "name": "CWE-1282"
+    },
+    {
+      "id": "1328",
+      "cwe": "CWE-1328",
+      "count": 8,
+      "description": "CWE-1328",
+      "name": "CWE-1328"
+    },
+    {
+      "id": "1335",
+      "cwe": "CWE-1335",
+      "count": 8,
+      "description": "CWE-1335",
+      "name": "CWE-1335"
+    },
+    {
+      "id": "1341",
+      "cwe": "CWE-1341",
+      "count": 8,
+      "description": "CWE-1341",
+      "name": "CWE-1341"
+    },
+    {
+      "id": "67",
+      "cwe": "CWE-67",
+      "count": 7,
+      "description": "CWE-67",
+      "name": "CWE-67"
+    },
+    {
+      "id": "97",
+      "cwe": "CWE-97",
+      "count": 7,
+      "description": "CWE-97",
+      "name": "CWE-97"
+    },
+    {
+      "id": "149",
+      "cwe": "CWE-149",
+      "count": 7,
+      "description": "CWE-149",
+      "name": "CWE-149"
+    },
+    {
+      "id": "192",
+      "cwe": "CWE-192",
+      "count": 7,
+      "description": "CWE-192",
+      "name": "CWE-192"
+    },
+    {
+      "id": "194",
+      "cwe": "CWE-194",
+      "count": 7,
+      "description": "CWE-194",
+      "name": "CWE-194"
+    },
+    {
+      "id": "219",
+      "cwe": "CWE-219",
+      "count": 7,
+      "description": "CWE-219",
+      "name": "CWE-219"
+    },
+    {
+      "id": "278",
+      "cwe": "CWE-278",
+      "count": 7,
+      "description": "CWE-278",
+      "name": "CWE-278"
+    },
+    {
+      "id": "342",
+      "cwe": "CWE-342",
+      "count": 7,
+      "description": "CWE-342",
+      "name": "CWE-342"
+    },
+    {
+      "id": "361",
+      "cwe": "CWE-361",
+      "count": 7,
+      "description": "CWE-361",
+      "name": "CWE-361"
+    },
+    {
+      "id": "454",
+      "cwe": "CWE-454",
+      "count": 7,
+      "description": "CWE-454",
+      "name": "CWE-454"
+    },
+    {
+      "id": "539",
+      "cwe": "CWE-539",
+      "count": 7,
+      "description": "CWE-539",
+      "name": "CWE-539"
+    },
+    {
+      "id": "784",
+      "cwe": "CWE-784",
+      "count": 7,
+      "description": "CWE-784",
+      "name": "CWE-784"
+    },
+    {
+      "id": "1024",
+      "cwe": "CWE-1024",
+      "count": 7,
+      "description": "CWE-1024",
+      "name": "CWE-1024"
+    },
+    {
+      "id": "1038",
+      "cwe": "CWE-1038",
+      "count": 7,
+      "description": "CWE-1038",
+      "name": "CWE-1038"
+    },
+    {
+      "id": "1077",
+      "cwe": "CWE-1077",
+      "count": 7,
+      "description": "CWE-1077",
+      "name": "CWE-1077"
+    },
+    {
+      "id": "1189",
+      "cwe": "CWE-1189",
+      "count": 7,
+      "description": "CWE-1189",
+      "name": "CWE-1189"
+    },
+    {
+      "id": "1204",
+      "cwe": "CWE-1204",
+      "count": 7,
+      "description": "CWE-1204",
+      "name": "CWE-1204"
+    },
+    {
+      "id": "1233",
+      "cwe": "CWE-1233",
+      "count": 7,
+      "description": "CWE-1233",
+      "name": "CWE-1233"
+    },
+    {
+      "id": "1254",
+      "cwe": "CWE-1254",
+      "count": 7,
+      "description": "CWE-1254",
+      "name": "CWE-1254"
+    },
+    {
+      "id": "1281",
+      "cwe": "CWE-1281",
+      "count": 7,
+      "description": "CWE-1281",
+      "name": "CWE-1281"
+    },
+    {
+      "id": "1389",
+      "cwe": "CWE-1389",
+      "count": 7,
+      "description": "CWE-1389",
+      "name": "CWE-1389"
+    },
+    {
+      "id": "18",
+      "cwe": "CWE-18",
+      "count": 6,
+      "description": "CWE-18",
+      "name": "CWE-18"
+    },
+    {
+      "id": "21",
+      "cwe": "CWE-21",
+      "count": 6,
+      "description": "CWE-21",
+      "name": "CWE-21"
+    },
+    {
+      "id": "37",
+      "cwe": "CWE-37",
+      "count": 6,
+      "description": "CWE-37",
+      "name": "CWE-37"
+    },
+    {
+      "id": "40",
+      "cwe": "CWE-40",
+      "count": 6,
+      "description": "CWE-40",
+      "name": "CWE-40"
+    },
+    {
+      "id": "156",
+      "cwe": "CWE-156",
+      "count": 6,
+      "description": "CWE-156",
+      "name": "CWE-156"
+    },
+    {
+      "id": "157",
+      "cwe": "CWE-157",
+      "count": 6,
+      "description": "CWE-157",
+      "name": "CWE-157"
+    },
+    {
+      "id": "182",
+      "cwe": "CWE-182",
+      "count": 6,
+      "description": "CWE-182",
+      "name": "CWE-182"
+    },
+    {
+      "id": "237",
+      "cwe": "CWE-237",
+      "count": 6,
+      "description": "CWE-237",
+      "name": "CWE-237"
+    },
+    {
+      "id": "249",
+      "cwe": "CWE-249",
+      "count": 6,
+      "description": "CWE-249",
+      "name": "CWE-249"
+    },
+    {
+      "id": "262",
+      "cwe": "CWE-262",
+      "count": 6,
+      "description": "CWE-262",
+      "name": "CWE-262"
+    },
+    {
+      "id": "368",
+      "cwe": "CWE-368",
+      "count": 6,
+      "description": "CWE-368",
+      "name": "CWE-368"
+    },
+    {
+      "id": "671",
+      "cwe": "CWE-671",
+      "count": 6,
+      "description": "CWE-671",
+      "name": "CWE-671"
+    },
+    {
+      "id": "688",
+      "cwe": "CWE-688",
+      "count": 6,
+      "description": "CWE-688",
+      "name": "CWE-688"
+    },
+    {
+      "id": "794",
+      "cwe": "CWE-794",
+      "count": 6,
+      "description": "CWE-794",
+      "name": "CWE-794"
+    },
+    {
+      "id": "925",
+      "cwe": "CWE-925",
+      "count": 6,
+      "description": "CWE-925",
+      "name": "CWE-925"
+    },
+    {
+      "id": "1116",
+      "cwe": "CWE-1116",
+      "count": 6,
+      "description": "CWE-1116",
+      "name": "CWE-1116"
+    },
+    {
+      "id": "1256",
+      "cwe": "CWE-1256",
+      "count": 6,
+      "description": "CWE-1256",
+      "name": "CWE-1256"
+    },
+    {
+      "id": "1265",
+      "cwe": "CWE-1265",
+      "count": 6,
+      "description": "CWE-1265",
+      "name": "CWE-1265"
+    },
+    {
+      "id": "1319",
+      "cwe": "CWE-1319",
+      "count": 6,
+      "description": "CWE-1319",
+      "name": "CWE-1319"
+    },
+    {
+      "id": "1320",
+      "cwe": "CWE-1320",
+      "count": 6,
+      "description": "CWE-1320",
+      "name": "CWE-1320"
+    },
+    {
+      "id": "1329",
+      "cwe": "CWE-1329",
+      "count": 6,
+      "description": "CWE-1329",
+      "name": "CWE-1329"
+    },
+    {
+      "id": "1384",
+      "cwe": "CWE-1384",
+      "count": 6,
+      "description": "CWE-1384",
+      "name": "CWE-1384"
+    },
+    {
+      "id": "62",
+      "cwe": "CWE-62",
+      "count": 5,
+      "description": "CWE-62",
+      "name": "CWE-62"
+    },
+    {
+      "id": "69",
+      "cwe": "CWE-69",
+      "count": 5,
+      "description": "CWE-69",
+      "name": "CWE-69"
+    },
+    {
+      "id": "128",
+      "cwe": "CWE-128",
+      "count": 5,
+      "description": "CWE-128",
+      "name": "CWE-128"
+    },
+    {
+      "id": "144",
+      "cwe": "CWE-144",
+      "count": 5,
+      "description": "CWE-144",
+      "name": "CWE-144"
+    },
+    {
+      "id": "153",
+      "cwe": "CWE-153",
+      "count": 5,
+      "description": "CWE-153",
+      "name": "CWE-153"
+    },
+    {
+      "id": "166",
+      "cwe": "CWE-166",
+      "count": 5,
+      "description": "CWE-166",
+      "name": "CWE-166"
+    },
+    {
+      "id": "167",
+      "cwe": "CWE-167",
+      "count": 5,
+      "description": "CWE-167",
+      "name": "CWE-167"
+    },
+    {
+      "id": "186",
+      "cwe": "CWE-186",
+      "count": 5,
+      "description": "CWE-186",
+      "name": "CWE-186"
+    },
+    {
+      "id": "231",
+      "cwe": "CWE-231",
+      "count": 5,
+      "description": "CWE-231",
+      "name": "CWE-231"
+    },
+    {
+      "id": "240",
+      "cwe": "CWE-240",
+      "count": 5,
+      "description": "CWE-240",
+      "name": "CWE-240"
+    },
+    {
+      "id": "343",
+      "cwe": "CWE-343",
+      "count": 5,
+      "description": "CWE-343",
+      "name": "CWE-343"
+    },
+    {
+      "id": "467",
+      "cwe": "CWE-467",
+      "count": 5,
+      "description": "CWE-467",
+      "name": "CWE-467"
+    },
+    {
+      "id": "473",
+      "cwe": "CWE-473",
+      "count": 5,
+      "description": "CWE-473",
+      "name": "CWE-473"
+    },
+    {
+      "id": "520",
+      "cwe": "CWE-520",
+      "count": 5,
+      "description": "CWE-520",
+      "name": "CWE-520"
+    },
+    {
+      "id": "527",
+      "cwe": "CWE-527",
+      "count": 5,
+      "description": "CWE-527",
+      "name": "CWE-527"
+    },
+    {
+      "id": "534",
+      "cwe": "CWE-534",
+      "count": 5,
+      "description": "CWE-534",
+      "name": "CWE-534"
+    },
+    {
+      "id": "550",
+      "cwe": "CWE-550",
+      "count": 5,
+      "description": "CWE-550",
+      "name": "CWE-550"
+    },
+    {
+      "id": "624",
+      "cwe": "CWE-624",
+      "count": 5,
+      "description": "CWE-624",
+      "name": "CWE-624"
+    },
+    {
+      "id": "627",
+      "cwe": "CWE-627",
+      "count": 5,
+      "description": "CWE-627",
+      "name": "CWE-627"
+    },
+    {
+      "id": "666",
+      "cwe": "CWE-666",
+      "count": 5,
+      "description": "CWE-666",
+      "name": "CWE-666"
+    },
+    {
+      "id": "675",
+      "cwe": "CWE-675",
+      "count": 5,
+      "description": "CWE-675",
+      "name": "CWE-675"
+    },
+    {
+      "id": "683",
+      "cwe": "CWE-683",
+      "count": 5,
+      "description": "CWE-683",
+      "name": "CWE-683"
+    },
+    {
+      "id": "774",
+      "cwe": "CWE-774",
+      "count": 5,
+      "description": "CWE-774",
+      "name": "CWE-774"
+    },
+    {
+      "id": "792",
+      "cwe": "CWE-792",
+      "count": 5,
+      "description": "CWE-792",
+      "name": "CWE-792"
+    },
+    {
+      "id": "1032",
+      "cwe": "CWE-1032",
+      "count": 5,
+      "description": "CWE-1032",
+      "name": "CWE-1032"
+    },
+    {
+      "id": "1068",
+      "cwe": "CWE-1068",
+      "count": 5,
+      "description": "CWE-1068",
+      "name": "CWE-1068"
+    },
+    {
+      "id": "1125",
+      "cwe": "CWE-1125",
+      "count": 5,
+      "description": "CWE-1125",
+      "name": "CWE-1125"
+    },
+    {
+      "id": "1245",
+      "cwe": "CWE-1245",
+      "count": 5,
+      "description": "CWE-1245",
+      "name": "CWE-1245"
+    },
+    {
+      "id": "1247",
+      "cwe": "CWE-1247",
+      "count": 5,
+      "description": "CWE-1247",
+      "name": "CWE-1247"
+    },
+    {
+      "id": "1255",
+      "cwe": "CWE-1255",
+      "count": 5,
+      "description": "CWE-1255",
+      "name": "CWE-1255"
+    },
+    {
+      "id": "1303",
+      "cwe": "CWE-1303",
+      "count": 5,
+      "description": "CWE-1303",
+      "name": "CWE-1303"
+    },
+    {
+      "id": "164",
+      "cwe": "CWE-164",
+      "count": 4,
+      "description": "CWE-164",
+      "name": "CWE-164"
+    },
+    {
+      "id": "205",
+      "cwe": "CWE-205",
+      "count": 4,
+      "description": "CWE-205",
+      "name": "CWE-205"
+    },
+    {
+      "id": "210",
+      "cwe": "CWE-210",
+      "count": 4,
+      "description": "CWE-210",
+      "name": "CWE-210"
+    },
+    {
+      "id": "216",
+      "cwe": "CWE-216",
+      "count": 4,
+      "description": "CWE-216",
+      "name": "CWE-216"
+    },
+    {
+      "id": "386",
+      "cwe": "CWE-386",
+      "count": 4,
+      "description": "CWE-386",
+      "name": "CWE-386"
+    },
+    {
+      "id": "414",
+      "cwe": "CWE-414",
+      "count": 4,
+      "description": "CWE-414",
+      "name": "CWE-414"
+    },
+    {
+      "id": "437",
+      "cwe": "CWE-437",
+      "count": 4,
+      "description": "CWE-437",
+      "name": "CWE-437"
+    },
+    {
+      "id": "468",
+      "cwe": "CWE-468",
+      "count": 4,
+      "description": "CWE-468",
+      "name": "CWE-468"
+    },
+    {
+      "id": "491",
+      "cwe": "CWE-491",
+      "count": 4,
+      "description": "CWE-491",
+      "name": "CWE-491"
+    },
+    {
+      "id": "597",
+      "cwe": "CWE-597",
+      "count": 4,
+      "description": "CWE-597",
+      "name": "CWE-597"
+    },
+    {
+      "id": "687",
+      "cwe": "CWE-687",
+      "count": 4,
+      "description": "CWE-687",
+      "name": "CWE-687"
+    },
+    {
+      "id": "767",
+      "cwe": "CWE-767",
+      "count": 4,
+      "description": "CWE-767",
+      "name": "CWE-767"
+    },
+    {
+      "id": "769",
+      "cwe": "CWE-769",
+      "count": 4,
+      "description": "CWE-769",
+      "name": "CWE-769"
+    },
+    {
+      "id": "780",
+      "cwe": "CWE-780",
+      "count": 4,
+      "description": "CWE-780",
+      "name": "CWE-780"
+    },
+    {
+      "id": "827",
+      "cwe": "CWE-827",
+      "count": 4,
+      "description": "CWE-827",
+      "name": "CWE-827"
+    },
+    {
+      "id": "920",
+      "cwe": "CWE-920",
+      "count": 4,
+      "description": "CWE-920",
+      "name": "CWE-920"
+    },
+    {
+      "id": "1059",
+      "cwe": "CWE-1059",
+      "count": 4,
+      "description": "CWE-1059",
+      "name": "CWE-1059"
+    },
+    {
+      "id": "1100",
+      "cwe": "CWE-1100",
+      "count": 4,
+      "description": "CWE-1100",
+      "name": "CWE-1100"
+    },
+    {
+      "id": "1176",
+      "cwe": "CWE-1176",
+      "count": 4,
+      "description": "CWE-1176",
+      "name": "CWE-1176"
+    },
+    {
+      "id": "1234",
+      "cwe": "CWE-1234",
+      "count": 4,
+      "description": "CWE-1234",
+      "name": "CWE-1234"
+    },
+    {
+      "id": "1257",
+      "cwe": "CWE-1257",
+      "count": 4,
+      "description": "CWE-1257",
+      "name": "CWE-1257"
+    },
+    {
+      "id": "1269",
+      "cwe": "CWE-1269",
+      "count": 4,
+      "description": "CWE-1269",
+      "name": "CWE-1269"
+    },
+    {
+      "id": "28",
+      "cwe": "CWE-28",
+      "count": 3,
+      "description": "CWE-28",
+      "name": "CWE-28"
+    },
+    {
+      "id": "50",
+      "cwe": "CWE-50",
+      "count": 3,
+      "description": "CWE-50",
+      "name": "CWE-50"
+    },
+    {
+      "id": "135",
+      "cwe": "CWE-135",
+      "count": 3,
+      "description": "CWE-135",
+      "name": "CWE-135"
+    },
+    {
+      "id": "142",
+      "cwe": "CWE-142",
+      "count": 3,
+      "description": "CWE-142",
+      "name": "CWE-142"
+    },
+    {
+      "id": "143",
+      "cwe": "CWE-143",
+      "count": 3,
+      "description": "CWE-143",
+      "name": "CWE-143"
+    },
+    {
+      "id": "148",
+      "cwe": "CWE-148",
+      "count": 3,
+      "description": "CWE-148",
+      "name": "CWE-148"
+    },
+    {
+      "id": "168",
+      "cwe": "CWE-168",
+      "count": 3,
+      "description": "CWE-168",
+      "name": "CWE-168"
+    },
+    {
+      "id": "227",
+      "cwe": "CWE-227",
+      "count": 3,
+      "description": "CWE-227",
+      "name": "CWE-227"
+    },
+    {
+      "id": "239",
+      "cwe": "CWE-239",
+      "count": 3,
+      "description": "CWE-239",
+      "name": "CWE-239"
+    },
+    {
+      "id": "336",
+      "cwe": "CWE-336",
+      "count": 3,
+      "description": "CWE-336",
+      "name": "CWE-336"
+    },
+    {
+      "id": "344",
+      "cwe": "CWE-344",
+      "count": 3,
+      "description": "CWE-344",
+      "name": "CWE-344"
+    },
+    {
+      "id": "435",
+      "cwe": "CWE-435",
+      "count": 3,
+      "description": "CWE-435",
+      "name": "CWE-435"
+    },
+    {
+      "id": "446",
+      "cwe": "CWE-446",
+      "count": 3,
+      "description": "CWE-446",
+      "name": "CWE-446"
+    },
+    {
+      "id": "447",
+      "cwe": "CWE-447",
+      "count": 3,
+      "description": "CWE-447",
+      "name": "CWE-447"
+    },
+    {
+      "id": "448",
+      "cwe": "CWE-448",
+      "count": 3,
+      "description": "CWE-448",
+      "name": "CWE-448"
+    },
+    {
+      "id": "450",
+      "cwe": "CWE-450",
+      "count": 3,
+      "description": "CWE-450",
+      "name": "CWE-450"
+    },
+    {
+      "id": "455",
+      "cwe": "CWE-455",
+      "count": 3,
+      "description": "CWE-455",
+      "name": "CWE-455"
+    },
+    {
+      "id": "463",
+      "cwe": "CWE-463",
+      "count": 3,
+      "description": "CWE-463",
+      "name": "CWE-463"
+    },
+    {
+      "id": "535",
+      "cwe": "CWE-535",
+      "count": 3,
+      "description": "CWE-535",
+      "name": "CWE-535"
+    },
+    {
+      "id": "557",
+      "cwe": "CWE-557",
+      "count": 3,
+      "description": "CWE-557",
+      "name": "CWE-557"
+    },
+    {
+      "id": "588",
+      "cwe": "CWE-588",
+      "count": 3,
+      "description": "CWE-588",
+      "name": "CWE-588"
+    },
+    {
+      "id": "605",
+      "cwe": "CWE-605",
+      "count": 3,
+      "description": "CWE-605",
+      "name": "CWE-605"
+    },
+    {
+      "id": "615",
+      "cwe": "CWE-615",
+      "count": 3,
+      "description": "CWE-615",
+      "name": "CWE-615"
+    },
+    {
+      "id": "623",
+      "cwe": "CWE-623",
+      "count": 3,
+      "description": "CWE-623",
+      "name": "CWE-623"
+    },
+    {
+      "id": "689",
+      "cwe": "CWE-689",
+      "count": 3,
+      "description": "CWE-689",
+      "name": "CWE-689"
+    },
+    {
+      "id": "756",
+      "cwe": "CWE-756",
+      "count": 3,
+      "description": "CWE-756",
+      "name": "CWE-756"
+    },
+    {
+      "id": "761",
+      "cwe": "CWE-761",
+      "count": 3,
+      "description": "CWE-761",
+      "name": "CWE-761"
+    },
+    {
+      "id": "828",
+      "cwe": "CWE-828",
+      "count": 3,
+      "description": "CWE-828",
+      "name": "CWE-828"
+    },
+    {
+      "id": "1039",
+      "cwe": "CWE-1039",
+      "count": 3,
+      "description": "CWE-1039",
+      "name": "CWE-1039"
+    },
+    {
+      "id": "1049",
+      "cwe": "CWE-1049",
+      "count": 3,
+      "description": "CWE-1049",
+      "name": "CWE-1049"
+    },
+    {
+      "id": "1108",
+      "cwe": "CWE-1108",
+      "count": 3,
+      "description": "CWE-1108",
+      "name": "CWE-1108"
+    },
+    {
+      "id": "1124",
+      "cwe": "CWE-1124",
+      "count": 3,
+      "description": "CWE-1124",
+      "name": "CWE-1124"
+    },
+    {
+      "id": "1187",
+      "cwe": "CWE-1187",
+      "count": 3,
+      "description": "CWE-1187",
+      "name": "CWE-1187"
+    },
+    {
+      "id": "1223",
+      "cwe": "CWE-1223",
+      "count": 3,
+      "description": "CWE-1223",
+      "name": "CWE-1223"
+    },
+    {
+      "id": "1231",
+      "cwe": "CWE-1231",
+      "count": 3,
+      "description": "CWE-1231",
+      "name": "CWE-1231"
+    },
+    {
+      "id": "1264",
+      "cwe": "CWE-1264",
+      "count": 3,
+      "description": "CWE-1264",
+      "name": "CWE-1264"
+    },
+    {
+      "id": "1279",
+      "cwe": "CWE-1279",
+      "count": 3,
+      "description": "CWE-1279",
+      "name": "CWE-1279"
+    },
+    {
+      "id": "1280",
+      "cwe": "CWE-1280",
+      "count": 3,
+      "description": "CWE-1280",
+      "name": "CWE-1280"
+    },
+    {
+      "id": "1283",
+      "cwe": "CWE-1283",
+      "count": 3,
+      "description": "CWE-1283",
+      "name": "CWE-1283"
+    },
+    {
+      "id": "1294",
+      "cwe": "CWE-1294",
+      "count": 3,
+      "description": "CWE-1294",
+      "name": "CWE-1294"
+    },
+    {
+      "id": "1298",
+      "cwe": "CWE-1298",
+      "count": 3,
+      "description": "CWE-1298",
+      "name": "CWE-1298"
+    },
+    {
+      "id": "1310",
+      "cwe": "CWE-1310",
+      "count": 3,
+      "description": "CWE-1310",
+      "name": "CWE-1310"
+    },
+    {
+      "id": "1332",
+      "cwe": "CWE-1332",
+      "count": 3,
+      "description": "CWE-1332",
+      "name": "CWE-1332"
+    },
+    {
+      "id": "1342",
+      "cwe": "CWE-1342",
+      "count": 3,
+      "description": "CWE-1342",
+      "name": "CWE-1342"
+    },
+    {
+      "id": "1",
+      "cwe": "CWE-1",
+      "count": 2,
+      "description": "CWE-1",
+      "name": "CWE-1"
+    },
+    {
+      "id": "5",
+      "cwe": "CWE-5",
+      "count": 2,
+      "description": "CWE-5",
+      "name": "CWE-5"
+    },
+    {
+      "id": "11",
+      "cwe": "CWE-11",
+      "count": 2,
+      "description": "CWE-11",
+      "name": "CWE-11"
+    },
+    {
+      "id": "30",
+      "cwe": "CWE-30",
+      "count": 2,
+      "description": "CWE-30",
+      "name": "CWE-30"
+    },
+    {
+      "id": "32",
+      "cwe": "CWE-32",
+      "count": 2,
+      "description": "CWE-32",
+      "name": "CWE-32"
+    },
+    {
+      "id": "57",
+      "cwe": "CWE-57",
+      "count": 2,
+      "description": "CWE-57",
+      "name": "CWE-57"
+    },
+    {
+      "id": "85",
+      "cwe": "CWE-85",
+      "count": 2,
+      "description": "CWE-85",
+      "name": "CWE-85"
+    },
+    {
+      "id": "111",
+      "cwe": "CWE-111",
+      "count": 2,
+      "description": "CWE-111",
+      "name": "CWE-111"
+    },
+    {
+      "id": "145",
+      "cwe": "CWE-145",
+      "count": 2,
+      "description": "CWE-145",
+      "name": "CWE-145"
+    },
+    {
+      "id": "188",
+      "cwe": "CWE-188",
+      "count": 2,
+      "description": "CWE-188",
+      "name": "CWE-188"
+    },
+    {
+      "id": "198",
+      "cwe": "CWE-198",
+      "count": 2,
+      "description": "CWE-198",
+      "name": "CWE-198"
+    },
+    {
+      "id": "234",
+      "cwe": "CWE-234",
+      "count": 2,
+      "description": "CWE-234",
+      "name": "CWE-234"
+    },
+    {
+      "id": "236",
+      "cwe": "CWE-236",
+      "count": 2,
+      "description": "CWE-236",
+      "name": "CWE-236"
+    },
+    {
+      "id": "301",
+      "cwe": "CWE-301",
+      "count": 2,
+      "description": "CWE-301",
+      "name": "CWE-301"
+    },
+    {
+      "id": "309",
+      "cwe": "CWE-309",
+      "count": 2,
+      "description": "CWE-309",
+      "name": "CWE-309"
+    },
+    {
+      "id": "339",
+      "cwe": "CWE-339",
+      "count": 2,
+      "description": "CWE-339",
+      "name": "CWE-339"
+    },
+    {
+      "id": "360",
+      "cwe": "CWE-360",
+      "count": 2,
+      "description": "CWE-360",
+      "name": "CWE-360"
+    },
+    {
+      "id": "396",
+      "cwe": "CWE-396",
+      "count": 2,
+      "description": "CWE-396",
+      "name": "CWE-396"
+    },
+    {
+      "id": "422",
+      "cwe": "CWE-422",
+      "count": 2,
+      "description": "CWE-422",
+      "name": "CWE-422"
+    },
+    {
+      "id": "430",
+      "cwe": "CWE-430",
+      "count": 2,
+      "description": "CWE-430",
+      "name": "CWE-430"
+    },
+    {
+      "id": "431",
+      "cwe": "CWE-431",
+      "count": 2,
+      "description": "CWE-431",
+      "name": "CWE-431"
+    },
+    {
+      "id": "465",
+      "cwe": "CWE-465",
+      "count": 2,
+      "description": "CWE-465",
+      "name": "CWE-465"
+    },
+    {
+      "id": "478",
+      "cwe": "CWE-478",
+      "count": 2,
+      "description": "CWE-478",
+      "name": "CWE-478"
+    },
+    {
+      "id": "479",
+      "cwe": "CWE-479",
+      "count": 2,
+      "description": "CWE-479",
+      "name": "CWE-479"
+    },
+    {
+      "id": "482",
+      "cwe": "CWE-482",
+      "count": 2,
+      "description": "CWE-482",
+      "name": "CWE-482"
+    },
+    {
+      "id": "484",
+      "cwe": "CWE-484",
+      "count": 2,
+      "description": "CWE-484",
+      "name": "CWE-484"
+    },
+    {
+      "id": "499",
+      "cwe": "CWE-499",
+      "count": 2,
+      "description": "CWE-499",
+      "name": "CWE-499"
+    },
+    {
+      "id": "514",
+      "cwe": "CWE-514",
+      "count": 2,
+      "description": "CWE-514",
+      "name": "CWE-514"
+    },
+    {
+      "id": "528",
+      "cwe": "CWE-528",
+      "count": 2,
+      "description": "CWE-528",
+      "name": "CWE-528"
+    },
+    {
+      "id": "531",
+      "cwe": "CWE-531",
+      "count": 2,
+      "description": "CWE-531",
+      "name": "CWE-531"
+    },
+    {
+      "id": "555",
+      "cwe": "CWE-555",
+      "count": 2,
+      "description": "CWE-555",
+      "name": "CWE-555"
+    },
+    {
+      "id": "563",
+      "cwe": "CWE-563",
+      "count": 2,
+      "description": "CWE-563",
+      "name": "CWE-563"
+    },
+    {
+      "id": "570",
+      "cwe": "CWE-570",
+      "count": 2,
+      "description": "CWE-570",
+      "name": "CWE-570"
+    },
+    {
+      "id": "618",
+      "cwe": "CWE-618",
+      "count": 2,
+      "description": "CWE-618",
+      "name": "CWE-618"
+    },
+    {
+      "id": "622",
+      "cwe": "CWE-622",
+      "count": 2,
+      "description": "CWE-622",
+      "name": "CWE-622"
+    },
+    {
+      "id": "652",
+      "cwe": "CWE-652",
+      "count": 2,
+      "description": "CWE-652",
+      "name": "CWE-652"
+    },
+    {
+      "id": "654",
+      "cwe": "CWE-654",
+      "count": 2,
+      "description": "CWE-654",
+      "name": "CWE-654"
+    },
+    {
+      "id": "685",
+      "cwe": "CWE-685",
+      "count": 2,
+      "description": "CWE-685",
+      "name": "CWE-685"
+    },
+    {
+      "id": "730",
+      "cwe": "CWE-730",
+      "count": 2,
+      "description": "CWE-730",
+      "name": "CWE-730"
+    },
+    {
+      "id": "815",
+      "cwe": "CWE-815",
+      "count": 2,
+      "description": "CWE-815",
+      "name": "CWE-815"
+    },
+    {
+      "id": "882",
+      "cwe": "CWE-882",
+      "count": 2,
+      "description": "CWE-882",
+      "name": "CWE-882"
+    },
+    {
+      "id": "910",
+      "cwe": "CWE-910",
+      "count": 2,
+      "description": "CWE-910",
+      "name": "CWE-910"
+    },
+    {
+      "id": "1018",
+      "cwe": "CWE-1018",
+      "count": 2,
+      "description": "CWE-1018",
+      "name": "CWE-1018"
+    },
+    {
+      "id": "1027",
+      "cwe": "CWE-1027",
+      "count": 2,
+      "description": "CWE-1027",
+      "name": "CWE-1027"
+    },
+    {
+      "id": "1046",
+      "cwe": "CWE-1046",
+      "count": 2,
+      "description": "CWE-1046",
+      "name": "CWE-1046"
+    },
+    {
+      "id": "1076",
+      "cwe": "CWE-1076",
+      "count": 2,
+      "description": "CWE-1076",
+      "name": "CWE-1076"
+    },
+    {
+      "id": "1103",
+      "cwe": "CWE-1103",
+      "count": 2,
+      "description": "CWE-1103",
+      "name": "CWE-1103"
+    },
+    {
+      "id": "1107",
+      "cwe": "CWE-1107",
+      "count": 2,
+      "description": "CWE-1107",
+      "name": "CWE-1107"
+    },
+    {
+      "id": "1112",
+      "cwe": "CWE-1112",
+      "count": 2,
+      "description": "CWE-1112",
+      "name": "CWE-1112"
+    },
+    {
+      "id": "1119",
+      "cwe": "CWE-1119",
+      "count": 2,
+      "description": "CWE-1119",
+      "name": "CWE-1119"
+    },
+    {
+      "id": "1164",
+      "cwe": "CWE-1164",
+      "count": 2,
+      "description": "CWE-1164",
+      "name": "CWE-1164"
+    },
+    {
+      "id": "1190",
+      "cwe": "CWE-1190",
+      "count": 2,
+      "description": "CWE-1190",
+      "name": "CWE-1190"
+    },
+    {
+      "id": "1221",
+      "cwe": "CWE-1221",
+      "count": 2,
+      "description": "CWE-1221",
+      "name": "CWE-1221"
+    },
+    {
+      "id": "1246",
+      "cwe": "CWE-1246",
+      "count": 2,
+      "description": "CWE-1246",
+      "name": "CWE-1246"
+    },
+    {
+      "id": "1251",
+      "cwe": "CWE-1251",
+      "count": 2,
+      "description": "CWE-1251",
+      "name": "CWE-1251"
+    },
+    {
+      "id": "1272",
+      "cwe": "CWE-1272",
+      "count": 2,
+      "description": "CWE-1272",
+      "name": "CWE-1272"
+    },
+    {
+      "id": "1301",
+      "cwe": "CWE-1301",
+      "count": 2,
+      "description": "CWE-1301",
+      "name": "CWE-1301"
+    },
+    {
+      "id": "1304",
+      "cwe": "CWE-1304",
+      "count": 2,
+      "description": "CWE-1304",
+      "name": "CWE-1304"
+    },
+    {
+      "id": "1313",
+      "cwe": "CWE-1313",
+      "count": 2,
+      "description": "CWE-1313",
+      "name": "CWE-1313"
+    },
+    {
+      "id": "1323",
+      "cwe": "CWE-1323",
+      "count": 2,
+      "description": "CWE-1323",
+      "name": "CWE-1323"
+    },
+    {
+      "id": "1334",
+      "cwe": "CWE-1334",
+      "count": 2,
+      "description": "CWE-1334",
+      "name": "CWE-1334"
+    },
+    {
+      "id": "6",
+      "cwe": "CWE-6",
+      "count": 1,
+      "description": "CWE-6",
+      "name": "CWE-6"
+    },
+    {
+      "id": "12",
+      "cwe": "CWE-12",
+      "count": 1,
+      "description": "CWE-12",
+      "name": "CWE-12"
+    },
+    {
+      "id": "34",
+      "cwe": "CWE-34",
+      "count": 1,
+      "description": "CWE-34",
+      "name": "CWE-34"
+    },
+    {
+      "id": "38",
+      "cwe": "CWE-38",
+      "count": 1,
+      "description": "CWE-38",
+      "name": "CWE-38"
+    },
+    {
+      "id": "39",
+      "cwe": "CWE-39",
+      "count": 1,
+      "description": "CWE-39",
+      "name": "CWE-39"
+    },
+    {
+      "id": "42",
+      "cwe": "CWE-42",
+      "count": 1,
+      "description": "CWE-42",
+      "name": "CWE-42"
+    },
+    {
+      "id": "43",
+      "cwe": "CWE-43",
+      "count": 1,
+      "description": "CWE-43",
+      "name": "CWE-43"
+    },
+    {
+      "id": "44",
+      "cwe": "CWE-44",
+      "count": 1,
+      "description": "CWE-44",
+      "name": "CWE-44"
+    },
+    {
+      "id": "46",
+      "cwe": "CWE-46",
+      "count": 1,
+      "description": "CWE-46",
+      "name": "CWE-46"
+    },
+    {
+      "id": "55",
+      "cwe": "CWE-55",
+      "count": 1,
+      "description": "CWE-55",
+      "name": "CWE-55"
+    },
+    {
+      "id": "58",
+      "cwe": "CWE-58",
+      "count": 1,
+      "description": "CWE-58",
+      "name": "CWE-58"
+    },
+    {
+      "id": "66",
+      "cwe": "CWE-66",
+      "count": 1,
+      "description": "CWE-66",
+      "name": "CWE-66"
+    },
+    {
+      "id": "102",
+      "cwe": "CWE-102",
+      "count": 1,
+      "description": "CWE-102",
+      "name": "CWE-102"
+    },
+    {
+      "id": "154",
+      "cwe": "CWE-154",
+      "count": 1,
+      "description": "CWE-154",
+      "name": "CWE-154"
+    },
+    {
+      "id": "160",
+      "cwe": "CWE-160",
+      "count": 1,
+      "description": "CWE-160",
+      "name": "CWE-160"
+    },
+    {
+      "id": "162",
+      "cwe": "CWE-162",
+      "count": 1,
+      "description": "CWE-162",
+      "name": "CWE-162"
+    },
+    {
+      "id": "175",
+      "cwe": "CWE-175",
+      "count": 1,
+      "description": "CWE-175",
+      "name": "CWE-175"
+    },
+    {
+      "id": "206",
+      "cwe": "CWE-206",
+      "count": 1,
+      "description": "CWE-206",
+      "name": "CWE-206"
+    },
+    {
+      "id": "207",
+      "cwe": "CWE-207",
+      "count": 1,
+      "description": "CWE-207",
+      "name": "CWE-207"
+    },
+    {
+      "id": "222",
+      "cwe": "CWE-222",
+      "count": 1,
+      "description": "CWE-222",
+      "name": "CWE-222"
+    },
+    {
+      "id": "224",
+      "cwe": "CWE-224",
+      "count": 1,
+      "description": "CWE-224",
+      "name": "CWE-224"
+    },
+    {
+      "id": "243",
+      "cwe": "CWE-243",
+      "count": 1,
+      "description": "CWE-243",
+      "name": "CWE-243"
+    },
+    {
+      "id": "245",
+      "cwe": "CWE-245",
+      "count": 1,
+      "description": "CWE-245",
+      "name": "CWE-245"
+    },
+    {
+      "id": "263",
+      "cwe": "CWE-263",
+      "count": 1,
+      "description": "CWE-263",
+      "name": "CWE-263"
+    },
+    {
+      "id": "292",
+      "cwe": "CWE-292",
+      "count": 1,
+      "description": "CWE-292",
+      "name": "CWE-292"
+    },
+    {
+      "id": "293",
+      "cwe": "CWE-293",
+      "count": 1,
+      "description": "CWE-293",
+      "name": "CWE-293"
+    },
+    {
+      "id": "314",
+      "cwe": "CWE-314",
+      "count": 1,
+      "description": "CWE-314",
+      "name": "CWE-314"
+    },
+    {
+      "id": "318",
+      "cwe": "CWE-318",
+      "count": 1,
+      "description": "CWE-318",
+      "name": "CWE-318"
+    },
+    {
+      "id": "333",
+      "cwe": "CWE-333",
+      "count": 1,
+      "description": "CWE-333",
+      "name": "CWE-333"
+    },
+    {
+      "id": "355",
+      "cwe": "CWE-355",
+      "count": 1,
+      "description": "CWE-355",
+      "name": "CWE-355"
+    },
+    {
+      "id": "370",
+      "cwe": "CWE-370",
+      "count": 1,
+      "description": "CWE-370",
+      "name": "CWE-370"
+    },
+    {
+      "id": "374",
+      "cwe": "CWE-374",
+      "count": 1,
+      "description": "CWE-374",
+      "name": "CWE-374"
+    },
+    {
+      "id": "382",
+      "cwe": "CWE-382",
+      "count": 1,
+      "description": "CWE-382",
+      "name": "CWE-382"
+    },
+    {
+      "id": "433",
+      "cwe": "CWE-433",
+      "count": 1,
+      "description": "CWE-433",
+      "name": "CWE-433"
+    },
+    {
+      "id": "443",
+      "cwe": "CWE-443",
+      "count": 1,
+      "description": "CWE-443",
+      "name": "CWE-443"
+    },
+    {
+      "id": "462",
+      "cwe": "CWE-462",
+      "count": 1,
+      "description": "CWE-462",
+      "name": "CWE-462"
+    },
+    {
+      "id": "469",
+      "cwe": "CWE-469",
+      "count": 1,
+      "description": "CWE-469",
+      "name": "CWE-469"
+    },
+    {
+      "id": "483",
+      "cwe": "CWE-483",
+      "count": 1,
+      "description": "CWE-483",
+      "name": "CWE-483"
+    },
+    {
+      "id": "485",
+      "cwe": "CWE-485",
+      "count": 1,
+      "description": "CWE-485",
+      "name": "CWE-485"
+    },
+    {
+      "id": "486",
+      "cwe": "CWE-486",
+      "count": 1,
+      "description": "CWE-486",
+      "name": "CWE-486"
+    },
+    {
+      "id": "495",
+      "cwe": "CWE-495",
+      "count": 1,
+      "description": "CWE-495",
+      "name": "CWE-495"
+    },
+    {
+      "id": "507",
+      "cwe": "CWE-507",
+      "count": 1,
+      "description": "CWE-507",
+      "name": "CWE-507"
+    },
+    {
+      "id": "508",
+      "cwe": "CWE-508",
+      "count": 1,
+      "description": "CWE-508",
+      "name": "CWE-508"
+    },
+    {
+      "id": "509",
+      "cwe": "CWE-509",
+      "count": 1,
+      "description": "CWE-509",
+      "name": "CWE-509"
+    },
+    {
+      "id": "511",
+      "cwe": "CWE-511",
+      "count": 1,
+      "description": "CWE-511",
+      "name": "CWE-511"
+    },
+    {
+      "id": "515",
+      "cwe": "CWE-515",
+      "count": 1,
+      "description": "CWE-515",
+      "name": "CWE-515"
+    },
+    {
+      "id": "529",
+      "cwe": "CWE-529",
+      "count": 1,
+      "description": "CWE-529",
+      "name": "CWE-529"
+    },
+    {
+      "id": "533",
+      "cwe": "CWE-533",
+      "count": 1,
+      "description": "CWE-533",
+      "name": "CWE-533"
+    },
+    {
+      "id": "541",
+      "cwe": "CWE-541",
+      "count": 1,
+      "description": "CWE-541",
+      "name": "CWE-541"
+    },
+    {
+      "id": "553",
+      "cwe": "CWE-553",
+      "count": 1,
+      "description": "CWE-553",
+      "name": "CWE-553"
+    },
+    {
+      "id": "556",
+      "cwe": "CWE-556",
+      "count": 1,
+      "description": "CWE-556",
+      "name": "CWE-556"
+    },
+    {
+      "id": "571",
+      "cwe": "CWE-571",
+      "count": 1,
+      "description": "CWE-571",
+      "name": "CWE-571"
+    },
+    {
+      "id": "587",
+      "cwe": "CWE-587",
+      "count": 1,
+      "description": "CWE-587",
+      "name": "CWE-587"
+    },
+    {
+      "id": "600",
+      "cwe": "CWE-600",
+      "count": 1,
+      "description": "CWE-600",
+      "name": "CWE-600"
+    },
+    {
+      "id": "621",
+      "cwe": "CWE-621",
+      "count": 1,
+      "description": "CWE-621",
+      "name": "CWE-621"
+    },
+    {
+      "id": "637",
+      "cwe": "CWE-637",
+      "count": 1,
+      "description": "CWE-637",
+      "name": "CWE-637"
+    },
+    {
+      "id": "638",
+      "cwe": "CWE-638",
+      "count": 1,
+      "description": "CWE-638",
+      "name": "CWE-638"
+    },
+    {
+      "id": "655",
+      "cwe": "CWE-655",
+      "count": 1,
+      "description": "CWE-655",
+      "name": "CWE-655"
+    },
+    {
+      "id": "663",
+      "cwe": "CWE-663",
+      "count": 1,
+      "description": "CWE-663",
+      "name": "CWE-663"
+    },
+    {
+      "id": "673",
+      "cwe": "CWE-673",
+      "count": 1,
+      "description": "CWE-673",
+      "name": "CWE-673"
+    },
+    {
+      "id": "695",
+      "cwe": "CWE-695",
+      "count": 1,
+      "description": "CWE-695",
+      "name": "CWE-695"
+    },
+    {
+      "id": "702",
+      "cwe": "CWE-702",
+      "count": 1,
+      "description": "CWE-702",
+      "name": "CWE-702"
+    },
+    {
+      "id": "714",
+      "cwe": "CWE-714",
+      "count": 1,
+      "description": "CWE-714",
+      "name": "CWE-714"
+    },
+    {
+      "id": "764",
+      "cwe": "CWE-764",
+      "count": 1,
+      "description": "CWE-764",
+      "name": "CWE-764"
+    },
+    {
+      "id": "765",
+      "cwe": "CWE-765",
+      "count": 1,
+      "description": "CWE-765",
+      "name": "CWE-765"
+    },
+    {
+      "id": "768",
+      "cwe": "CWE-768",
+      "count": 1,
+      "description": "CWE-768",
+      "name": "CWE-768"
+    },
+    {
+      "id": "797",
+      "cwe": "CWE-797",
+      "count": 1,
+      "description": "CWE-797",
+      "name": "CWE-797"
+    },
+    {
+      "id": "832",
+      "cwe": "CWE-832",
+      "count": 1,
+      "description": "CWE-832",
+      "name": "CWE-832"
+    },
+    {
+      "id": "846",
+      "cwe": "CWE-846",
+      "count": 1,
+      "description": "CWE-846",
+      "name": "CWE-846"
+    },
+    {
+      "id": "895",
+      "cwe": "CWE-895",
+      "count": 1,
+      "description": "CWE-895",
+      "name": "CWE-895"
+    },
+    {
+      "id": "952",
+      "cwe": "CWE-952",
+      "count": 1,
+      "description": "CWE-952",
+      "name": "CWE-952"
+    },
+    {
+      "id": "1026",
+      "cwe": "CWE-1026",
+      "count": 1,
+      "description": "CWE-1026",
+      "name": "CWE-1026"
+    },
+    {
+      "id": "1051",
+      "cwe": "CWE-1051",
+      "count": 1,
+      "description": "CWE-1051",
+      "name": "CWE-1051"
+    },
+    {
+      "id": "1055",
+      "cwe": "CWE-1055",
+      "count": 1,
+      "description": "CWE-1055",
+      "name": "CWE-1055"
+    },
+    {
+      "id": "1056",
+      "cwe": "CWE-1056",
+      "count": 1,
+      "description": "CWE-1056",
+      "name": "CWE-1056"
+    },
+    {
+      "id": "1057",
+      "cwe": "CWE-1057",
+      "count": 1,
+      "description": "CWE-1057",
+      "name": "CWE-1057"
+    },
+    {
+      "id": "1058",
+      "cwe": "CWE-1058",
+      "count": 1,
+      "description": "CWE-1058",
+      "name": "CWE-1058"
+    },
+    {
+      "id": "1066",
+      "cwe": "CWE-1066",
+      "count": 1,
+      "description": "CWE-1066",
+      "name": "CWE-1066"
+    },
+    {
+      "id": "1072",
+      "cwe": "CWE-1072",
+      "count": 1,
+      "description": "CWE-1072",
+      "name": "CWE-1072"
+    },
+    {
+      "id": "1078",
+      "cwe": "CWE-1078",
+      "count": 1,
+      "description": "CWE-1078",
+      "name": "CWE-1078"
+    },
+    {
+      "id": "1083",
+      "cwe": "CWE-1083",
+      "count": 1,
+      "description": "CWE-1083",
+      "name": "CWE-1083"
+    },
+    {
+      "id": "1091",
+      "cwe": "CWE-1091",
+      "count": 1,
+      "description": "CWE-1091",
+      "name": "CWE-1091"
+    },
+    {
+      "id": "1102",
+      "cwe": "CWE-1102",
+      "count": 1,
+      "description": "CWE-1102",
+      "name": "CWE-1102"
+    },
+    {
+      "id": "1106",
+      "cwe": "CWE-1106",
+      "count": 1,
+      "description": "CWE-1106",
+      "name": "CWE-1106"
+    },
+    {
+      "id": "1113",
+      "cwe": "CWE-1113",
+      "count": 1,
+      "description": "CWE-1113",
+      "name": "CWE-1113"
+    },
+    {
+      "id": "1118",
+      "cwe": "CWE-1118",
+      "count": 1,
+      "description": "CWE-1118",
+      "name": "CWE-1118"
+    },
+    {
+      "id": "1149",
+      "cwe": "CWE-1149",
+      "count": 1,
+      "description": "CWE-1149",
+      "name": "CWE-1149"
+    },
+    {
+      "id": "1174",
+      "cwe": "CWE-1174",
+      "count": 1,
+      "description": "CWE-1174",
+      "name": "CWE-1174"
+    },
+    {
+      "id": "1218",
+      "cwe": "CWE-1218",
+      "count": 1,
+      "description": "CWE-1218",
+      "name": "CWE-1218"
+    },
+    {
+      "id": "1222",
+      "cwe": "CWE-1222",
+      "count": 1,
+      "description": "CWE-1222",
+      "name": "CWE-1222"
+    },
+    {
+      "id": "1224",
+      "cwe": "CWE-1224",
+      "count": 1,
+      "description": "CWE-1224",
+      "name": "CWE-1224"
+    },
+    {
+      "id": "1249",
+      "cwe": "CWE-1249",
+      "count": 1,
+      "description": "CWE-1249",
+      "name": "CWE-1249"
+    },
+    {
+      "id": "1253",
+      "cwe": "CWE-1253",
+      "count": 1,
+      "description": "CWE-1253",
+      "name": "CWE-1253"
+    },
+    {
+      "id": "1268",
+      "cwe": "CWE-1268",
+      "count": 1,
+      "description": "CWE-1268",
+      "name": "CWE-1268"
+    },
+    {
+      "id": "1276",
+      "cwe": "CWE-1276",
+      "count": 1,
+      "description": "CWE-1276",
+      "name": "CWE-1276"
+    },
+    {
+      "id": "1277",
+      "cwe": "CWE-1277",
+      "count": 1,
+      "description": "CWE-1277",
+      "name": "CWE-1277"
+    },
+    {
+      "id": "1278",
+      "cwe": "CWE-1278",
+      "count": 1,
+      "description": "CWE-1278",
+      "name": "CWE-1278"
+    },
+    {
+      "id": "1290",
+      "cwe": "CWE-1290",
+      "count": 1,
+      "description": "CWE-1290",
+      "name": "CWE-1290"
+    },
+    {
+      "id": "1291",
+      "cwe": "CWE-1291",
+      "count": 1,
+      "description": "CWE-1291",
+      "name": "CWE-1291"
+    },
+    {
+      "id": "1312",
+      "cwe": "CWE-1312",
+      "count": 1,
+      "description": "CWE-1312",
+      "name": "CWE-1312"
+    },
+    {
+      "id": "1314",
+      "cwe": "CWE-1314",
+      "count": 1,
+      "description": "CWE-1314",
+      "name": "CWE-1314"
+    },
+    {
+      "id": "1316",
+      "cwe": "CWE-1316",
+      "count": 1,
+      "description": "CWE-1316",
+      "name": "CWE-1316"
+    },
+    {
+      "id": "1330",
+      "cwe": "CWE-1330",
+      "count": 1,
+      "description": "CWE-1330",
+      "name": "CWE-1330"
+    },
+    {
+      "id": "1339",
+      "cwe": "CWE-1339",
+      "count": 1,
+      "description": "CWE-1339",
+      "name": "CWE-1339"
+    },
+    {
+      "id": "1352",
+      "cwe": "CWE-1352",
+      "count": 1,
+      "description": "CWE-1352",
+      "name": "CWE-1352"
+    },
+    {
+      "id": "1366",
+      "cwe": "CWE-1366",
+      "count": 1,
+      "description": "CWE-1366",
+      "name": "CWE-1366"
+    }
+  ],
+  "top_cwes_limited": [
+    {
+      "id": "79",
+      "cwe": "CWE-79",
+      "count": 52474,
+      "description": "Cross-site Scripting (XSS)",
+      "name": "CWE-79: Cross-site Scripting (XSS)"
+    },
+    {
+      "id": "89",
+      "cwe": "CWE-89",
+      "count": 22369,
+      "description": "SQL Injection",
+      "name": "CWE-89: SQL Injection"
+    },
+    {
+      "id": "787",
+      "cwe": "CWE-787",
+      "count": 16263,
+      "description": "Out-of-bounds Write",
+      "name": "CWE-787: Out-of-bounds Write"
+    },
+    {
+      "id": "119",
+      "cwe": "CWE-119",
+      "count": 14902,
+      "description": "Buffer Overflow",
+      "name": "CWE-119: Buffer Overflow"
+    },
+    {
+      "id": "20",
+      "cwe": "CWE-20",
+      "count": 14083,
+      "description": "Improper Input Validation",
+      "name": "CWE-20: Improper Input Validation"
+    },
+    {
+      "id": "862",
+      "cwe": "CWE-862",
+      "count": 13649,
+      "description": "Missing Authorization",
+      "name": "CWE-862: Missing Authorization"
+    },
+    {
+      "id": "200",
+      "cwe": "CWE-200",
+      "count": 12679,
+      "description": "Information Exposure",
+      "name": "CWE-200: Information Exposure"
+    },
+    {
+      "id": "22",
+      "cwe": "CWE-22",
+      "count": 11926,
+      "description": "Path Traversal",
+      "name": "CWE-22: Path Traversal"
+    },
+    {
+      "id": "125",
+      "cwe": "CWE-125",
+      "count": 11512,
+      "description": "Out-of-bounds Read",
+      "name": "CWE-125: Out-of-bounds Read"
+    },
+    {
+      "id": "416",
+      "cwe": "CWE-416",
+      "count": 11191,
+      "description": "Use After Free",
+      "name": "CWE-416: Use After Free"
+    },
+    {
+      "id": "352",
+      "cwe": "CWE-352",
+      "count": 10322,
+      "description": "Cross-Site Request Forgery (CSRF)",
+      "name": "CWE-352: Cross-Site Request Forgery (CSRF)"
+    },
+    {
+      "id": "284",
+      "cwe": "CWE-284",
+      "count": 9611,
+      "description": "Improper Access Control",
+      "name": "CWE-284: Improper Access Control"
+    },
+    {
+      "id": "94",
+      "cwe": "CWE-94",
+      "count": 8081,
+      "description": "Code Injection",
+      "name": "CWE-94: Code Injection"
+    },
+    {
+      "id": "78",
+      "cwe": "CWE-78",
+      "count": 7863,
+      "description": "OS Command Injection",
+      "name": "CWE-78: OS Command Injection"
+    },
+    {
+      "id": "476",
+      "cwe": "CWE-476",
+      "count": 6303,
+      "description": "NULL Pointer Dereference",
+      "name": "CWE-476: NULL Pointer Dereference"
+    },
+    {
+      "id": "863",
+      "cwe": "CWE-863",
+      "count": 6290,
+      "description": "Incorrect Authorization",
+      "name": "CWE-863: Incorrect Authorization"
+    },
+    {
+      "id": "74",
+      "cwe": "CWE-74",
+      "count": 6087,
+      "description": "Injection",
+      "name": "CWE-74: Injection"
+    },
+    {
+      "id": "287",
+      "cwe": "CWE-287",
+      "count": 5820,
+      "description": "Improper Authentication",
+      "name": "CWE-287: Improper Authentication"
+    },
+    {
+      "id": "264",
+      "cwe": "CWE-264",
+      "count": 5517,
+      "description": "Permissions, Privileges, and Access Controls",
+      "name": "CWE-264: Permissions, Privileges, and Access Controls"
+    },
+    {
+      "id": "918",
+      "cwe": "CWE-918",
+      "count": 4790,
+      "description": "Server-Side Request Forgery (SSRF)",
+      "name": "CWE-918: Server-Side Request Forgery (SSRF)"
+    }
+  ]
+}
