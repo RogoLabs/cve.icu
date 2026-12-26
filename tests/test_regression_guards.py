@@ -175,7 +175,7 @@ class TestVerifyDataFreshness:
             builder.verify_data_freshness()
 
     def test_missing_source_last_run_warns_but_passes(self, builder):
-        """cache_info files from the async path carry no producer timestamp.
+        """Without a producer manifest, cache_info carries no producer timestamp.
 
         Nothing to measure against, so the build should not be blocked on it.
         """

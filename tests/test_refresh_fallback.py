@@ -7,11 +7,17 @@ print a success message and exit 0 in about a second, having fetched nothing.
 
 from __future__ import annotations
 
+import hashlib
+import json
+import time
 from unittest.mock import MagicMock, patch
 
+import httpx
 import pytest
+from download_cve_data import CVEDataDownloader
 
 from build import CVESiteBuilder
+from tests.fakes import FakeHttpClient
 
 
 @pytest.fixture
@@ -109,3 +115,69 @@ class TestRefreshDataSync:
             assert builder.refresh_data_sync(force=True) is True
         d.parse_epss_csv.assert_not_called()
         d.parse_kev_json.assert_called_once()
+
+
+NVD_URL = "https://nvd.handsonhacking.org/nvd.json"
+MANIFEST_URL = "https://nvd.handsonhacking.org/metadata.json"
+BODY = b'[{"cve": {"id": "CVE-2026-0001"}}]'
+
+
+@pytest.fixture
+def us_central(monkeypatch):
+    """Run in a time zone behind UTC, where a local timestamp reads as hours old."""
+    monkeypatch.setenv("TZ", "America/Chicago")
+    time.tzset()
+    yield
+    monkeypatch.undo()
+    time.tzset()
+
+
+def manifest_for(body: bytes, run: str = "2026-12-24T17:00:00+00:00") -> dict:
+    return {
+        "last_run_iso": run,
+        "cve_count": 1,
+        "completeness_ratio": 1.0,
+        "bytes": len(body),
+        "sha256": hashlib.sha256(body).hexdigest(),
+    }
+
+
+class TestAsyncRefresh:
+    """The parallel refresh, with every source faked at the HTTP layer."""
+
+    def refresh(self, builder, manifest, body=BODY, latest_manifest=None):
+        client = FakeHttpClient()
+        client.add_response(NVD_URL, content=body)
+        client.add_response(MANIFEST_URL, json_data=latest_manifest or manifest)
+        real_client = httpx.AsyncClient
+        others = httpx.MockTransport(lambda _request: httpx.Response(200, content=b"{}"))
+        with (
+            patch.object(CVESiteBuilder, "verify_source_manifest", return_value=manifest),
+            patch("download_cve_data.RequestsHttpClient", return_value=client),
+            patch("data.async_downloader.httpx.AsyncClient", lambda **_kw: real_client(transport=others)),
+        ):
+            return builder.refresh_data(force=True)
+
+    def test_the_build_reuses_a_refreshed_feed(self, builder, us_central):
+        assert self.refresh(builder, manifest_for(BODY)) is True
+
+        assert CVEDataDownloader(cache_dir=builder.cache_dir, quiet=True).is_cache_valid()
+
+    def test_records_when_the_feed_was_produced(self, builder):
+        manifest = manifest_for(BODY)
+        assert self.refresh(builder, manifest) is True
+
+        assert builder.source_provenance()["source_last_run"] == manifest["last_run_iso"]
+        assert json.loads((builder.cache_dir / "source_manifest.json").read_text()) == manifest
+
+    def test_rejects_a_feed_that_does_not_match_the_manifest(self, builder):
+        assert self.refresh(builder, manifest_for(b"something else")) is False
+
+        assert not (builder.cache_dir / "nvd.json").exists()
+        assert not (builder.cache_dir / "source_manifest.json").exists()
+
+    def test_records_the_newer_manifest_when_a_publish_lands_mid_download(self, builder):
+        newer = manifest_for(BODY, run="2026-12-24T18:00:00+00:00")
+        assert self.refresh(builder, manifest_for(b"older feed"), latest_manifest=newer) is True
+
+        assert json.loads((builder.cache_dir / "source_manifest.json").read_text()) == newer
