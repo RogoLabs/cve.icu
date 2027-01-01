@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import UTC, datetime
 
 import pytest
@@ -107,6 +108,22 @@ class TestCpe:
         assert [(v["vendor"], v["count"]) for v in vendors] == [("acme", 2)]
         products = cpe.generate_current_year_cpe_analysis({})["top_products"]
         assert [(p["product"], p["count"]) for p in products] == [("os", 1)]
+
+    def test_new_year_without_cpe_data_still_writes_the_file(self, tmp_path):
+        # January 1: the new year has CVEs, but NVD hasn't added CPE data yet.
+        source = FakeSource(
+            [
+                record("CVE-2026-1", "2026-12-31T00:00:00", cpe="cpe:2.3:a:acme:widget:1.0:*:*:*:*:*:*:*"),
+                record("CVE-2027-1", "2027-01-01T00:00:00"),
+            ]
+        )
+        cpe = CPEAnalyzer(tmp_path, tmp_path, tmp_path, quiet=True, current_year=2027, source=source)
+        result = cpe.generate_current_year_cpe_analysis({})
+        assert result["year"] == 2027
+        assert result["total_unique_cpes"] == 0
+        assert result["top_vendors"] == []
+        written = json.loads((tmp_path / "cpe_analysis_current_year.json").read_text())
+        assert written == result
 
 
 class TestCwe:

@@ -119,14 +119,21 @@ class CPEAnalyzer:
         logger.info("    🔍 Generating current year CPE analysis...")
 
         tally = self._tally(year=self.current_year)
-        if not tally:
-            logger.warning(f"    ⚠️  No CPE data found for {self.current_year}")
-            return {}
+        if tally:
+            summary = self._summarize(tally, top_cpes=30, top_names=15)
+        else:
+            # Normal for the first days of a year: NVD adds CPE configurations
+            # days after a CVE is published, so on January 1 the new year has
+            # CVEs but no product data yet. Publish an empty analysis for the
+            # year rather than nothing, which the build treats as a missing
+            # artifact and fails on (every run of 2027-01-01 did).
+            logger.warning(f"    ⚠️  No CPE data found for {self.current_year} yet, publishing an empty analysis")
+            summary = {k: v for k, v in self._generate_minimal_cpe_analysis().items() if k != "generated_at"}
 
         cpe_analysis = {
             "generated_at": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
             "year": self.current_year,
-            **self._summarize(tally, top_cpes=30, top_names=15),
+            **summary,
         }
         with open(self.data_dir / "cpe_analysis_current_year.json", "w") as f:
             json.dump(cpe_analysis, f, indent=2)
