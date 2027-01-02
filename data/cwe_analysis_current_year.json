@@ -1,0 +1,838 @@
+{
+  "generated_at": "2027-01-02T13:53:27.023019Z",
+  "total_cves_with_cwe": 380,
+  "total_cves": 381,
+  "total_cwe_assignments": 415,
+  "total_unique_cwes": 98,
+  "top_cwes": [
+    {
+      "id": "79",
+      "cwe": "CWE-79",
+      "count": 45,
+      "description": "Cross-site Scripting (XSS)",
+      "name": "CWE-79: Cross-site Scripting (XSS)"
+    },
+    {
+      "id": "22",
+      "cwe": "CWE-22",
+      "count": 23,
+      "description": "Path Traversal",
+      "name": "CWE-22: Path Traversal"
+    },
+    {
+      "id": "693",
+      "cwe": "CWE-693",
+      "count": 20,
+      "description": "Protection Mechanism Failure",
+      "name": "CWE-693: Protection Mechanism Failure"
+    },
+    {
+      "id": "862",
+      "cwe": "CWE-862",
+      "count": 20,
+      "description": "Missing Authorization",
+      "name": "CWE-862: Missing Authorization"
+    },
+    {
+      "id": "639",
+      "cwe": "CWE-639",
+      "count": 18,
+      "description": "Authorization Bypass Through User-Controlled Key (IDOR)",
+      "name": "CWE-639: Authorization Bypass Through User-Controlled Key (IDOR)"
+    },
+    {
+      "id": "918",
+      "cwe": "CWE-918",
+      "count": 14,
+      "description": "Server-Side Request Forgery (SSRF)",
+      "name": "CWE-918: Server-Side Request Forgery (SSRF)"
+    },
+    {
+      "id": "80",
+      "cwe": "CWE-80",
+      "count": 13,
+      "description": "CWE-80",
+      "name": "CWE-80"
+    },
+    {
+      "id": "125",
+      "cwe": "CWE-125",
+      "count": 12,
+      "description": "Out-of-bounds Read",
+      "name": "CWE-125: Out-of-bounds Read"
+    },
+    {
+      "id": "306",
+      "cwe": "CWE-306",
+      "count": 12,
+      "description": "Missing Authentication for Critical Function",
+      "name": "CWE-306: Missing Authentication for Critical Function"
+    },
+    {
+      "id": "770",
+      "cwe": "CWE-770",
+      "count": 12,
+      "description": "Allocation of Resources Without Limits or Throttling",
+      "name": "CWE-770: Allocation of Resources Without Limits or Throttling"
+    },
+    {
+      "id": "863",
+      "cwe": "CWE-863",
+      "count": 11,
+      "description": "Incorrect Authorization",
+      "name": "CWE-863: Incorrect Authorization"
+    },
+    {
+      "id": "502",
+      "cwe": "CWE-502",
+      "count": 10,
+      "description": "Deserialization of Untrusted Data",
+      "name": "CWE-502: Deserialization of Untrusted Data"
+    },
+    {
+      "id": "74",
+      "cwe": "CWE-74",
+      "count": 7,
+      "description": "Injection",
+      "name": "CWE-74: Injection"
+    },
+    {
+      "id": "307",
+      "cwe": "CWE-307",
+      "count": 7,
+      "description": "Excessive Authentication Attempts",
+      "name": "CWE-307: Excessive Authentication Attempts"
+    },
+    {
+      "id": "787",
+      "cwe": "CWE-787",
+      "count": 7,
+      "description": "Out-of-bounds Write",
+      "name": "CWE-787: Out-of-bounds Write"
+    },
+    {
+      "id": "89",
+      "cwe": "CWE-89",
+      "count": 6,
+      "description": "SQL Injection",
+      "name": "CWE-89: SQL Injection"
+    },
+    {
+      "id": "94",
+      "cwe": "CWE-94",
+      "count": 6,
+      "description": "Code Injection",
+      "name": "CWE-94: Code Injection"
+    },
+    {
+      "id": "121",
+      "cwe": "CWE-121",
+      "count": 6,
+      "description": "Stack-based Buffer Overflow",
+      "name": "CWE-121: Stack-based Buffer Overflow"
+    },
+    {
+      "id": "352",
+      "cwe": "CWE-352",
+      "count": 6,
+      "description": "Cross-Site Request Forgery (CSRF)",
+      "name": "CWE-352: Cross-Site Request Forgery (CSRF)"
+    },
+    {
+      "id": "20",
+      "cwe": "CWE-20",
+      "count": 5,
+      "description": "Improper Input Validation",
+      "name": "CWE-20: Improper Input Validation"
+    },
+    {
+      "id": "77",
+      "cwe": "CWE-77",
+      "count": 5,
+      "description": "Command Injection",
+      "name": "CWE-77: Command Injection"
+    },
+    {
+      "id": "78",
+      "cwe": "CWE-78",
+      "count": 5,
+      "description": "OS Command Injection",
+      "name": "CWE-78: OS Command Injection"
+    },
+    {
+      "id": "119",
+      "cwe": "CWE-119",
+      "count": 5,
+      "description": "Buffer Overflow",
+      "name": "CWE-119: Buffer Overflow"
+    },
+    {
+      "id": "130",
+      "cwe": "CWE-130",
+      "count": 5,
+      "description": "CWE-130",
+      "name": "CWE-130"
+    },
+    {
+      "id": "190",
+      "cwe": "CWE-190",
+      "count": 5,
+      "description": "Integer Overflow",
+      "name": "CWE-190: Integer Overflow"
+    },
+    {
+      "id": "434",
+      "cwe": "CWE-434",
+      "count": 5,
+      "description": "Unrestricted Upload of File with Dangerous Type",
+      "name": "CWE-434: Unrestricted Upload of File with Dangerous Type"
+    },
+    {
+      "id": "59",
+      "cwe": "CWE-59",
+      "count": 4,
+      "description": "Link Following",
+      "name": "CWE-59: Link Following"
+    },
+    {
+      "id": "88",
+      "cwe": "CWE-88",
+      "count": 4,
+      "description": "Argument Injection",
+      "name": "CWE-88: Argument Injection"
+    },
+    {
+      "id": "287",
+      "cwe": "CWE-287",
+      "count": 4,
+      "description": "Improper Authentication",
+      "name": "CWE-287: Improper Authentication"
+    },
+    {
+      "id": "347",
+      "cwe": "CWE-347",
+      "count": 4,
+      "description": "Improper Verification of Cryptographic Signature",
+      "name": "CWE-347: Improper Verification of Cryptographic Signature"
+    },
+    {
+      "id": "407",
+      "cwe": "CWE-407",
+      "count": 4,
+      "description": "CWE-407",
+      "name": "CWE-407"
+    },
+    {
+      "id": "416",
+      "cwe": "CWE-416",
+      "count": 4,
+      "description": "Use After Free",
+      "name": "CWE-416: Use After Free"
+    },
+    {
+      "id": "476",
+      "cwe": "CWE-476",
+      "count": 4,
+      "description": "NULL Pointer Dereference",
+      "name": "CWE-476: NULL Pointer Dereference"
+    },
+    {
+      "id": "669",
+      "cwe": "CWE-669",
+      "count": 4,
+      "description": "Incorrect Resource Transfer Between Spheres",
+      "name": "CWE-669: Incorrect Resource Transfer Between Spheres"
+    },
+    {
+      "id": "191",
+      "cwe": "CWE-191",
+      "count": 3,
+      "description": "Integer Underflow",
+      "name": "CWE-191: Integer Underflow"
+    },
+    {
+      "id": "201",
+      "cwe": "CWE-201",
+      "count": 3,
+      "description": "CWE-201",
+      "name": "CWE-201"
+    },
+    {
+      "id": "248",
+      "cwe": "CWE-248",
+      "count": 3,
+      "description": "CWE-248",
+      "name": "CWE-248"
+    },
+    {
+      "id": "284",
+      "cwe": "CWE-284",
+      "count": 3,
+      "description": "Improper Access Control",
+      "name": "CWE-284: Improper Access Control"
+    },
+    {
+      "id": "290",
+      "cwe": "CWE-290",
+      "count": 3,
+      "description": "Authentication Bypass by Spoofing",
+      "name": "CWE-290: Authentication Bypass by Spoofing"
+    },
+    {
+      "id": "346",
+      "cwe": "CWE-346",
+      "count": 3,
+      "description": "CWE-346",
+      "name": "CWE-346"
+    },
+    {
+      "id": "362",
+      "cwe": "CWE-362",
+      "count": 3,
+      "description": "Race Condition",
+      "name": "CWE-362: Race Condition"
+    },
+    {
+      "id": "601",
+      "cwe": "CWE-601",
+      "count": 3,
+      "description": "Open Redirect",
+      "name": "CWE-601: Open Redirect"
+    },
+    {
+      "id": "73",
+      "cwe": "CWE-73",
+      "count": 2,
+      "description": "External Control of File Name or Path",
+      "name": "CWE-73: External Control of File Name or Path"
+    },
+    {
+      "id": "122",
+      "cwe": "CWE-122",
+      "count": 2,
+      "description": "Heap-based Buffer Overflow",
+      "name": "CWE-122: Heap-based Buffer Overflow"
+    },
+    {
+      "id": "178",
+      "cwe": "CWE-178",
+      "count": 2,
+      "description": "CWE-178",
+      "name": "CWE-178"
+    },
+    {
+      "id": "200",
+      "cwe": "CWE-200",
+      "count": 2,
+      "description": "Information Exposure",
+      "name": "CWE-200: Information Exposure"
+    },
+    {
+      "id": "203",
+      "cwe": "CWE-203",
+      "count": 2,
+      "description": "Observable Discrepancy",
+      "name": "CWE-203: Observable Discrepancy"
+    },
+    {
+      "id": "252",
+      "cwe": "CWE-252",
+      "count": 2,
+      "description": "Unchecked Return Value",
+      "name": "CWE-252: Unchecked Return Value"
+    },
+    {
+      "id": "459",
+      "cwe": "CWE-459",
+      "count": 2,
+      "description": "Incomplete Cleanup",
+      "name": "CWE-459: Incomplete Cleanup"
+    },
+    {
+      "id": "573",
+      "cwe": "CWE-573",
+      "count": 2,
+      "description": "CWE-573",
+      "name": "CWE-573"
+    },
+    {
+      "id": "602",
+      "cwe": "CWE-602",
+      "count": 2,
+      "description": "CWE-602",
+      "name": "CWE-602"
+    },
+    {
+      "id": "674",
+      "cwe": "CWE-674",
+      "count": 2,
+      "description": "Uncontrolled Recursion",
+      "name": "CWE-674: Uncontrolled Recursion"
+    },
+    {
+      "id": "829",
+      "cwe": "CWE-829",
+      "count": 2,
+      "description": "Inclusion of Functionality from Untrusted Control Sphere",
+      "name": "CWE-829: Inclusion of Functionality from Untrusted Control Sphere"
+    },
+    {
+      "id": "835",
+      "cwe": "CWE-835",
+      "count": 2,
+      "description": "Infinite Loop",
+      "name": "CWE-835: Infinite Loop"
+    },
+    {
+      "id": "915",
+      "cwe": "CWE-915",
+      "count": 2,
+      "description": "Mass Assignment",
+      "name": "CWE-915: Mass Assignment"
+    },
+    {
+      "id": "24",
+      "cwe": "CWE-24",
+      "count": 1,
+      "description": "CWE-24",
+      "name": "CWE-24"
+    },
+    {
+      "id": "95",
+      "cwe": "CWE-95",
+      "count": 1,
+      "description": "Eval Injection",
+      "name": "CWE-95: Eval Injection"
+    },
+    {
+      "id": "98",
+      "cwe": "CWE-98",
+      "count": 1,
+      "description": "PHP Remote File Inclusion",
+      "name": "CWE-98: PHP Remote File Inclusion"
+    },
+    {
+      "id": "113",
+      "cwe": "CWE-113",
+      "count": 1,
+      "description": "HTTP Response Splitting",
+      "name": "CWE-113: HTTP Response Splitting"
+    },
+    {
+      "id": "184",
+      "cwe": "CWE-184",
+      "count": 1,
+      "description": "CWE-184",
+      "name": "CWE-184"
+    },
+    {
+      "id": "185",
+      "cwe": "CWE-185",
+      "count": 1,
+      "description": "CWE-185",
+      "name": "CWE-185"
+    },
+    {
+      "id": "189",
+      "cwe": "CWE-189",
+      "count": 1,
+      "description": "Numeric Errors",
+      "name": "CWE-189: Numeric Errors"
+    },
+    {
+      "id": "204",
+      "cwe": "CWE-204",
+      "count": 1,
+      "description": "CWE-204",
+      "name": "CWE-204"
+    },
+    {
+      "id": "285",
+      "cwe": "CWE-285",
+      "count": 1,
+      "description": "Improper Authorization",
+      "name": "CWE-285: Improper Authorization"
+    },
+    {
+      "id": "288",
+      "cwe": "CWE-288",
+      "count": 1,
+      "description": "Authentication Bypass Using an Alternate Path",
+      "name": "CWE-288: Authentication Bypass Using an Alternate Path"
+    },
+    {
+      "id": "299",
+      "cwe": "CWE-299",
+      "count": 1,
+      "description": "CWE-299",
+      "name": "CWE-299"
+    },
+    {
+      "id": "303",
+      "cwe": "CWE-303",
+      "count": 1,
+      "description": "CWE-303",
+      "name": "CWE-303"
+    },
+    {
+      "id": "319",
+      "cwe": "CWE-319",
+      "count": 1,
+      "description": "Cleartext Transmission of Sensitive Information",
+      "name": "CWE-319: Cleartext Transmission of Sensitive Information"
+    },
+    {
+      "id": "321",
+      "cwe": "CWE-321",
+      "count": 1,
+      "description": "Hard-coded Cryptographic Key",
+      "name": "CWE-321: Hard-coded Cryptographic Key"
+    },
+    {
+      "id": "331",
+      "cwe": "CWE-331",
+      "count": 1,
+      "description": "CWE-331",
+      "name": "CWE-331"
+    },
+    {
+      "id": "359",
+      "cwe": "CWE-359",
+      "count": 1,
+      "description": "CWE-359",
+      "name": "CWE-359"
+    },
+    {
+      "id": "367",
+      "cwe": "CWE-367",
+      "count": 1,
+      "description": "Time-of-check Time-of-use (TOCTOU) Race Condition",
+      "name": "CWE-367: Time-of-check Time-of-use (TOCTOU) Race Condition"
+    },
+    {
+      "id": "384",
+      "cwe": "CWE-384",
+      "count": 1,
+      "description": "Session Fixation",
+      "name": "CWE-384: Session Fixation"
+    },
+    {
+      "id": "401",
+      "cwe": "CWE-401",
+      "count": 1,
+      "description": "Memory Leak",
+      "name": "CWE-401: Memory Leak"
+    },
+    {
+      "id": "404",
+      "cwe": "CWE-404",
+      "count": 1,
+      "description": "Improper Resource Shutdown or Release",
+      "name": "CWE-404: Improper Resource Shutdown or Release"
+    },
+    {
+      "id": "444",
+      "cwe": "CWE-444",
+      "count": 1,
+      "description": "HTTP Request Smuggling",
+      "name": "CWE-444: HTTP Request Smuggling"
+    },
+    {
+      "id": "488",
+      "cwe": "CWE-488",
+      "count": 1,
+      "description": "CWE-488",
+      "name": "CWE-488"
+    },
+    {
+      "id": "489",
+      "cwe": "CWE-489",
+      "count": 1,
+      "description": "Active Debug Code",
+      "name": "CWE-489: Active Debug Code"
+    },
+    {
+      "id": "522",
+      "cwe": "CWE-522",
+      "count": 1,
+      "description": "Insufficiently Protected Credentials",
+      "name": "CWE-522: Insufficiently Protected Credentials"
+    },
+    {
+      "id": "538",
+      "cwe": "CWE-538",
+      "count": 1,
+      "description": "Sensitive Information in an Externally-Accessible File",
+      "name": "CWE-538: Sensitive Information in an Externally-Accessible File"
+    },
+    {
+      "id": "552",
+      "cwe": "CWE-552",
+      "count": 1,
+      "description": "Files or Directories Accessible to External Parties",
+      "name": "CWE-552: Files or Directories Accessible to External Parties"
+    },
+    {
+      "id": "640",
+      "cwe": "CWE-640",
+      "count": 1,
+      "description": "Weak Password Recovery Mechanism",
+      "name": "CWE-640: Weak Password Recovery Mechanism"
+    },
+    {
+      "id": "670",
+      "cwe": "CWE-670",
+      "count": 1,
+      "description": "Always-Incorrect Control Flow Implementation",
+      "name": "CWE-670: Always-Incorrect Control Flow Implementation"
+    },
+    {
+      "id": "732",
+      "cwe": "CWE-732",
+      "count": 1,
+      "description": "Incorrect Permission Assignment for Critical Resource",
+      "name": "CWE-732: Incorrect Permission Assignment for Critical Resource"
+    },
+    {
+      "id": "754",
+      "cwe": "CWE-754",
+      "count": 1,
+      "description": "Improper Check for Unusual or Exceptional Conditions",
+      "name": "CWE-754: Improper Check for Unusual or Exceptional Conditions"
+    },
+    {
+      "id": "757",
+      "cwe": "CWE-757",
+      "count": 1,
+      "description": "CWE-757",
+      "name": "CWE-757"
+    },
+    {
+      "id": "772",
+      "cwe": "CWE-772",
+      "count": 1,
+      "description": "Missing Release of Resource after Effective Lifetime",
+      "name": "CWE-772: Missing Release of Resource after Effective Lifetime"
+    },
+    {
+      "id": "777",
+      "cwe": "CWE-777",
+      "count": 1,
+      "description": "CWE-777",
+      "name": "CWE-777"
+    },
+    {
+      "id": "798",
+      "cwe": "CWE-798",
+      "count": 1,
+      "description": "Hard-coded Credentials",
+      "name": "CWE-798: Hard-coded Credentials"
+    },
+    {
+      "id": "837",
+      "cwe": "CWE-837",
+      "count": 1,
+      "description": "CWE-837",
+      "name": "CWE-837"
+    },
+    {
+      "id": "843",
+      "cwe": "CWE-843",
+      "count": 1,
+      "description": "Type Confusion",
+      "name": "CWE-843: Type Confusion"
+    },
+    {
+      "id": "908",
+      "cwe": "CWE-908",
+      "count": 1,
+      "description": "Use of Uninitialized Resource",
+      "name": "CWE-908: Use of Uninitialized Resource"
+    },
+    {
+      "id": "942",
+      "cwe": "CWE-942",
+      "count": 1,
+      "description": "Permissive Cross-domain Policy",
+      "name": "CWE-942: Permissive Cross-domain Policy"
+    },
+    {
+      "id": "1236",
+      "cwe": "CWE-1236",
+      "count": 1,
+      "description": "CSV Injection",
+      "name": "CWE-1236: CSV Injection"
+    },
+    {
+      "id": "1284",
+      "cwe": "CWE-1284",
+      "count": 1,
+      "description": "Improper Validation of Specified Quantity in Input",
+      "name": "CWE-1284: Improper Validation of Specified Quantity in Input"
+    },
+    {
+      "id": "1321",
+      "cwe": "CWE-1321",
+      "count": 1,
+      "description": "Prototype Pollution",
+      "name": "CWE-1321: Prototype Pollution"
+    },
+    {
+      "id": "1333",
+      "cwe": "CWE-1333",
+      "count": 1,
+      "description": "Inefficient Regular Expression Complexity (ReDoS)",
+      "name": "CWE-1333: Inefficient Regular Expression Complexity (ReDoS)"
+    },
+    {
+      "id": "1391",
+      "cwe": "CWE-1391",
+      "count": 1,
+      "description": "Use of Weak Credentials",
+      "name": "CWE-1391: Use of Weak Credentials"
+    }
+  ],
+  "top_cwes_limited": [
+    {
+      "id": "79",
+      "cwe": "CWE-79",
+      "count": 45,
+      "description": "Cross-site Scripting (XSS)",
+      "name": "CWE-79: Cross-site Scripting (XSS)"
+    },
+    {
+      "id": "22",
+      "cwe": "CWE-22",
+      "count": 23,
+      "description": "Path Traversal",
+      "name": "CWE-22: Path Traversal"
+    },
+    {
+      "id": "693",
+      "cwe": "CWE-693",
+      "count": 20,
+      "description": "Protection Mechanism Failure",
+      "name": "CWE-693: Protection Mechanism Failure"
+    },
+    {
+      "id": "862",
+      "cwe": "CWE-862",
+      "count": 20,
+      "description": "Missing Authorization",
+      "name": "CWE-862: Missing Authorization"
+    },
+    {
+      "id": "639",
+      "cwe": "CWE-639",
+      "count": 18,
+      "description": "Authorization Bypass Through User-Controlled Key (IDOR)",
+      "name": "CWE-639: Authorization Bypass Through User-Controlled Key (IDOR)"
+    },
+    {
+      "id": "918",
+      "cwe": "CWE-918",
+      "count": 14,
+      "description": "Server-Side Request Forgery (SSRF)",
+      "name": "CWE-918: Server-Side Request Forgery (SSRF)"
+    },
+    {
+      "id": "80",
+      "cwe": "CWE-80",
+      "count": 13,
+      "description": "CWE-80",
+      "name": "CWE-80"
+    },
+    {
+      "id": "125",
+      "cwe": "CWE-125",
+      "count": 12,
+      "description": "Out-of-bounds Read",
+      "name": "CWE-125: Out-of-bounds Read"
+    },
+    {
+      "id": "306",
+      "cwe": "CWE-306",
+      "count": 12,
+      "description": "Missing Authentication for Critical Function",
+      "name": "CWE-306: Missing Authentication for Critical Function"
+    },
+    {
+      "id": "770",
+      "cwe": "CWE-770",
+      "count": 12,
+      "description": "Allocation of Resources Without Limits or Throttling",
+      "name": "CWE-770: Allocation of Resources Without Limits or Throttling"
+    },
+    {
+      "id": "863",
+      "cwe": "CWE-863",
+      "count": 11,
+      "description": "Incorrect Authorization",
+      "name": "CWE-863: Incorrect Authorization"
+    },
+    {
+      "id": "502",
+      "cwe": "CWE-502",
+      "count": 10,
+      "description": "Deserialization of Untrusted Data",
+      "name": "CWE-502: Deserialization of Untrusted Data"
+    },
+    {
+      "id": "74",
+      "cwe": "CWE-74",
+      "count": 7,
+      "description": "Injection",
+      "name": "CWE-74: Injection"
+    },
+    {
+      "id": "307",
+      "cwe": "CWE-307",
+      "count": 7,
+      "description": "Excessive Authentication Attempts",
+      "name": "CWE-307: Excessive Authentication Attempts"
+    },
+    {
+      "id": "787",
+      "cwe": "CWE-787",
+      "count": 7,
+      "description": "Out-of-bounds Write",
+      "name": "CWE-787: Out-of-bounds Write"
+    },
+    {
+      "id": "89",
+      "cwe": "CWE-89",
+      "count": 6,
+      "description": "SQL Injection",
+      "name": "CWE-89: SQL Injection"
+    },
+    {
+      "id": "94",
+      "cwe": "CWE-94",
+      "count": 6,
+      "description": "Code Injection",
+      "name": "CWE-94: Code Injection"
+    },
+    {
+      "id": "121",
+      "cwe": "CWE-121",
+      "count": 6,
+      "description": "Stack-based Buffer Overflow",
+      "name": "CWE-121: Stack-based Buffer Overflow"
+    },
+    {
+      "id": "352",
+      "cwe": "CWE-352",
+      "count": 6,
+      "description": "Cross-Site Request Forgery (CSRF)",
+      "name": "CWE-352: Cross-Site Request Forgery (CSRF)"
+    },
+    {
+      "id": "20",
+      "cwe": "CWE-20",
+      "count": 5,
+      "description": "Improper Input Validation",
+      "name": "CWE-20: Improper Input Validation"
+    }
+  ],
+  "year": 2027
+}
